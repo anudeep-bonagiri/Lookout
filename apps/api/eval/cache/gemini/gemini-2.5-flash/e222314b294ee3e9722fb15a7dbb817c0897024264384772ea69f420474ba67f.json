@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:c7e277b54936",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The message asks the recipient to contact a \"customer service representative\" to claim a prize.",
+  "threat_or_reward": "The message offers a guaranteed cash prize or a larger prize."
+ },
+ "labeled_at": "2026-10-29T02:13:54+00:00"
+}

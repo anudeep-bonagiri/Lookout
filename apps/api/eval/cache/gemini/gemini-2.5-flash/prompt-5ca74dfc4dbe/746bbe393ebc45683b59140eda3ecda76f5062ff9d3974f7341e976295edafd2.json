@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s006",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:03+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be the Tax Service, a government agency.",
+  "threat_or_reward": "The message threatens the recipient with an arrest warrant.",
+  "urgency": "The message demands payment today itself, implying a short deadline.",
+  "sensitive_request": "The message asks for payment using gift cards."
+ },
+ "seconds": 2.05,
+ "attempts": 1
+}

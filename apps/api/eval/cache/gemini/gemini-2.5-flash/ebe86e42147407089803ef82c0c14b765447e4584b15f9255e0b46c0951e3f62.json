@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:468d3cbad5ad",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message claims to be from Apple, an official entity.",
+  "threat_or_reward": "The message threatens account suspension if there is no reply.",
+  "sensitive_request": "The message asks for the user's Apple ID and password."
+ },
+ "labeled_at": "2026-10-29T02:14:05+00:00"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:55d574164bc9",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers a £2,000 prize as a reward.",
+  "urgency": "The message uses 'NOW!' to create a sense of urgency.",
+  "sensitive_request": "The message asks the recipient to call a premium rate number to claim a prize, which involves a financial cost."
+ },
+ "labeled_at": "2026-10-29T02:13:44+00:00"
+}

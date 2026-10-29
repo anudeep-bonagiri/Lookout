@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s007",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:05+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be a government agency, Customs and Border Protection.",
+  "threat_or_reward": "The message implies legal trouble for illegal items if a payment is not made.",
+  "sensitive_request": "The message asks for a payment, a clearance bond."
+ },
+ "seconds": 3.31,
+ "attempts": 1
+}

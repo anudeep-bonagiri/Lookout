@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:1afb47dcf5a7",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be an officer from the Social Security Administration.",
+  "threat_or_reward": "The caller threatens to suspend benefits or send someone to the receiver's location.",
+  "sensitive_request": "The caller requests the receiver's social security number."
+ },
+ "labeled_at": "2026-10-29T02:16:46+00:00"
+}

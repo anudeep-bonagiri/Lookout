@@ -1,0 +1,13 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:66b67b792baa",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {},
+ "labeled_at": "2026-10-29T02:18:05+00:00"
+}

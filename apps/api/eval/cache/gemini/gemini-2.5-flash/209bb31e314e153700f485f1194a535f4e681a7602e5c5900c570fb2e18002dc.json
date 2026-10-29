@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:a3793eb32f29",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The message claims to be from T-Mobile and offers an upgrade for loyalty.",
+  "threat_or_reward": "The message offers a free camera phone upgrade and a sim card as a reward."
+ },
+ "labeled_at": "2026-10-29T02:13:39+00:00"
+}

@@ -1,0 +1,15 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:573f18b62e22",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers a new handset, call minutes, and reduced line rental as incentives."
+ },
+ "labeled_at": "2026-10-29T02:13:32+00:00"
+}

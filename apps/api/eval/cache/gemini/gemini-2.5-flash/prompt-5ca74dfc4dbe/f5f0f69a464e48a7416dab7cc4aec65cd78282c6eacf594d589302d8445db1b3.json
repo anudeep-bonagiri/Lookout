@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s027",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:26+00:00",
+ "reasons": {
+  "authority_claim": "The message claims a government agency (customs) is holding a package.",
+  "urgency": "The message implies immediate action is needed to facilitate a meeting.",
+  "sensitive_request": "The message asks for money to cover a fee."
+ },
+ "seconds": 3.28,
+ "attempts": 1
+}

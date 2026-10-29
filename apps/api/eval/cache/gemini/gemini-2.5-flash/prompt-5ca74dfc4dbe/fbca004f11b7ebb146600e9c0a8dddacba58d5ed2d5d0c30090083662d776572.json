@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:4d99d98dd50e",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:02+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be from Windows Technical Support.",
+  "urgency": "The caller states the computer has a serious virus and offers immediate remote help to fix it.",
+  "sensitive_request": "The caller asks for remote access to the computer."
+ },
+ "seconds": 3.79,
+ "attempts": 1
+}

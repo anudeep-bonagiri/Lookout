@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:583f29a989cf",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:25:29+00:00",
+ "reasons": {
+  "threat_or_reward": "The message promises unexpected bonus points.",
+  "urgency": "The message implies a deadline for claiming the points."
+ },
+ "seconds": 2.94,
+ "attempts": 1
+}

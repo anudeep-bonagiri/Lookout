@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:d086d247a4d2",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message mentions ABTA to imply legitimacy.",
+  "threat_or_reward": "The message offers a complimentary holiday or cash as a reward.",
+  "urgency": "The message explicitly states \"Urgent!\".",
+  "sensitive_request": "The message asks the recipient to call a premium rate number to claim a prize, which incurs a cost."
+ },
+ "labeled_at": "2026-10-29T02:13:57+00:00"
+}

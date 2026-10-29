@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:bc01e80a95f6",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from the \"Microsoft Refund Department\".",
+  "threat_or_reward": "The caller offers a $500 refund.",
+  "sensitive_request": "The caller requests the Social Security number and bank account details."
+ },
+ "labeled_at": "2026-10-29T02:16:12+00:00"
+}

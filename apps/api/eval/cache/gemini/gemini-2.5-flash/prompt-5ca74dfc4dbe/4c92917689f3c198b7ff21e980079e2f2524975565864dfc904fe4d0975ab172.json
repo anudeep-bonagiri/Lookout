@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:10d50af73e09",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:26:49+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be an officer from the Social Security Administration.",
+  "threat_or_reward": "The sender threatens to suspend social security benefits if the person does not cooperate.",
+  "urgency": "The sender states the matter is time-sensitive and needs to be resolved now.",
+  "sensitive_request": "The sender asks for the person's social security number, date of birth, and a fee for a new account."
+ },
+ "seconds": 3.59,
+ "attempts": 1
+}

@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:ddf5a257c327",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from Amazon customer service.",
+  "threat_or_reward": "The caller offers a refund and threatens to withhold it if information is not provided.",
+  "sensitive_request": "The caller requests the receiver's bank account number and routing number."
+ },
+ "labeled_at": "2026-10-29T02:15:43+00:00"
+}

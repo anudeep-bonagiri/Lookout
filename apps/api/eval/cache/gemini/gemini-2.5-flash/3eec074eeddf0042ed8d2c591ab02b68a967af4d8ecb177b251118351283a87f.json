@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:a88cc3ede043",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message implies an official selection process by Vodafone.",
+  "threat_or_reward": "The message offers a £350 award.",
+  "sensitive_request": "The message requests calling a premium rate number to claim an award, which incurs a cost for the recipient."
+ },
+ "labeled_at": "2026-10-29T02:14:37+00:00"
+}

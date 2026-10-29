@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:05ff0d8c0131",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to represent a top retailer and states company policy.",
+  "threat_or_reward": "A free gift card is offered, but a payment is requested for an optional insurance policy.",
+  "sensitive_request": "The caller requests the receiver's name and address and asks for money for an optional insurance policy."
+ },
+ "labeled_at": "2026-10-29T02:16:12+00:00"
+}

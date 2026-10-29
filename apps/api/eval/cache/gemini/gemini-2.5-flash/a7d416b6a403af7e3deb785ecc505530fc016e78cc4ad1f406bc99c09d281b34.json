@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:082bd95e1591",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from the Customer Rewards Department and American Rewards Inc.",
+  "threat_or_reward": "The caller offers a $1,000 gift card and threatens to cancel it if the receiver does not comply.",
+  "sensitive_request": "The caller requests a payment of $20 to claim a prize."
+ },
+ "labeled_at": "2026-10-29T02:16:26+00:00"
+}

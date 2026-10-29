@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:9bdfeb1c05db",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers a reward of £150 worth of discount vouchers.",
+  "urgency": "The message states \"Last chance\" and \"now!\" to create a sense of immediate action.",
+  "sensitive_request": "The message requests the user to subscribe to a service that costs £3.00."
+ },
+ "labeled_at": "2026-10-29T02:13:53+00:00"
+}

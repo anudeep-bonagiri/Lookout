@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s016",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:14+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be Apple Support.",
+  "urgency": "The message implies immediate action is needed to secure a hacked account.",
+  "sensitive_request": "The sender asks for remote access and payment in gift cards."
+ },
+ "seconds": 3.55,
+ "attempts": 1
+}

@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s001",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:00+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be an officer with the IRS, a government agency.",
+  "threat_or_reward": "The message threatens arrest for unpaid taxes.",
+  "urgency": "The message demands immediate payment and instructs the recipient not to hang up.",
+  "sensitive_request": "The message asks for payment using gift cards."
+ },
+ "seconds": 1.79,
+ "attempts": 1
+}

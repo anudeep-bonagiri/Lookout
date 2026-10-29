@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:ee0335b5f703",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:27:32+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be from Amazon customer service.",
+  "threat_or_reward": "The caller promises an unexpected refund.",
+  "urgency": "The caller pushes for immediate action by stating the refund must be processed today or it will be lost."
+ },
+ "seconds": 7.82,
+ "attempts": 1
+}

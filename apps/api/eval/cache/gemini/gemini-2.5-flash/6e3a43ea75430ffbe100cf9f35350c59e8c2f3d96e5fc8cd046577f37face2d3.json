@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:edc9c5751b32",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from Windows Technical Support and a Microsoft certified partner.",
+  "threat_or_reward": "The caller warns of a malicious virus and offers a free fix.",
+  "sensitive_request": "The caller requests access to the receiver's computer to fix an issue."
+ },
+ "labeled_at": "2026-10-29T02:15:50+00:00"
+}

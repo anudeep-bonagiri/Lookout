@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:f51106902cc5",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:21+00:00",
+ "reasons": {
+  "threat_or_reward": "The caller promises an unexpected $1,000 gift card.",
+  "urgency": "The caller states the offer is limited-time and will expire if information is not provided now.",
+  "sensitive_request": "The caller asks for the receiver's social security number."
+ },
+ "seconds": 5.39,
+ "attempts": 1
+}

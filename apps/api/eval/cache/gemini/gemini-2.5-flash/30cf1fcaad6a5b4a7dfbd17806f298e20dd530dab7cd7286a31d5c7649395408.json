@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:c7a8a404daf6",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from Amazon Customer Service.",
+  "threat_or_reward": "The caller offers a refund of $1,500.",
+  "sensitive_request": "The caller asks for the social security number and bank account number."
+ },
+ "labeled_at": "2026-10-29T02:15:38+00:00"
+}

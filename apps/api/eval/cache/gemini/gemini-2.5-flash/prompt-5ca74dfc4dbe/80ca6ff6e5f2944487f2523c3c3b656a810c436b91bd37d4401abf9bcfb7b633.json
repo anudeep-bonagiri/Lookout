@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:aaa2cf493513",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:04+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be from Amazon's Customer Service Department.",
+  "threat_or_reward": "The sender promises an unexpected refund of $500.",
+  "urgency": "The sender pushes the person to act right now and states it's a limited-time offer.",
+  "sensitive_request": "The sender asks for the receiver's email address and password."
+ },
+ "seconds": 3.22,
+ "attempts": 1
+}

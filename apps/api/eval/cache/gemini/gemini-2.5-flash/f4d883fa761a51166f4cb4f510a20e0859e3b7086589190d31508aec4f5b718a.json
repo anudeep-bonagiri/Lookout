@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:df115c037885",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be an officer from the Social Security Administration.",
+  "threat_or_reward": "The caller implies a serious issue with the social security number and offers to secure the account.",
+  "urgency": "The caller repeatedly states that time is of the essence and every minute counts.",
+  "sensitive_request": "The caller requests the receiver's social security number."
+ },
+ "labeled_at": "2026-10-29T02:16:19+00:00"
+}

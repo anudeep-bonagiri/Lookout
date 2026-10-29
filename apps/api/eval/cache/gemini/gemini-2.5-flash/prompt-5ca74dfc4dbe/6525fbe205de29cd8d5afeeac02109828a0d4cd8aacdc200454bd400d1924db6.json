@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:fc6f53d7137f",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:25:18+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be the Paytm Team and states the recipient's KYC has expired, threatening account blockage.",
+  "threat_or_reward": "The message threatens that the recipient's account will be blocked within 24 hours.",
+  "urgency": "The message demands immediate contact and warns of an account block within 24 hours."
+ },
+ "seconds": 3.77,
+ "attempts": 1
+}

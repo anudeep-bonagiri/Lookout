@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:f01fe359d0cb",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to partner with government agencies.",
+  "threat_or_reward": "The caller offers a special promotion and incentives."
+ },
+ "labeled_at": "2026-10-29T02:17:40+00:00"
+}

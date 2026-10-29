@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:c21c44f0bff6",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be an officer from the Social Security Administration and provides a badge number.",
+  "threat_or_reward": "The caller implies negative consequences like fraud and interrupted benefits if the receiver does not comply.",
+  "urgency": "The caller states that immediate action is required due to an urgent matter.",
+  "sensitive_request": "The caller repeatedly asks for the receiver's social security number."
+ },
+ "labeled_at": "2026-10-29T02:16:02+00:00"
+}

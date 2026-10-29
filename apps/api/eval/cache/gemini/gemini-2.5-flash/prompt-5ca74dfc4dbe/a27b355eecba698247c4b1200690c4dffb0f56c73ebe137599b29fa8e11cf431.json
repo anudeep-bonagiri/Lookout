@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s015",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:29:14+00:00",
+ "reasons": {
+  "authority_claim": "The message claims to be from or related to a big tech company (Norton) to address a subscription renewal.",
+  "threat_or_reward": "The message offers an unexpected refund for an unauthorized subscription renewal."
+ },
+ "seconds": 5.79,
+ "attempts": 1
+}

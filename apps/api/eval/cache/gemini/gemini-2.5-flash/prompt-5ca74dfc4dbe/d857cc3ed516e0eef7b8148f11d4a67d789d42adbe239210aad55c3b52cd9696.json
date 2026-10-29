@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:0d8d4292f0e1",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:36+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be from the Federal Trade Commission, a government agency.",
+  "threat_or_reward": "The caller promises an unexpected refund of $500 for a fraudulent charge.",
+  "urgency": "The caller states the offer is only valid for today and demands an immediate decision.",
+  "sensitive_request": "The caller asks for the recipient's social security number and bank account details."
+ },
+ "seconds": 3.22,
+ "attempts": 1
+}

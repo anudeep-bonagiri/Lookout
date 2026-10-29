@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:4076194620a3",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from Amazon Customer Service.",
+  "threat_or_reward": "The caller offers a $500 gift card and states that failure to comply will result in not receiving the reward.",
+  "sensitive_request": "The caller requests the receiver's full name, address, and a $25 processing fee."
+ },
+ "labeled_at": "2026-10-29T02:16:07+00:00"
+}

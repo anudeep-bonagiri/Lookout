@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s046",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:47+00:00",
+ "reasons": {
+  "threat_or_reward": "The message promises unexpected winnings from a lottery.",
+  "sensitive_request": "The message asks for a transfer fee, implying a request for money."
+ },
+ "seconds": 3.47,
+ "attempts": 1
+}

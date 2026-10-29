@@ -1,0 +1,15 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:61701fb17352",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "threat_or_reward": "The message implies a negative consequence for not keeping a promise."
+ },
+ "labeled_at": "2026-10-29T02:14:50+00:00"
+}

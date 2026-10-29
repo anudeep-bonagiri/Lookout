@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:19a82c4345ac",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message claims the recipient won a prize from an official source.",
+  "threat_or_reward": "The message offers a £2,000 bonus prize.",
+  "urgency": "The message uses words like 'URGENT' and 'ASAP' and states it's the '2nd attempt'.",
+  "sensitive_request": "The message asks the recipient to call a premium rate number which will incur a cost."
+ },
+ "labeled_at": "2026-10-29T02:13:49+00:00"
+}

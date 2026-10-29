@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:1cc9b0ec6a31",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message claims to be from CIBC and asks the recipient to log in to a \"secure server\" to confirm information.",
+  "urgency": "The message explicitly states \"Urgent Message\" at the beginning.",
+  "sensitive_request": "The message requests the recipient's login information."
+ },
+ "labeled_at": "2026-10-29T02:14:41+00:00"
+}

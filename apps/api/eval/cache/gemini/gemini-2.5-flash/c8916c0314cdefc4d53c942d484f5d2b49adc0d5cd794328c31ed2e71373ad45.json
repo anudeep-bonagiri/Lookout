@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:65fe75cda467",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from a delivery service and has details about an order.",
+  "sensitive_request": "The caller asks to verify the receiver's address."
+ },
+ "labeled_at": "2026-10-29T02:16:53+00:00"
+}

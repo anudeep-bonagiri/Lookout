@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s005",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:04+00:00",
+ "reasons": {
+  "authority_claim": "The message claims to be from Medicare, a government agency.",
+  "threat_or_reward": "It threatens cancellation of coverage if the fee is not paid.",
+  "sensitive_request": "It asks for a payment of a processing fee."
+ },
+ "seconds": 3.51,
+ "attempts": 1
+}

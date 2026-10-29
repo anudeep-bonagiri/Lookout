@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:1c1e28e61c29",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message claims to be from the Ireland government.",
+  "threat_or_reward": "The message offers a payment of 350 euros.",
+  "urgency": "The message explicitly uses the word \"URGENT\".",
+  "sensitive_request": "The message asks the recipient to click a link to apply for a payment."
+ },
+ "labeled_at": "2026-10-29T02:13:42+00:00"
+}

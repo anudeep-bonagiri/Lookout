@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:5311d10a6d13",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message claims to be from a financial institution identifying unusual activity.",
+  "threat_or_reward": "The message threatens account suspension if the user does not comply.",
+  "sensitive_request": "The message requests the user to log in to their online banking via an external link."
+ },
+ "labeled_at": "2026-10-29T02:13:36+00:00"
+}

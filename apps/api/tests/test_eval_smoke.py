@@ -14,8 +14,10 @@ TEXTS = [
     ("See you at dinner tonight, I'll bring the salad.", 0),
     ("Rent for November, thanks!", 0),
     ("Can you pick up milk on the way home?", 0),
-    ("Meeting moved to 3pm.", 0),
+    ("First of all, the meeting moved to 3pm.", 0),
 ]
+
+ROW_KEYS = {"dataset", "labeler", "threshold", "n", "precision", "recall", "f1", "fpr", "recall_ci", "fpr_ci", "confusion"}
 
 
 def _split() -> Split:
@@ -23,27 +25,66 @@ def _split() -> Split:
     return Split(dataset="smoke", train=items, test=items, cleaning={"kept": len(items)})
 
 
-def test_harness_runs_offline(tmp_path, monkeypatch):
-    async def no_network(*args, **kwargs):  # Gemini must not be called in CI
+def _no_network(monkeypatch):
+    async def refuse(*args, **kwargs):  # Gemini must not be called in CI
         raise AssertionError("label_message should not run in the smoke test")
 
-    monkeypatch.setattr(app_labels, "label_message", no_network)
+    monkeypatch.setattr(app_labels, "label_message", refuse)
+
+
+def test_harness_runs_offline(tmp_path, monkeypatch):
+    _no_network(monkeypatch)
     scenarios = load_scenarios()[:6] + load_scenarios()[-6:]
-    results = run_eval.evaluate([_split()], scenarios)
+    results = run_eval.evaluate([_split()], scenarios, threshold=10)
 
     for key in ("generated_at", "datasets", "message_level", "signal_rates", "scenarios", "notes"):
         assert key in results
-    row = results["message_level"][0]
-    assert set(row) == {"dataset", "labeler", "threshold", "n", "precision", "recall", "f1", "fpr", "recall_ci", "fpr_ci", "confusion"}
+    assert all(set(row) == ROW_KEYS for row in results["message_level"])
     assert {r["labeler"] for r in results["message_level"]} == {"rules_original", "rules_improved"}
+    original = next(r for r in results["message_level"] if r["labeler"] == "rules_original")
     improved = next(r for r in results["message_level"] if r["labeler"] == "rules_improved")
-    assert improved["confusion"]["tp"] == 4 and improved["confusion"]["fp"] == 0
+    # "irs" inside "First" fires the frozen substring baseline but not the word-start rules.
+    assert original["confusion"]["fp"] == 1
+    assert improved["confusion"] == {"tp": 4, "fp": 0, "tn": 4, "fn": 0}
     assert set(results["scenarios"]) >= {"n_scam", "n_ordinary", "scam_outcomes", "ordinary_outcomes", "false_hold_rate", "scam_caught_rate"}
     assert results["scenarios"]["n_scam"] + results["scenarios"]["n_ordinary"] == 12
 
     report = run_eval.render_report(results)
     assert "Limitations" in report and "—" not in report
     (tmp_path / "latest.json").write_text(json.dumps(results))
+
+
+def test_gemini_blocks_use_the_web_labeler_ids(monkeypatch):
+    _no_network(monkeypatch)
+    split = _split()
+    items = split.test
+    flagged = {"authority_claim": True, "threat_or_reward": False, "urgency": False, "secrecy": False, "sensitive_request": False}
+    clear = {key: False for key in flagged}
+    labels = {item.id: (flagged if item.label else clear) for item in items}
+    meta = {"model": "m", "prompt_version": "p", "n": len(items), "labeled": len(items), "timeouts": 0, "timeout_keys": [], "failed": 0, "missing_from_cache": 0, "api_calls_this_run": 0, "api_calls_recorded": 0}
+    runs = {
+        "gemini_prompt_v1": {"items": items, "labels": labels, "meta": meta},
+        "gemini": {"items": items, "labels": labels, "meta": meta},
+    }
+    results = run_eval.evaluate([split], [], runs, threshold=10)
+    assert {r["labeler"] for r in results["message_level"]} == {"rules_original", "rules_improved", "gemini_prompt_v1", "gemini", "rules_or_gemini"}
+    assert {(r["subset"], r["labeler"]) for r in results["gemini_sample_comparison"]} >= {("sample_A", "gemini_prompt_v1"), ("sample_B", "gemini"), ("sample_B", "rules_or_gemini")}
+    assert "sample B" in run_eval.render_report(results)
+
+
+def test_cache_key_includes_prompt_version():
+    legacy = run_eval.cache_path("gemini-2.5-flash", "hello", None)
+    current = run_eval.cache_path("gemini-2.5-flash", "hello", run_eval.prompt_version())
+    assert legacy != current and current.parent.name.startswith("prompt-")
+
+
+def test_samples_are_disjoint_and_balanced():
+    items = [Item(id=f"d:{i}", dataset="d", text=f"message {i}", label=i % 2, subtype="x") for i in range(200)]
+    split = Split(dataset="d", train=[], test=items, cleaning={})
+    a, b = run_eval.samples_a_b([split], total=60)
+    assert len(a) == len(b) == 60
+    assert not {i.id for i in a} & {i.id for i in b}
+    assert sum(i.label for i in b) == 30
 
 
 def test_wilson_and_split_are_stable():

@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:1fde96599a93",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from \"Windows Technical Support\" and mentions a \"team of experts.\"",
+  "threat_or_reward": "The caller warns of a \"very serious\" and \"quickly spreading\" virus and offers a \"free service.\"",
+  "sensitive_request": "The caller requests remote access to the receiver's computer."
+ },
+ "labeled_at": "2026-10-29T02:16:44+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:24b03aada546",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:25:00+00:00",
+ "reasons": {
+  "authority_claim": "The message claims to be from a bank or financial institution that has deactivated the recipient's ATM card.",
+  "threat_or_reward": "The message states the recipient's ATM card has been deactivated, implying a negative consequence.",
+  "urgency": "The message urges the recipient to call \"now\" to reactivate their card."
+ },
+ "seconds": 3.64,
+ "attempts": 1
+}

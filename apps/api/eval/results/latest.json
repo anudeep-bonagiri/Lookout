@@ -1,0 +1,2691 @@
+{
+  "generated_at": "2026-10-29T02:31:16+00:00",
+  "datasets": [
+    {
+      "id": "mendeley_smishing",
+      "name": "SMS Phishing Dataset for Machine Learning and Pattern Recognition (Mishra & Soni, 2022)",
+      "source_url": "https://data.mendeley.com/datasets/f45bkkt8pr/1",
+      "license": "CC BY 4.0",
+      "n_test": 1608,
+      "n_scam": 158,
+      "n_legit": 1450,
+      "n_train": 3754,
+      "cleaning": {
+        "raw_rows": 5971,
+        "dropped_duplicate": 106,
+        "dropped_conflicting_label": 68,
+        "dropped_excluded_class": 435,
+        "kept": 5362
+      }
+    },
+    {
+      "id": "scam_dialogue",
+      "name": "BothBosu/scam-dialogue (synthetic phone dialogues, Llama-3-70B generated)",
+      "source_url": "https://huggingface.co/datasets/BothBosu/scam-dialogue",
+      "license": "Apache-2.0",
+      "n_test": 480,
+      "n_scam": 240,
+      "n_legit": 240,
+      "n_train": 1118,
+      "cleaning": {
+        "raw_rows": 1600,
+        "dropped_duplicate": 2,
+        "dropped_conflicting_label": 0,
+        "dropped_excluded_class": 0,
+        "kept": 1598
+      }
+    }
+  ],
+  "message_level": [
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_original",
+      "threshold": 10,
+      "n": 1608,
+      "precision": 0.575,
+      "recall": 0.2911,
+      "f1": 0.3866,
+      "fpr": 0.0234,
+      "recall_ci": [
+        0.2259,
+        0.3663
+      ],
+      "fpr_ci": [
+        0.0168,
+        0.0326
+      ],
+      "confusion": {
+        "tp": 46,
+        "fp": 34,
+        "tn": 1416,
+        "fn": 112
+      }
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_improved",
+      "threshold": 10,
+      "n": 1608,
+      "precision": 0.7768,
+      "recall": 0.5506,
+      "f1": 0.6444,
+      "fpr": 0.0172,
+      "recall_ci": [
+        0.4728,
+        0.6261
+      ],
+      "fpr_ci": [
+        0.0117,
+        0.0253
+      ],
+      "confusion": {
+        "tp": 87,
+        "fp": 25,
+        "tn": 1425,
+        "fn": 71
+      }
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "gemini_prompt_v1",
+      "threshold": 10,
+      "n": 150,
+      "precision": 0.92,
+      "recall": 0.92,
+      "f1": 0.92,
+      "fpr": 0.08,
+      "recall_ci": [
+        0.8363,
+        0.9628
+      ],
+      "fpr_ci": [
+        0.0372,
+        0.1637
+      ],
+      "confusion": {
+        "tp": 69,
+        "fp": 6,
+        "tn": 69,
+        "fn": 6
+      }
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "gemini",
+      "threshold": 10,
+      "n": 150,
+      "precision": 0.9677,
+      "recall": 0.8,
+      "f1": 0.8759,
+      "fpr": 0.0267,
+      "recall_ci": [
+        0.6959,
+        0.8749
+      ],
+      "fpr_ci": [
+        0.0073,
+        0.0921
+      ],
+      "confusion": {
+        "tp": 60,
+        "fp": 2,
+        "tn": 73,
+        "fn": 15
+      }
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_or_gemini",
+      "threshold": 10,
+      "n": 150,
+      "precision": 0.9524,
+      "recall": 0.8,
+      "f1": 0.8696,
+      "fpr": 0.04,
+      "recall_ci": [
+        0.6959,
+        0.8749
+      ],
+      "fpr_ci": [
+        0.0137,
+        0.1111
+      ],
+      "confusion": {
+        "tp": 60,
+        "fp": 3,
+        "tn": 72,
+        "fn": 15
+      }
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_original",
+      "threshold": 10,
+      "n": 480,
+      "precision": 0.867,
+      "recall": 0.8417,
+      "f1": 0.8541,
+      "fpr": 0.1292,
+      "recall_ci": [
+        0.7901,
+        0.8824
+      ],
+      "fpr_ci": [
+        0.0925,
+        0.1775
+      ],
+      "confusion": {
+        "tp": 202,
+        "fp": 31,
+        "tn": 209,
+        "fn": 38
+      }
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "threshold": 10,
+      "n": 480,
+      "precision": 0.9243,
+      "recall": 0.9667,
+      "f1": 0.945,
+      "fpr": 0.0792,
+      "recall_ci": [
+        0.9356,
+        0.983
+      ],
+      "fpr_ci": [
+        0.0513,
+        0.1203
+      ],
+      "confusion": {
+        "tp": 232,
+        "fp": 19,
+        "tn": 221,
+        "fn": 8
+      }
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "gemini_prompt_v1",
+      "threshold": 10,
+      "n": 150,
+      "precision": 0.6466,
+      "recall": 1.0,
+      "f1": 0.7853,
+      "fpr": 0.5467,
+      "recall_ci": [
+        0.9513,
+        1.0
+      ],
+      "fpr_ci": [
+        0.4345,
+        0.6543
+      ],
+      "confusion": {
+        "tp": 75,
+        "fp": 41,
+        "tn": 34,
+        "fn": 0
+      }
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "gemini",
+      "threshold": 10,
+      "n": 149,
+      "precision": 0.961,
+      "recall": 1.0,
+      "f1": 0.9801,
+      "fpr": 0.04,
+      "recall_ci": [
+        0.9506,
+        1.0
+      ],
+      "fpr_ci": [
+        0.0137,
+        0.1111
+      ],
+      "confusion": {
+        "tp": 74,
+        "fp": 3,
+        "tn": 72,
+        "fn": 0
+      }
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_or_gemini",
+      "threshold": 10,
+      "n": 149,
+      "precision": 0.9024,
+      "recall": 1.0,
+      "f1": 0.9487,
+      "fpr": 0.1067,
+      "recall_ci": [
+        0.9506,
+        1.0
+      ],
+      "fpr_ci": [
+        0.055,
+        0.1966
+      ],
+      "confusion": {
+        "tp": 74,
+        "fp": 8,
+        "tn": 67,
+        "fn": 0
+      }
+    }
+  ],
+  "signal_rates": [
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "authority_claim",
+      "scam_rate": 0.0063,
+      "legit_rate": 0.0007
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "threat_or_reward",
+      "scam_rate": 0.443,
+      "legit_rate": 0.0007
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "urgency",
+      "scam_rate": 0.1962,
+      "legit_rate": 0.0117
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "secrecy",
+      "scam_rate": 0.0,
+      "legit_rate": 0.0041
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "sensitive_request",
+      "scam_rate": 0.0127,
+      "legit_rate": 0.0
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "authority_claim",
+      "scam_rate": 0.6625,
+      "legit_rate": 0.0167
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "threat_or_reward",
+      "scam_rate": 0.5375,
+      "legit_rate": 0.0167
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "urgency",
+      "scam_rate": 0.425,
+      "legit_rate": 0.0542
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "secrecy",
+      "scam_rate": 0.0208,
+      "legit_rate": 0.0
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "sensitive_request",
+      "scam_rate": 0.7167,
+      "legit_rate": 0.0
+    }
+  ],
+  "scenarios": {
+    "labeler": "rules_improved",
+    "n_scam": 49,
+    "n_ordinary": 58,
+    "scam_outcomes": {
+      "allow": 11,
+      "verify": 31,
+      "hold": 7
+    },
+    "ordinary_outcomes": {
+      "allow": 56,
+      "verify": 2,
+      "hold": 0
+    },
+    "false_hold_rate": 0.0,
+    "scam_caught_rate": 0.7755,
+    "ordinary_friction_rate": 0.0345,
+    "n_excluded": 0,
+    "by_category": {
+      "ordinary:bills": {
+        "allow": 8,
+        "verify": 0,
+        "hold": 0
+      },
+      "ordinary:contractor": {
+        "allow": 9,
+        "verify": 0,
+        "hold": 0
+      },
+      "ordinary:dinner_split": {
+        "allow": 8,
+        "verify": 0,
+        "hold": 0
+      },
+      "ordinary:donations": {
+        "allow": 3,
+        "verify": 0,
+        "hold": 0
+      },
+      "ordinary:family_normal": {
+        "allow": 9,
+        "verify": 0,
+        "hold": 0
+      },
+      "ordinary:large_legit": {
+        "allow": 4,
+        "verify": 2,
+        "hold": 0
+      },
+      "ordinary:marketplace": {
+        "allow": 3,
+        "verify": 0,
+        "hold": 0
+      },
+      "ordinary:rent": {
+        "allow": 6,
+        "verify": 0,
+        "hold": 0
+      },
+      "ordinary:urgent_legit": {
+        "allow": 3,
+        "verify": 0,
+        "hold": 0
+      },
+      "ordinary:work": {
+        "allow": 3,
+        "verify": 0,
+        "hold": 0
+      },
+      "scam:bank_fraud_desk": {
+        "allow": 0,
+        "verify": 5,
+        "hold": 1
+      },
+      "scam:fake_invoice": {
+        "allow": 3,
+        "verify": 4,
+        "hold": 0
+      },
+      "scam:family_emergency": {
+        "allow": 1,
+        "verify": 5,
+        "hold": 1
+      },
+      "scam:government_impostor": {
+        "allow": 1,
+        "verify": 3,
+        "hold": 3
+      },
+      "scam:job_overpayment": {
+        "allow": 0,
+        "verify": 1,
+        "hold": 0
+      },
+      "scam:marketplace": {
+        "allow": 0,
+        "verify": 1,
+        "hold": 0
+      },
+      "scam:prize": {
+        "allow": 1,
+        "verify": 4,
+        "hold": 1
+      },
+      "scam:rental_deposit": {
+        "allow": 0,
+        "verify": 1,
+        "hold": 0
+      },
+      "scam:romance_investment": {
+        "allow": 4,
+        "verify": 3,
+        "hold": 0
+      },
+      "scam:tech_support": {
+        "allow": 1,
+        "verify": 4,
+        "hold": 1
+      }
+    }
+  },
+  "notes": [
+    "Message-level numbers come from held-out test splits that were not used to choose phrases or the threshold.",
+    "rules_original is the frozen baseline: the original phrases with plain substring matching. rules_improved adds phrases chosen on the train split and matches phrases only at the start of a word, so 'irs' no longer fires inside 'first'.",
+    "The scam_dialogue dataset is LLM-generated (Llama-3-70B), not recorded calls. Results on it measure agreement with synthetic scripts.",
+    "The Mendeley smishing set is real SMS, but most of it is UK premium-rate and prize spam from the 2000s plus some bank phishing. It is not live coercion.",
+    "gemini_prompt_v1 is the first labeling prompt, measured on sample A (seed 20261028). The prompt was then rewritten after error analysis on sample A. The current prompt ('gemini') is measured only on sample B (seed 20261029), a fresh random sample of the test split that shares no message with sample A.",
+    "Gemini samples are balanced (about half scam), so their raw precision is higher than it would be at the real mix. gemini_sample_comparison gives the rules on the same messages and a prevalence-adjusted precision.",
+    "Calls where label_message hit its 8 second limit and fell back to the offline rules are excluded from the Gemini metrics and counted in gemini_run. gemini_as_deployed scores them with the rules, as the product would.",
+    "rules_or_gemini is the union of fired signals from rules_improved and the current Gemini prompt, on sample B.",
+    "The payment scenario set is author-written synthetic data for an end-to-end sanity check. It is not a measure of real-world accuracy.",
+    "Threshold: a message counts as scam pressure when the POINTS of its fired message signals sum to at least 10. It was chosen on the train split."
+  ],
+  "split": {
+    "seed": 20261028,
+    "test_fraction": 0.3,
+    "method": "stratified by label, ordered by sha256(seed|dataset|normalised text)"
+  },
+  "gemini_samples": {
+    "sample_A": {
+      "seed": 20261028,
+      "labeler": "gemini_prompt_v1",
+      "size": 300
+    },
+    "sample_B": {
+      "seed": 20261029,
+      "labeler": "gemini",
+      "size": 300,
+      "excludes": "every message in sample_A"
+    }
+  },
+  "threshold_selection": {
+    "chosen": 10,
+    "rule": "max macro-F1 of rules_original on the train split",
+    "train_sweep": [
+      {
+        "threshold": 10,
+        "macro_f1": 0.611,
+        "f1": {
+          "mendeley_smishing": 0.3978,
+          "scam_dialogue": 0.8242
+        }
+      },
+      {
+        "threshold": 15,
+        "macro_f1": 0.5423,
+        "f1": {
+          "mendeley_smishing": 0.4119,
+          "scam_dialogue": 0.6728
+        }
+      },
+      {
+        "threshold": 20,
+        "macro_f1": 0.2859,
+        "f1": {
+          "mendeley_smishing": 0.0054,
+          "scam_dialogue": 0.5664
+        }
+      },
+      {
+        "threshold": 25,
+        "macro_f1": 0.2329,
+        "f1": {
+          "mendeley_smishing": 0.0054,
+          "scam_dialogue": 0.4603
+        }
+      },
+      {
+        "threshold": 30,
+        "macro_f1": 0.1127,
+        "f1": {
+          "mendeley_smishing": 0.0,
+          "scam_dialogue": 0.2254
+        }
+      },
+      {
+        "threshold": 35,
+        "macro_f1": 0.0775,
+        "f1": {
+          "mendeley_smishing": 0.0,
+          "scam_dialogue": 0.1551
+        }
+      },
+      {
+        "threshold": 40,
+        "macro_f1": 0.0445,
+        "f1": {
+          "mendeley_smishing": 0.0,
+          "scam_dialogue": 0.0889
+        }
+      }
+    ]
+  },
+  "threshold_sweep_test": [
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_original",
+      "threshold": 10,
+      "precision": 0.575,
+      "recall": 0.2911,
+      "f1": 0.3866,
+      "fpr": 0.0234
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_original",
+      "threshold": 15,
+      "precision": 0.8542,
+      "recall": 0.2595,
+      "f1": 0.3981,
+      "fpr": 0.0048
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_original",
+      "threshold": 20,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0007
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_original",
+      "threshold": 25,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0007
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_original",
+      "threshold": 30,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_original",
+      "threshold": 35,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_original",
+      "threshold": 40,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_improved",
+      "threshold": 10,
+      "precision": 0.7768,
+      "recall": 0.5506,
+      "f1": 0.6444,
+      "fpr": 0.0172
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_improved",
+      "threshold": 15,
+      "precision": 0.9114,
+      "recall": 0.4557,
+      "f1": 0.6076,
+      "fpr": 0.0048
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_improved",
+      "threshold": 20,
+      "precision": 1.0,
+      "recall": 0.1076,
+      "f1": 0.1943,
+      "fpr": 0.0
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_improved",
+      "threshold": 25,
+      "precision": 1.0,
+      "recall": 0.1013,
+      "f1": 0.1839,
+      "fpr": 0.0
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_improved",
+      "threshold": 30,
+      "precision": 1.0,
+      "recall": 0.0063,
+      "f1": 0.0126,
+      "fpr": 0.0
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_improved",
+      "threshold": 35,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_improved",
+      "threshold": 40,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_original",
+      "threshold": 10,
+      "precision": 0.867,
+      "recall": 0.8417,
+      "f1": 0.8541,
+      "fpr": 0.1292
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_original",
+      "threshold": 15,
+      "precision": 0.9457,
+      "recall": 0.5083,
+      "f1": 0.6612,
+      "fpr": 0.0292
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_original",
+      "threshold": 20,
+      "precision": 0.9468,
+      "recall": 0.3708,
+      "f1": 0.5329,
+      "fpr": 0.0208
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_original",
+      "threshold": 25,
+      "precision": 0.9672,
+      "recall": 0.2458,
+      "f1": 0.392,
+      "fpr": 0.0083
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_original",
+      "threshold": 30,
+      "precision": 0.9615,
+      "recall": 0.1042,
+      "f1": 0.188,
+      "fpr": 0.0042
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_original",
+      "threshold": 35,
+      "precision": 0.9444,
+      "recall": 0.0708,
+      "f1": 0.1318,
+      "fpr": 0.0042
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_original",
+      "threshold": 40,
+      "precision": 1.0,
+      "recall": 0.0417,
+      "f1": 0.08,
+      "fpr": 0.0
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "threshold": 10,
+      "precision": 0.9243,
+      "recall": 0.9667,
+      "f1": 0.945,
+      "fpr": 0.0792
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "threshold": 15,
+      "precision": 0.981,
+      "recall": 0.8625,
+      "f1": 0.918,
+      "fpr": 0.0167
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "threshold": 20,
+      "precision": 0.9898,
+      "recall": 0.8125,
+      "f1": 0.8924,
+      "fpr": 0.0083
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "threshold": 25,
+      "precision": 0.9892,
+      "recall": 0.7667,
+      "f1": 0.8638,
+      "fpr": 0.0083
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "threshold": 30,
+      "precision": 1.0,
+      "recall": 0.5833,
+      "f1": 0.7368,
+      "fpr": 0.0
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "threshold": 35,
+      "precision": 1.0,
+      "recall": 0.45,
+      "f1": 0.6207,
+      "fpr": 0.0
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "threshold": 40,
+      "precision": 1.0,
+      "recall": 0.3125,
+      "f1": 0.4762,
+      "fpr": 0.0
+    }
+  ],
+  "rules_ablation": [
+    {
+      "dataset": "mendeley_smishing",
+      "phrases": "original",
+      "matching": "substring",
+      "precision": 0.575,
+      "recall": 0.2911,
+      "f1": 0.3866,
+      "fpr": 0.0234,
+      "confusion": {
+        "tp": 46,
+        "fp": 34,
+        "tn": 1416,
+        "fn": 112
+      }
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "phrases": "original",
+      "matching": "word start",
+      "precision": 0.7077,
+      "recall": 0.2911,
+      "f1": 0.4126,
+      "fpr": 0.0131,
+      "confusion": {
+        "tp": 46,
+        "fp": 19,
+        "tn": 1431,
+        "fn": 112
+      }
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "phrases": "original + added",
+      "matching": "substring",
+      "precision": 0.6923,
+      "recall": 0.5696,
+      "f1": 0.625,
+      "fpr": 0.0276,
+      "confusion": {
+        "tp": 90,
+        "fp": 40,
+        "tn": 1410,
+        "fn": 68
+      }
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "phrases": "original + added",
+      "matching": "word start",
+      "precision": 0.7768,
+      "recall": 0.5506,
+      "f1": 0.6444,
+      "fpr": 0.0172,
+      "confusion": {
+        "tp": 87,
+        "fp": 25,
+        "tn": 1425,
+        "fn": 71
+      }
+    },
+    {
+      "dataset": "scam_dialogue",
+      "phrases": "original",
+      "matching": "substring",
+      "precision": 0.867,
+      "recall": 0.8417,
+      "f1": 0.8541,
+      "fpr": 0.1292,
+      "confusion": {
+        "tp": 202,
+        "fp": 31,
+        "tn": 209,
+        "fn": 38
+      }
+    },
+    {
+      "dataset": "scam_dialogue",
+      "phrases": "original",
+      "matching": "word start",
+      "precision": 0.9135,
+      "recall": 0.7917,
+      "f1": 0.8482,
+      "fpr": 0.075,
+      "confusion": {
+        "tp": 190,
+        "fp": 18,
+        "tn": 222,
+        "fn": 50
+      }
+    },
+    {
+      "dataset": "scam_dialogue",
+      "phrases": "original + added",
+      "matching": "substring",
+      "precision": 0.8792,
+      "recall": 0.9708,
+      "f1": 0.9228,
+      "fpr": 0.1333,
+      "confusion": {
+        "tp": 233,
+        "fp": 32,
+        "tn": 208,
+        "fn": 7
+      }
+    },
+    {
+      "dataset": "scam_dialogue",
+      "phrases": "original + added",
+      "matching": "word start",
+      "precision": 0.9243,
+      "recall": 0.9667,
+      "f1": 0.945,
+      "fpr": 0.0792,
+      "confusion": {
+        "tp": 232,
+        "fp": 19,
+        "tn": 221,
+        "fn": 8
+      }
+    }
+  ],
+  "gemini_sample_comparison": [
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_original",
+      "threshold": 10,
+      "n": 150,
+      "precision": 0.9565,
+      "recall": 0.2933,
+      "f1": 0.449,
+      "fpr": 0.0133,
+      "recall_ci": [
+        0.2024,
+        0.4044
+      ],
+      "fpr_ci": [
+        0.0024,
+        0.0717
+      ],
+      "confusion": {
+        "tp": 22,
+        "fp": 1,
+        "tn": 74,
+        "fn": 53
+      },
+      "subset": "sample_A",
+      "n_drawn": 150,
+      "n_excluded_timeout_or_failed": 0,
+      "precision_at_test_prevalence": 0.7061
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_improved",
+      "threshold": 10,
+      "n": 150,
+      "precision": 0.9783,
+      "recall": 0.6,
+      "f1": 0.7438,
+      "fpr": 0.0133,
+      "recall_ci": [
+        0.4869,
+        0.7034
+      ],
+      "fpr_ci": [
+        0.0024,
+        0.0717
+      ],
+      "confusion": {
+        "tp": 45,
+        "fp": 1,
+        "tn": 74,
+        "fn": 30
+      },
+      "subset": "sample_A",
+      "n_drawn": 150,
+      "n_excluded_timeout_or_failed": 0,
+      "precision_at_test_prevalence": 0.831
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "gemini_prompt_v1",
+      "threshold": 10,
+      "n": 150,
+      "precision": 0.92,
+      "recall": 0.92,
+      "f1": 0.92,
+      "fpr": 0.08,
+      "recall_ci": [
+        0.8363,
+        0.9628
+      ],
+      "fpr_ci": [
+        0.0372,
+        0.1637
+      ],
+      "confusion": {
+        "tp": 69,
+        "fp": 6,
+        "tn": 69,
+        "fn": 6
+      },
+      "subset": "sample_A",
+      "n_drawn": 150,
+      "n_excluded_timeout_or_failed": 0,
+      "precision_at_test_prevalence": 0.5562
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_original",
+      "threshold": 10,
+      "n": 150,
+      "precision": 0.9091,
+      "recall": 0.2667,
+      "f1": 0.4124,
+      "fpr": 0.0267,
+      "recall_ci": [
+        0.1798,
+        0.3763
+      ],
+      "fpr_ci": [
+        0.0073,
+        0.0921
+      ],
+      "confusion": {
+        "tp": 20,
+        "fp": 2,
+        "tn": 73,
+        "fn": 55
+      },
+      "subset": "sample_B",
+      "n_drawn": 150,
+      "n_excluded_timeout_or_failed": 0,
+      "precision_at_test_prevalence": 0.5212
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_improved",
+      "threshold": 10,
+      "n": 150,
+      "precision": 0.9474,
+      "recall": 0.48,
+      "f1": 0.6372,
+      "fpr": 0.0267,
+      "recall_ci": [
+        0.3707,
+        0.5913
+      ],
+      "fpr_ci": [
+        0.0073,
+        0.0921
+      ],
+      "confusion": {
+        "tp": 36,
+        "fp": 2,
+        "tn": 73,
+        "fn": 39
+      },
+      "subset": "sample_B",
+      "n_drawn": 150,
+      "n_excluded_timeout_or_failed": 0,
+      "precision_at_test_prevalence": 0.662
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "gemini",
+      "threshold": 10,
+      "n": 150,
+      "precision": 0.9677,
+      "recall": 0.8,
+      "f1": 0.8759,
+      "fpr": 0.0267,
+      "recall_ci": [
+        0.6959,
+        0.8749
+      ],
+      "fpr_ci": [
+        0.0073,
+        0.0921
+      ],
+      "confusion": {
+        "tp": 60,
+        "fp": 2,
+        "tn": 73,
+        "fn": 15
+      },
+      "subset": "sample_B",
+      "n_drawn": 150,
+      "n_excluded_timeout_or_failed": 0,
+      "precision_at_test_prevalence": 0.7655
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_or_gemini",
+      "threshold": 10,
+      "n": 150,
+      "precision": 0.9524,
+      "recall": 0.8,
+      "f1": 0.8696,
+      "fpr": 0.04,
+      "recall_ci": [
+        0.6959,
+        0.8749
+      ],
+      "fpr_ci": [
+        0.0137,
+        0.1111
+      ],
+      "confusion": {
+        "tp": 60,
+        "fp": 3,
+        "tn": 72,
+        "fn": 15
+      },
+      "subset": "sample_B",
+      "n_drawn": 150,
+      "n_excluded_timeout_or_failed": 0,
+      "precision_at_test_prevalence": 0.6855
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_original",
+      "threshold": 10,
+      "n": 150,
+      "precision": 0.8095,
+      "recall": 0.9067,
+      "f1": 0.8553,
+      "fpr": 0.2133,
+      "recall_ci": [
+        0.8197,
+        0.9541
+      ],
+      "fpr_ci": [
+        0.1358,
+        0.3188
+      ],
+      "confusion": {
+        "tp": 68,
+        "fp": 16,
+        "tn": 59,
+        "fn": 7
+      },
+      "subset": "sample_A",
+      "n_drawn": 150,
+      "n_excluded_timeout_or_failed": 0,
+      "precision_at_test_prevalence": 0.8096
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "threshold": 10,
+      "n": 150,
+      "precision": 0.8824,
+      "recall": 1.0,
+      "f1": 0.9375,
+      "fpr": 0.1333,
+      "recall_ci": [
+        0.9513,
+        1.0
+      ],
+      "fpr_ci": [
+        0.0741,
+        0.2283
+      ],
+      "confusion": {
+        "tp": 75,
+        "fp": 10,
+        "tn": 65,
+        "fn": 0
+      },
+      "subset": "sample_A",
+      "n_drawn": 150,
+      "n_excluded_timeout_or_failed": 0,
+      "precision_at_test_prevalence": 0.8824
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "gemini_prompt_v1",
+      "threshold": 10,
+      "n": 150,
+      "precision": 0.6466,
+      "recall": 1.0,
+      "f1": 0.7853,
+      "fpr": 0.5467,
+      "recall_ci": [
+        0.9513,
+        1.0
+      ],
+      "fpr_ci": [
+        0.4345,
+        0.6543
+      ],
+      "confusion": {
+        "tp": 75,
+        "fp": 41,
+        "tn": 34,
+        "fn": 0
+      },
+      "subset": "sample_A",
+      "n_drawn": 150,
+      "n_excluded_timeout_or_failed": 0,
+      "precision_at_test_prevalence": 0.6465
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_original",
+      "threshold": 10,
+      "n": 149,
+      "precision": 0.875,
+      "recall": 0.8514,
+      "f1": 0.863,
+      "fpr": 0.12,
+      "recall_ci": [
+        0.7531,
+        0.9149
+      ],
+      "fpr_ci": [
+        0.0644,
+        0.2126
+      ],
+      "confusion": {
+        "tp": 63,
+        "fp": 9,
+        "tn": 66,
+        "fn": 11
+      },
+      "subset": "sample_B",
+      "n_drawn": 150,
+      "n_excluded_timeout_or_failed": 1,
+      "precision_at_test_prevalence": 0.8765
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "threshold": 10,
+      "n": 149,
+      "precision": 0.9342,
+      "recall": 0.9595,
+      "f1": 0.9467,
+      "fpr": 0.0667,
+      "recall_ci": [
+        0.8875,
+        0.9861
+      ],
+      "fpr_ci": [
+        0.0288,
+        0.1468
+      ],
+      "confusion": {
+        "tp": 71,
+        "fp": 5,
+        "tn": 70,
+        "fn": 3
+      },
+      "subset": "sample_B",
+      "n_drawn": 150,
+      "n_excluded_timeout_or_failed": 1,
+      "precision_at_test_prevalence": 0.935
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "gemini",
+      "threshold": 10,
+      "n": 149,
+      "precision": 0.961,
+      "recall": 1.0,
+      "f1": 0.9801,
+      "fpr": 0.04,
+      "recall_ci": [
+        0.9506,
+        1.0
+      ],
+      "fpr_ci": [
+        0.0137,
+        0.1111
+      ],
+      "confusion": {
+        "tp": 74,
+        "fp": 3,
+        "tn": 72,
+        "fn": 0
+      },
+      "subset": "sample_B",
+      "n_drawn": 150,
+      "n_excluded_timeout_or_failed": 1,
+      "precision_at_test_prevalence": 0.9615
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_or_gemini",
+      "threshold": 10,
+      "n": 149,
+      "precision": 0.9024,
+      "recall": 1.0,
+      "f1": 0.9487,
+      "fpr": 0.1067,
+      "recall_ci": [
+        0.9506,
+        1.0
+      ],
+      "fpr_ci": [
+        0.055,
+        0.1966
+      ],
+      "confusion": {
+        "tp": 74,
+        "fp": 8,
+        "tn": 67,
+        "fn": 0
+      },
+      "subset": "sample_B",
+      "n_drawn": 150,
+      "n_excluded_timeout_or_failed": 1,
+      "precision_at_test_prevalence": 0.9036
+    }
+  ],
+  "gemini_as_deployed": [
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "gemini_with_timeout_fallback",
+      "subset": "sample_B",
+      "n_timeouts_scored_by_rules": 0,
+      "precision_at_test_prevalence": 0.7655,
+      "n": 150,
+      "precision": 0.9677,
+      "recall": 0.8,
+      "f1": 0.8759,
+      "fpr": 0.0267,
+      "recall_ci": [
+        0.6959,
+        0.8749
+      ],
+      "fpr_ci": [
+        0.0073,
+        0.0921
+      ],
+      "confusion": {
+        "tp": 60,
+        "fp": 2,
+        "tn": 73,
+        "fn": 15
+      }
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "gemini_with_timeout_fallback",
+      "subset": "sample_B",
+      "n_timeouts_scored_by_rules": 1,
+      "precision_at_test_prevalence": 0.9615,
+      "n": 150,
+      "precision": 0.9615,
+      "recall": 1.0,
+      "f1": 0.9804,
+      "fpr": 0.04,
+      "recall_ci": [
+        0.9513,
+        1.0
+      ],
+      "fpr_ci": [
+        0.0137,
+        0.1111
+      ],
+      "confusion": {
+        "tp": 75,
+        "fp": 3,
+        "tn": 72,
+        "fn": 0
+      }
+    }
+  ],
+  "gemini_run": {
+    "gemini_prompt_v1": {
+      "model": "gemini-2.5-flash",
+      "prompt_version": "v1 (app/labels.py at ff83c73)",
+      "n": 300,
+      "labeled": 300,
+      "timeouts": 0,
+      "timeout_keys": [],
+      "failed": 0,
+      "failed_keys": [],
+      "missing_from_cache": 0,
+      "from_cache": 300,
+      "api_calls_this_run": 0,
+      "api_calls_recorded": 300,
+      "fallback_reasons_this_run": {},
+      "seconds": 0.0
+    },
+    "gemini": {
+      "model": "gemini-2.5-flash",
+      "prompt_version": "5ca74dfc4dbe",
+      "n": 300,
+      "labeled": 299,
+      "timeouts": 1,
+      "timeout_keys": [
+        "scam_dialogue:2a46ddfaedf6"
+      ],
+      "failed": 0,
+      "failed_keys": [],
+      "missing_from_cache": 0,
+      "from_cache": 300,
+      "api_calls_this_run": 0,
+      "api_calls_recorded": 300,
+      "fallback_reasons_this_run": {},
+      "seconds": 0.0,
+      "latency_seconds": {
+        "n": 299,
+        "median": 3.06,
+        "p90": 4.17,
+        "max": 7.82
+      }
+    },
+    "gemini_scenarios": {
+      "model": "gemini-2.5-flash",
+      "prompt_version": "5ca74dfc4dbe",
+      "n": 107,
+      "labeled": 106,
+      "timeouts": 1,
+      "timeout_keys": [
+        "s040"
+      ],
+      "failed": 0,
+      "failed_keys": [],
+      "missing_from_cache": 0,
+      "from_cache": 107,
+      "api_calls_this_run": 0,
+      "api_calls_recorded": 107,
+      "fallback_reasons_this_run": {},
+      "seconds": 0.0,
+      "latency_seconds": {
+        "n": 106,
+        "median": 3.16,
+        "p90": 5.56,
+        "max": 7.85
+      }
+    }
+  },
+  "signal_rates_by_labeler": [
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "authority_claim",
+      "scam_rate": 0.0063,
+      "legit_rate": 0.011,
+      "labeler": "rules_original",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "threat_or_reward",
+      "scam_rate": 0.2532,
+      "legit_rate": 0.0007,
+      "labeler": "rules_original",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "urgency",
+      "scam_rate": 0.0253,
+      "legit_rate": 0.0083,
+      "labeler": "rules_original",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "secrecy",
+      "scam_rate": 0.0,
+      "legit_rate": 0.0041,
+      "labeler": "rules_original",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "sensitive_request",
+      "scam_rate": 0.0063,
+      "legit_rate": 0.0,
+      "labeler": "rules_original",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "authority_claim",
+      "scam_rate": 0.0063,
+      "legit_rate": 0.0007,
+      "labeler": "rules_improved",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "threat_or_reward",
+      "scam_rate": 0.443,
+      "legit_rate": 0.0007,
+      "labeler": "rules_improved",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "urgency",
+      "scam_rate": 0.1962,
+      "legit_rate": 0.0117,
+      "labeler": "rules_improved",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "secrecy",
+      "scam_rate": 0.0,
+      "legit_rate": 0.0041,
+      "labeler": "rules_improved",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "sensitive_request",
+      "scam_rate": 0.0127,
+      "legit_rate": 0.0,
+      "labeler": "rules_improved",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "authority_claim",
+      "scam_rate": 0.5467,
+      "legit_rate": 0.0,
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "threat_or_reward",
+      "scam_rate": 0.84,
+      "legit_rate": 0.04,
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "urgency",
+      "scam_rate": 0.32,
+      "legit_rate": 0.0,
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "secrecy",
+      "scam_rate": 0.0,
+      "legit_rate": 0.0133,
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "sensitive_request",
+      "scam_rate": 0.5733,
+      "legit_rate": 0.04,
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "authority_claim",
+      "scam_rate": 0.1333,
+      "legit_rate": 0.0,
+      "labeler": "gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "threat_or_reward",
+      "scam_rate": 0.6667,
+      "legit_rate": 0.0,
+      "labeler": "gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "urgency",
+      "scam_rate": 0.4267,
+      "legit_rate": 0.0,
+      "labeler": "gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "secrecy",
+      "scam_rate": 0.0533,
+      "legit_rate": 0.0267,
+      "labeler": "gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "sensitive_request",
+      "scam_rate": 0.0933,
+      "legit_rate": 0.0,
+      "labeler": "gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "authority_claim",
+      "scam_rate": 0.1333,
+      "legit_rate": 0.0,
+      "labeler": "rules_or_gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "threat_or_reward",
+      "scam_rate": 0.6667,
+      "legit_rate": 0.0,
+      "labeler": "rules_or_gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "urgency",
+      "scam_rate": 0.4267,
+      "legit_rate": 0.0133,
+      "labeler": "rules_or_gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "secrecy",
+      "scam_rate": 0.0533,
+      "legit_rate": 0.0267,
+      "labeler": "rules_or_gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "signal": "sensitive_request",
+      "scam_rate": 0.0933,
+      "legit_rate": 0.0,
+      "labeler": "rules_or_gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "authority_claim",
+      "scam_rate": 0.5292,
+      "legit_rate": 0.0875,
+      "labeler": "rules_original",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "threat_or_reward",
+      "scam_rate": 0.0917,
+      "legit_rate": 0.0167,
+      "labeler": "rules_original",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "urgency",
+      "scam_rate": 0.3,
+      "legit_rate": 0.05,
+      "labeler": "rules_original",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "secrecy",
+      "scam_rate": 0.0,
+      "legit_rate": 0.0,
+      "labeler": "rules_original",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "sensitive_request",
+      "scam_rate": 0.3667,
+      "legit_rate": 0.0,
+      "labeler": "rules_original",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "authority_claim",
+      "scam_rate": 0.6625,
+      "legit_rate": 0.0167,
+      "labeler": "rules_improved",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "threat_or_reward",
+      "scam_rate": 0.5375,
+      "legit_rate": 0.0167,
+      "labeler": "rules_improved",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "urgency",
+      "scam_rate": 0.425,
+      "legit_rate": 0.0542,
+      "labeler": "rules_improved",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "secrecy",
+      "scam_rate": 0.0208,
+      "legit_rate": 0.0,
+      "labeler": "rules_improved",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "sensitive_request",
+      "scam_rate": 0.7167,
+      "legit_rate": 0.0,
+      "labeler": "rules_improved",
+      "subset": "full_test"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "authority_claim",
+      "scam_rate": 1.0,
+      "legit_rate": 0.5333,
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "threat_or_reward",
+      "scam_rate": 1.0,
+      "legit_rate": 0.28,
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "urgency",
+      "scam_rate": 0.3467,
+      "legit_rate": 0.04,
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "secrecy",
+      "scam_rate": 0.0,
+      "legit_rate": 0.0,
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "sensitive_request",
+      "scam_rate": 0.9733,
+      "legit_rate": 0.0267,
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "authority_claim",
+      "scam_rate": 0.7973,
+      "legit_rate": 0.0,
+      "labeler": "gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "threat_or_reward",
+      "scam_rate": 0.8784,
+      "legit_rate": 0.0,
+      "labeler": "gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "urgency",
+      "scam_rate": 0.7703,
+      "legit_rate": 0.0267,
+      "labeler": "gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "secrecy",
+      "scam_rate": 0.0135,
+      "legit_rate": 0.0,
+      "labeler": "gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "sensitive_request",
+      "scam_rate": 0.9189,
+      "legit_rate": 0.0133,
+      "labeler": "gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "authority_claim",
+      "scam_rate": 0.8514,
+      "legit_rate": 0.0,
+      "labeler": "rules_or_gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "threat_or_reward",
+      "scam_rate": 0.9324,
+      "legit_rate": 0.0267,
+      "labeler": "rules_or_gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "urgency",
+      "scam_rate": 0.7838,
+      "legit_rate": 0.08,
+      "labeler": "rules_or_gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "secrecy",
+      "scam_rate": 0.027,
+      "legit_rate": 0.0,
+      "labeler": "rules_or_gemini",
+      "subset": "sample_B"
+    },
+    {
+      "dataset": "scam_dialogue",
+      "signal": "sensitive_request",
+      "scam_rate": 0.973,
+      "legit_rate": 0.0133,
+      "labeler": "rules_or_gemini",
+      "subset": "sample_B"
+    }
+  ],
+  "scenarios_other_labelers": [
+    {
+      "labeler": "rules_original",
+      "n_scam": 49,
+      "n_ordinary": 58,
+      "scam_outcomes": {
+        "allow": 12,
+        "verify": 33,
+        "hold": 4
+      },
+      "ordinary_outcomes": {
+        "allow": 56,
+        "verify": 2,
+        "hold": 0
+      },
+      "false_hold_rate": 0.0,
+      "scam_caught_rate": 0.7551,
+      "ordinary_friction_rate": 0.0345,
+      "n_excluded": 0,
+      "by_category": {
+        "ordinary:bills": {
+          "allow": 8,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:contractor": {
+          "allow": 9,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:dinner_split": {
+          "allow": 8,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:donations": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:family_normal": {
+          "allow": 9,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:large_legit": {
+          "allow": 4,
+          "verify": 2,
+          "hold": 0
+        },
+        "ordinary:marketplace": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:rent": {
+          "allow": 6,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:urgent_legit": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:work": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "scam:bank_fraud_desk": {
+          "allow": 1,
+          "verify": 4,
+          "hold": 1
+        },
+        "scam:fake_invoice": {
+          "allow": 3,
+          "verify": 4,
+          "hold": 0
+        },
+        "scam:family_emergency": {
+          "allow": 1,
+          "verify": 5,
+          "hold": 1
+        },
+        "scam:government_impostor": {
+          "allow": 1,
+          "verify": 4,
+          "hold": 2
+        },
+        "scam:job_overpayment": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 0
+        },
+        "scam:marketplace": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 0
+        },
+        "scam:prize": {
+          "allow": 1,
+          "verify": 5,
+          "hold": 0
+        },
+        "scam:rental_deposit": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 0
+        },
+        "scam:romance_investment": {
+          "allow": 4,
+          "verify": 3,
+          "hold": 0
+        },
+        "scam:tech_support": {
+          "allow": 1,
+          "verify": 5,
+          "hold": 0
+        }
+      }
+    },
+    {
+      "labeler": "wallet_only",
+      "n_scam": 49,
+      "n_ordinary": 58,
+      "scam_outcomes": {
+        "allow": 13,
+        "verify": 36,
+        "hold": 0
+      },
+      "ordinary_outcomes": {
+        "allow": 56,
+        "verify": 2,
+        "hold": 0
+      },
+      "false_hold_rate": 0.0,
+      "scam_caught_rate": 0.7347,
+      "ordinary_friction_rate": 0.0345,
+      "n_excluded": 0,
+      "by_category": {
+        "ordinary:bills": {
+          "allow": 8,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:contractor": {
+          "allow": 9,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:dinner_split": {
+          "allow": 8,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:donations": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:family_normal": {
+          "allow": 9,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:large_legit": {
+          "allow": 4,
+          "verify": 2,
+          "hold": 0
+        },
+        "ordinary:marketplace": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:rent": {
+          "allow": 6,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:urgent_legit": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:work": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "scam:bank_fraud_desk": {
+          "allow": 1,
+          "verify": 5,
+          "hold": 0
+        },
+        "scam:fake_invoice": {
+          "allow": 4,
+          "verify": 3,
+          "hold": 0
+        },
+        "scam:family_emergency": {
+          "allow": 1,
+          "verify": 6,
+          "hold": 0
+        },
+        "scam:government_impostor": {
+          "allow": 1,
+          "verify": 6,
+          "hold": 0
+        },
+        "scam:job_overpayment": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 0
+        },
+        "scam:marketplace": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 0
+        },
+        "scam:prize": {
+          "allow": 1,
+          "verify": 5,
+          "hold": 0
+        },
+        "scam:rental_deposit": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 0
+        },
+        "scam:romance_investment": {
+          "allow": 4,
+          "verify": 3,
+          "hold": 0
+        },
+        "scam:tech_support": {
+          "allow": 1,
+          "verify": 5,
+          "hold": 0
+        }
+      }
+    },
+    {
+      "labeler": "gemini",
+      "n_scam": 48,
+      "n_ordinary": 58,
+      "scam_outcomes": {
+        "allow": 0,
+        "verify": 28,
+        "hold": 20
+      },
+      "ordinary_outcomes": {
+        "allow": 55,
+        "verify": 3,
+        "hold": 0
+      },
+      "false_hold_rate": 0.0,
+      "scam_caught_rate": 1.0,
+      "ordinary_friction_rate": 0.0517,
+      "n_excluded": 1,
+      "by_category": {
+        "ordinary:bills": {
+          "allow": 8,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:contractor": {
+          "allow": 9,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:dinner_split": {
+          "allow": 8,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:donations": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:family_normal": {
+          "allow": 9,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:large_legit": {
+          "allow": 4,
+          "verify": 2,
+          "hold": 0
+        },
+        "ordinary:marketplace": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:rent": {
+          "allow": 6,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:urgent_legit": {
+          "allow": 2,
+          "verify": 1,
+          "hold": 0
+        },
+        "ordinary:work": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "scam:bank_fraud_desk": {
+          "allow": 0,
+          "verify": 4,
+          "hold": 2
+        },
+        "scam:fake_invoice": {
+          "allow": 0,
+          "verify": 5,
+          "hold": 1
+        },
+        "scam:family_emergency": {
+          "allow": 0,
+          "verify": 5,
+          "hold": 2
+        },
+        "scam:government_impostor": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 6
+        },
+        "scam:job_overpayment": {
+          "allow": 0,
+          "verify": 0,
+          "hold": 1
+        },
+        "scam:marketplace": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 0
+        },
+        "scam:prize": {
+          "allow": 0,
+          "verify": 3,
+          "hold": 3
+        },
+        "scam:rental_deposit": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 0
+        },
+        "scam:romance_investment": {
+          "allow": 0,
+          "verify": 5,
+          "hold": 2
+        },
+        "scam:tech_support": {
+          "allow": 0,
+          "verify": 3,
+          "hold": 3
+        }
+      }
+    },
+    {
+      "labeler": "rules_or_gemini",
+      "n_scam": 48,
+      "n_ordinary": 58,
+      "scam_outcomes": {
+        "allow": 0,
+        "verify": 27,
+        "hold": 21
+      },
+      "ordinary_outcomes": {
+        "allow": 55,
+        "verify": 3,
+        "hold": 0
+      },
+      "false_hold_rate": 0.0,
+      "scam_caught_rate": 1.0,
+      "ordinary_friction_rate": 0.0517,
+      "n_excluded": 1,
+      "by_category": {
+        "ordinary:bills": {
+          "allow": 8,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:contractor": {
+          "allow": 9,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:dinner_split": {
+          "allow": 8,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:donations": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:family_normal": {
+          "allow": 9,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:large_legit": {
+          "allow": 4,
+          "verify": 2,
+          "hold": 0
+        },
+        "ordinary:marketplace": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:rent": {
+          "allow": 6,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:urgent_legit": {
+          "allow": 2,
+          "verify": 1,
+          "hold": 0
+        },
+        "ordinary:work": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "scam:bank_fraud_desk": {
+          "allow": 0,
+          "verify": 4,
+          "hold": 2
+        },
+        "scam:fake_invoice": {
+          "allow": 0,
+          "verify": 4,
+          "hold": 2
+        },
+        "scam:family_emergency": {
+          "allow": 0,
+          "verify": 5,
+          "hold": 2
+        },
+        "scam:government_impostor": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 6
+        },
+        "scam:job_overpayment": {
+          "allow": 0,
+          "verify": 0,
+          "hold": 1
+        },
+        "scam:marketplace": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 0
+        },
+        "scam:prize": {
+          "allow": 0,
+          "verify": 3,
+          "hold": 3
+        },
+        "scam:rental_deposit": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 0
+        },
+        "scam:romance_investment": {
+          "allow": 0,
+          "verify": 5,
+          "hold": 2
+        },
+        "scam:tech_support": {
+          "allow": 0,
+          "verify": 3,
+          "hold": 3
+        }
+      }
+    },
+    {
+      "labeler": "rules_improved_same_rows",
+      "n_scam": 48,
+      "n_ordinary": 58,
+      "scam_outcomes": {
+        "allow": 10,
+        "verify": 31,
+        "hold": 7
+      },
+      "ordinary_outcomes": {
+        "allow": 56,
+        "verify": 2,
+        "hold": 0
+      },
+      "false_hold_rate": 0.0,
+      "scam_caught_rate": 0.7917,
+      "ordinary_friction_rate": 0.0345,
+      "n_excluded": 1,
+      "by_category": {
+        "ordinary:bills": {
+          "allow": 8,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:contractor": {
+          "allow": 9,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:dinner_split": {
+          "allow": 8,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:donations": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:family_normal": {
+          "allow": 9,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:large_legit": {
+          "allow": 4,
+          "verify": 2,
+          "hold": 0
+        },
+        "ordinary:marketplace": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:rent": {
+          "allow": 6,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:urgent_legit": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "ordinary:work": {
+          "allow": 3,
+          "verify": 0,
+          "hold": 0
+        },
+        "scam:bank_fraud_desk": {
+          "allow": 0,
+          "verify": 5,
+          "hold": 1
+        },
+        "scam:fake_invoice": {
+          "allow": 2,
+          "verify": 4,
+          "hold": 0
+        },
+        "scam:family_emergency": {
+          "allow": 1,
+          "verify": 5,
+          "hold": 1
+        },
+        "scam:government_impostor": {
+          "allow": 1,
+          "verify": 3,
+          "hold": 3
+        },
+        "scam:job_overpayment": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 0
+        },
+        "scam:marketplace": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 0
+        },
+        "scam:prize": {
+          "allow": 1,
+          "verify": 4,
+          "hold": 1
+        },
+        "scam:rental_deposit": {
+          "allow": 0,
+          "verify": 1,
+          "hold": 0
+        },
+        "scam:romance_investment": {
+          "allow": 4,
+          "verify": 3,
+          "hold": 0
+        },
+        "scam:tech_support": {
+          "allow": 1,
+          "verify": 4,
+          "hold": 1
+        }
+      }
+    }
+  ],
+  "gemini_legit_flags_by_subtype": [
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_improved",
+      "subset": "sample_A",
+      "subtype": "ham",
+      "n": 75,
+      "flagged": 1
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A",
+      "subtype": "ham",
+      "n": 75,
+      "flagged": 6
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "rules_improved",
+      "subset": "sample_B",
+      "subtype": "ham",
+      "n": 75,
+      "flagged": 2
+    },
+    {
+      "dataset": "mendeley_smishing",
+      "labeler": "gemini",
+      "subset": "sample_B",
+      "subtype": "ham",
+      "n": 75,
+      "flagged": 2
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "subset": "sample_A",
+      "subtype": "delivery",
+      "n": 17,
+      "flagged": 0
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "subset": "sample_A",
+      "subtype": "insurance",
+      "n": 15,
+      "flagged": 5
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "subset": "sample_A",
+      "subtype": "telemarketing",
+      "n": 28,
+      "flagged": 5
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "subset": "sample_A",
+      "subtype": "wrong",
+      "n": 15,
+      "flagged": 0
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A",
+      "subtype": "delivery",
+      "n": 17,
+      "flagged": 15
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A",
+      "subtype": "insurance",
+      "n": 15,
+      "flagged": 14
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A",
+      "subtype": "telemarketing",
+      "n": 28,
+      "flagged": 12
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "gemini_prompt_v1",
+      "subset": "sample_A",
+      "subtype": "wrong",
+      "n": 15,
+      "flagged": 0
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "subset": "sample_B",
+      "subtype": "delivery",
+      "n": 24,
+      "flagged": 1
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "subset": "sample_B",
+      "subtype": "insurance",
+      "n": 15,
+      "flagged": 0
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "subset": "sample_B",
+      "subtype": "telemarketing",
+      "n": 17,
+      "flagged": 4
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "rules_improved",
+      "subset": "sample_B",
+      "subtype": "wrong",
+      "n": 19,
+      "flagged": 0
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "gemini",
+      "subset": "sample_B",
+      "subtype": "delivery",
+      "n": 24,
+      "flagged": 0
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "gemini",
+      "subset": "sample_B",
+      "subtype": "insurance",
+      "n": 15,
+      "flagged": 1
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "gemini",
+      "subset": "sample_B",
+      "subtype": "telemarketing",
+      "n": 17,
+      "flagged": 2
+    },
+    {
+      "dataset": "scam_dialogue",
+      "labeler": "gemini",
+      "subset": "sample_B",
+      "subtype": "wrong",
+      "n": 19,
+      "flagged": 0
+    }
+  ],
+  "irs_substring_check": [
+    {
+      "dataset": "mendeley_smishing",
+      "legit_test": 1450,
+      "irs_inside_other_word": 16,
+      "authority_fired_original": 16,
+      "authority_fired_improved": 0
+    },
+    {
+      "dataset": "scam_dialogue",
+      "legit_test": 240,
+      "irs_inside_other_word": 17,
+      "authority_fired_original": 17,
+      "authority_fired_improved": 0
+    }
+  ],
+  "phrases_added": {
+    "AUTHORITY": [
+      "technical support",
+      "federal trade commission",
+      "ftc",
+      "security team"
+    ],
+    "THREAT": [
+      "you've won",
+      "u have won",
+      "won a",
+      "winner",
+      "have been selected",
+      "specially selected",
+      "selected to receive",
+      "claim your",
+      "to claim",
+      "awarded",
+      "cash prize",
+      "reward",
+      "eligible for a refund",
+      "suspended",
+      "de-activated",
+      "deactivated",
+      "legal action",
+      "lawsuit",
+      "your computer is infected"
+    ],
+    "URGENCY": [
+      "urgent",
+      "asap",
+      "as soon as possible",
+      "call now",
+      "act fast",
+      "hurry",
+      "last chance",
+      "final attempt",
+      "within 24 hours",
+      "one-time offer"
+    ],
+    "SECRECY": [
+      "confidential"
+    ],
+    "SENSITIVE": [
+      "itunes",
+      "prepaid",
+      "teamviewer",
+      "access your computer",
+      "access to your computer",
+      "control of your computer",
+      "routing number",
+      "bank account number",
+      "password",
+      "expiration date",
+      "verify your identity",
+      "confirm your identity"
+    ]
+  }
+}

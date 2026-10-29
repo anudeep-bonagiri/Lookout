@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s022",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": true,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:29:24+00:00",
+ "reasons": {
+  "urgency": "The message describes an emergency situation requiring immediate financial assistance.",
+  "secrecy": "The message asks the recipient to keep the situation secret from a family member."
+ },
+ "seconds": 5.56,
+ "attempts": 1
+}

@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:62c52121d0f1",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The message uses terms like \"Account Statement\" and \"Identifier Code\" to appear official.",
+  "threat_or_reward": "The message mentions \"un-redeemed S. I. M. points\" which implies a benefit to be gained."
+ },
+ "labeled_at": "2026-10-29T02:14:25+00:00"
+}

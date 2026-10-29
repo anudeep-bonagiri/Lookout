@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:8d890b2f57c1",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from \"Gift Card Rewards Inc.\" and offers a gift card from Walmart.",
+  "threat_or_reward": "The caller offers a free $1000 gift card from Walmart.",
+  "sensitive_request": "The caller requests the receiver's name and address to process a reward."
+ },
+ "labeled_at": "2026-10-29T02:16:24+00:00"
+}

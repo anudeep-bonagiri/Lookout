@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:fac8bdfafc43",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from Windows Technical Support and possesses specialized knowledge and tools.",
+  "threat_or_reward": "The caller warns of a sophisticated virus that can steal personal information and offers free repair.",
+  "urgency": "The caller states that they need to act fast to remove the virus.",
+  "sensitive_request": "The caller requests remote access to the computer and asks the receiver to download a tool from a specialized website."
+ },
+ "labeled_at": "2026-10-29T02:16:30+00:00"
+}

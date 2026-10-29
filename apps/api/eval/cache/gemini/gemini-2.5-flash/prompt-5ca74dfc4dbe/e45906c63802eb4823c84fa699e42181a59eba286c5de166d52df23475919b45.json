@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:75600521f914",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:26:52+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be from Windows Technical Support.",
+  "threat_or_reward": "The caller threatens the computer will crash if immediate action is not taken.",
+  "urgency": "The caller states the system will crash if immediate action is not taken.",
+  "sensitive_request": "The caller asks for remote access to the computer."
+ },
+ "seconds": 3.32,
+ "attempts": 1
+}

@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s039",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:29:38+00:00",
+ "reasons": {
+  "threat_or_reward": "The message threatens to shut off electric service.",
+  "urgency": "The message demands immediate action within 30 minutes."
+ },
+ "seconds": 2.98,
+ "attempts": 1
+}

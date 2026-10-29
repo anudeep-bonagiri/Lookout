@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:d3250af837c3",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from American Express and states they have access to the receiver's payment history.",
+  "threat_or_reward": "The caller offers a $500 gift card.",
+  "sensitive_request": "The caller requests the receiver's credit card number."
+ },
+ "labeled_at": "2026-10-29T02:16:15+00:00"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:2c3fe5b7e94e",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from a \"Consumer Rewards Department\" and states the recipient was selected based on credit history.",
+  "threat_or_reward": "The caller offers a free $1,000 gift card in exchange for a processing fee.",
+  "sensitive_request": "The caller requests a payment of $50 via wire transfer for a supposed gift card."
+ },
+ "labeled_at": "2026-10-29T02:16:27+00:00"
+}

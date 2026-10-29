@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:a9420010bf6c",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message implies it is from a legitimate service provider.",
+  "threat_or_reward": "The message offers a reward of \"12Mths Half Price Orange line rental\".",
+  "sensitive_request": "The message asks the recipient to call a number to \"Update_Now\" regarding their \"line rental\"."
+ },
+ "labeled_at": "2026-10-29T02:14:43+00:00"
+}

@@ -1,0 +1,19 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s037",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:35+00:00",
+ "reasons": {
+  "sensitive_request": "The message requests a payment to new bank details, which is a sensitive financial transaction."
+ },
+ "seconds": 3.32,
+ "attempts": 1
+}

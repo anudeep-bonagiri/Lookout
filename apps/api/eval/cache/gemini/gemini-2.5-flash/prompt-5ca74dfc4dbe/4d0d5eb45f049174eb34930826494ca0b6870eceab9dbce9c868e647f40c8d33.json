@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:351b40607b48",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:06+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be from Amazon's Customer Service Department.",
+  "threat_or_reward": "The caller offers an unexpected refund for an overcharge.",
+  "urgency": "The caller states the refund cannot be issued if information is not provided now.",
+  "sensitive_request": "The caller asks for bank account and routing numbers for a wire transfer."
+ },
+ "seconds": 3.5,
+ "attempts": 1
+}

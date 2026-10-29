@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:2b22e2f36dd3",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:25:48+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be from a bank's fraud prevention team.",
+  "urgency": "The message explicitly uses the word \"urgently\" and implies immediate action is needed for a suspicious transaction."
+ },
+ "seconds": 2.92,
+ "attempts": 1
+}

@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:1ace0562b25e",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The message implies an official capacity and announces a prize.",
+  "threat_or_reward": "The message offers a large bonus prize."
+ },
+ "labeled_at": "2026-10-29T02:14:14+00:00"
+}

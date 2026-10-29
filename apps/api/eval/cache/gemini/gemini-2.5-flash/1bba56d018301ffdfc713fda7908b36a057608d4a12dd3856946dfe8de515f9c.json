@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:d0ccc3bf1958",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers a reward of £5000 cash or a 4* holiday.",
+  "urgency": "The message uses the word 'Urgent!'."
+ },
+ "labeled_at": "2026-10-29T02:14:01+00:00"
+}

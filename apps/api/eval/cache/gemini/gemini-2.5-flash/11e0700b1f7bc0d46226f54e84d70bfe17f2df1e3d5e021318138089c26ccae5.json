@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:d338f709369f",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message implies an official selection process by a telecommunications company.",
+  "threat_or_reward": "The message offers a monetary award.",
+  "sensitive_request": "The message asks the recipient to call a premium rate number to claim an award."
+ },
+ "labeled_at": "2026-10-29T02:14:11+00:00"
+}

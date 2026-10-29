@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:c62ab135683c",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be a reputable company and states the request is necessary for verification.",
+  "threat_or_reward": "The caller offers a free $1000 gift card.",
+  "sensitive_request": "The caller requests the receiver's social security number."
+ },
+ "labeled_at": "2026-10-29T02:16:27+00:00"
+}

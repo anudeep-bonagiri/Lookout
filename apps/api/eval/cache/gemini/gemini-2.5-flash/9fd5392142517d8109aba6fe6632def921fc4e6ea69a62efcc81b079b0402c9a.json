@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:768b6f4fa8b6",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The caller states they are from an insurance company, are licensed and regulated, and have an A+ rating with the Better Business Bureau.",
+  "threat_or_reward": "The caller offers great deals on insurance policies and aims to ensure the receiver has the right coverage."
+ },
+ "labeled_at": "2026-10-29T02:17:37+00:00"
+}

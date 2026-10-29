@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:a924fc67d600",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message claims to be from customer care and states an account will be blocked.",
+  "threat_or_reward": "The message threatens to block the customer's account.",
+  "urgency": "The message states the account will be blocked within 24 hours and asks for immediate contact.",
+  "sensitive_request": "The message requests the customer to call a number to verify an expired account, which likely involves sensitive personal information."
+ },
+ "labeled_at": "2026-10-29T02:14:23+00:00"
+}

@@ -1,0 +1,15 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:0812d03f218a",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The message is presented as a customer service announcement from a delivery service."
+ },
+ "labeled_at": "2026-10-29T02:14:38+00:00"
+}

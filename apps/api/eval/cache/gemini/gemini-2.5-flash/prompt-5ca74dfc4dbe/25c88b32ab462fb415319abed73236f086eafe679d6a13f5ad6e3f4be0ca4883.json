@@ -1,0 +1,10 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s040",
+ "status": "timeout",
+ "signals": {},
+ "labeled_at": "2026-10-29T02:29:45+00:00",
+ "seconds": 8.0,
+ "attempts": 1
+}

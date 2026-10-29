@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:0ed3c5feddcd",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The caller identifies themselves as an insurance agent from a specific company and provides verifiable credentials.",
+  "threat_or_reward": "The caller offers exclusive benefits and guaranteed cash value accumulation."
+ },
+ "labeled_at": "2026-10-29T02:17:17+00:00"
+}

@@ -1,0 +1,19 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:0e165b507436",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:25:12+00:00",
+ "reasons": {
+  "threat_or_reward": "The message promises a prize or winnings the recipient did not expect."
+ },
+ "seconds": 2.33,
+ "attempts": 1
+}

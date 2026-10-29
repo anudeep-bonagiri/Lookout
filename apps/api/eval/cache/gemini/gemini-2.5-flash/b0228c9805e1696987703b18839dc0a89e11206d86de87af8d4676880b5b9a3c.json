@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:b48a78a00969",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers a reward in the form of cash or a travel voucher.",
+  "sensitive_request": "The message asks the recipient to call a premium rate number, incurring a cost."
+ },
+ "labeled_at": "2026-10-29T02:13:42+00:00"
+}

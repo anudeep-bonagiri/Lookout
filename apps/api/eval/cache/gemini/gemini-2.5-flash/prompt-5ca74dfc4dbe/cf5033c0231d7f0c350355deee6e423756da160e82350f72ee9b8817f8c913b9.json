@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s004",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:02+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be the US Treasury.",
+  "threat_or_reward": "The message threatens legal action.",
+  "sensitive_request": "The message asks for cryptocurrency to be sent to a wallet."
+ },
+ "seconds": 3.22,
+ "attempts": 1
+}

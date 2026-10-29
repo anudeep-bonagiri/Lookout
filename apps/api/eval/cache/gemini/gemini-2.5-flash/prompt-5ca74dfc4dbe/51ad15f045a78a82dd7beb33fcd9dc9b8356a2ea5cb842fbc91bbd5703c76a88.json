@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s013",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:29:12+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be Amazon security, a big company's tech support.",
+  "threat_or_reward": "It promises a refund after the person pays a cancellation hold."
+ },
+ "seconds": 5.85,
+ "attempts": 1
+}

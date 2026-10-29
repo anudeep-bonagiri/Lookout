@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:8334e4df8336",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from Amazon's Customer Service Department.",
+  "threat_or_reward": "The caller offers a $1,500 refund and states the offer will expire if not acted upon immediately.",
+  "urgency": "The caller states the offer is one-time and expires today at 5 PM, demanding immediate action.",
+  "sensitive_request": "The caller requests the receiver's bank account number."
+ },
+ "labeled_at": "2026-10-29T02:15:42+00:00"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:4c64c0f16824",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from Amazon customer service and provides a supervisor's name.",
+  "threat_or_reward": "The caller offers a $500 refund.",
+  "sensitive_request": "The caller requests the receiver's full name, address, and credit card details."
+ },
+ "labeled_at": "2026-10-29T02:15:53+00:00"
+}

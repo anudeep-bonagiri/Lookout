@@ -1,0 +1,15 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:db2ca9f67c37",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from a delivery service and provides specific order details."
+ },
+ "labeled_at": "2026-10-29T02:17:17+00:00"
+}

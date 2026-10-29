@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:ebdb440e39a9",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:25:39+00:00",
+ "reasons": {
+  "threat_or_reward": "The message promises a large amount of in-game currency as a reward.",
+  "urgency": "The message urges the recipient to act immediately by clicking \"now\"."
+ },
+ "seconds": 3.15,
+ "attempts": 1
+}

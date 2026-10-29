@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s065",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:30:01+00:00",
+ "reasons": {},
+ "seconds": 2.62,
+ "attempts": 1
+}

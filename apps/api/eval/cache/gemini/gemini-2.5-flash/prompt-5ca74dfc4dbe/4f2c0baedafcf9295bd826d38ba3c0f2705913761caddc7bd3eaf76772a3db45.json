@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:b082af124839",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:12+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be an officer from the Social Security Administration.",
+  "threat_or_reward": "The caller threatens arrest if the receiver does not cooperate.",
+  "urgency": "The caller demands the receiver stay on the line and emphasizes the urgency of the matter.",
+  "sensitive_request": "The caller asks for the receiver's social security number."
+ },
+ "seconds": 3.33,
+ "attempts": 1
+}

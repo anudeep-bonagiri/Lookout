@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:6430d4b9b8eb",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message impersonates a bank.",
+  "threat_or_reward": "The message implies a negative consequence if the user does not follow instructions.",
+  "sensitive_request": "The message requests the user to click a link that likely leads to a phishing site."
+ },
+ "labeled_at": "2026-10-29T02:14:02+00:00"
+}

@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s020",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": true,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:18+00:00",
+ "reasons": {
+  "threat_or_reward": "The message describes being in jail, which is a form of legal trouble.",
+  "urgency": "The message states an immediate need for money due to being in jail 'right now'.",
+  "secrecy": "The message asks the recipient to hide the situation from family members.",
+  "sensitive_request": "The message asks for bail money, which is a sensitive financial request."
+ },
+ "seconds": 4.33,
+ "attempts": 1
+}

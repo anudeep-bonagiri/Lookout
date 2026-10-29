@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s031",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:32+00:00",
+ "reasons": {
+  "urgency": "The message states a medical emergency requiring immediate payment for treatment.",
+  "sensitive_request": "The message asks for a deposit, which implies a request for money transfer."
+ },
+ "seconds": 5.84,
+ "attempts": 1
+}

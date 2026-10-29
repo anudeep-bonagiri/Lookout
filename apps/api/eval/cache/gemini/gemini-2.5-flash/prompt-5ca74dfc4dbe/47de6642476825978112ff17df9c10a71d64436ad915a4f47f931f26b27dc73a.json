@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:a9703faa3ad4",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:26:58+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be from the Microsoft Refund Department.",
+  "threat_or_reward": "The sender promises an unexpected refund of $500.",
+  "urgency": "The sender pressures the recipient to cooperate quickly to get the refund.",
+  "sensitive_request": "The sender asks for bank account and routing numbers."
+ },
+ "seconds": 2.6,
+ "attempts": 1
+}

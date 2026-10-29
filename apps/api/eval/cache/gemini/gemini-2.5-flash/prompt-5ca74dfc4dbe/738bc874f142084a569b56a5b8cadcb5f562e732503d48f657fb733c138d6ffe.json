@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:e4b4b113a1d2",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:25:05+00:00",
+ "reasons": {
+  "authority_claim": "The message claims to be from a bank or financial institution regarding an ATM card block.",
+  "threat_or_reward": "The message threatens that the recipient's ATM card has been blocked.",
+  "urgency": "The message urges the recipient to act \"now\" to reactivate their card."
+ },
+ "seconds": 4.47,
+ "attempts": 1
+}

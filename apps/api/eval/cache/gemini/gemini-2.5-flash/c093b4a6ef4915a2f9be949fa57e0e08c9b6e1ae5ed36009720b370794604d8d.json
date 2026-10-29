@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:12482298ff24",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message claims the recipient has won an auction.",
+  "threat_or_reward": "The message offers a prize, a Nokia 7250i.",
+  "urgency": "The message uses the word \"now\" to prompt immediate action.",
+  "sensitive_request": "The message requests sending an SMS to a premium rate number, which incurs a cost."
+ },
+ "labeled_at": "2026-10-29T02:13:53+00:00"
+}

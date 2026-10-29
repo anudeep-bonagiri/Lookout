@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s014",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:12+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be Microsoft Support.",
+  "threat_or_reward": "The message threatens that the computer is infected and bank information is exposed.",
+  "urgency": "The message implies immediate action is needed to fix an infected computer and exposed bank information.",
+  "sensitive_request": "The message asks to install AnyDesk for remote access to the computer."
+ },
+ "seconds": 3.17,
+ "attempts": 1
+}

@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s048",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:49+00:00",
+ "reasons": {
+  "urgency": "The message creates urgency by stating high demand and requiring immediate action to secure the apartment.",
+  "sensitive_request": "The message requests a deposit for an apartment that cannot be viewed, implying an insecure payment method."
+ },
+ "seconds": 3.74,
+ "attempts": 1
+}

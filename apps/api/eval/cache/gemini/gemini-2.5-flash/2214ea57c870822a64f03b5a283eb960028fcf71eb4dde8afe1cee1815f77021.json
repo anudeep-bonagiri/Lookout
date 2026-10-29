@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:f1a8880277c1",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The message claims to be an \"important customer service announcement\" from \"PREMIER\".",
+  "urgency": "The message instructs the recipient to \"Call now!\"."
+ },
+ "labeled_at": "2026-10-29T02:13:35+00:00"
+}

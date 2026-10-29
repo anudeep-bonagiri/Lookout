@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:119e9261975b",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:46+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be from the \"Microsoft Refund Department\".",
+  "threat_or_reward": "The caller promises an unexpected refund of $500.",
+  "urgency": "The caller states it is a \"one-time offer\" and implies the refund will be lost if not acted upon immediately.",
+  "sensitive_request": "The caller asks the receiver to process the refund through Western Union."
+ },
+ "seconds": 3.57,
+ "attempts": 1
+}

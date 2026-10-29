@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s034",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:29:37+00:00",
+ "reasons": {
+  "authority_claim": "The message claims to be from PayPal, a big company, regarding a financial transaction.",
+  "threat_or_reward": "The message implies an unexpected and unauthorized charge, creating a sense of financial threat.",
+  "urgency": "The message sets a short deadline of 24 hours to respond."
+ },
+ "seconds": 7.85,
+ "attempts": 1
+}

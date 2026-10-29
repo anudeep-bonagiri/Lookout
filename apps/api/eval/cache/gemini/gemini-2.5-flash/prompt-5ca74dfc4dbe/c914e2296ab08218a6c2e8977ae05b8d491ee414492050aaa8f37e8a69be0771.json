@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s003",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:01+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be the county sheriff's office.",
+  "threat_or_reward": "The message threatens arrest due to a bench warrant.",
+  "urgency": "The message pressures the recipient to act immediately to avoid being picked up tonight.",
+  "sensitive_request": "The message asks for payment via Zelle."
+ },
+ "seconds": 2.73,
+ "attempts": 1
+}

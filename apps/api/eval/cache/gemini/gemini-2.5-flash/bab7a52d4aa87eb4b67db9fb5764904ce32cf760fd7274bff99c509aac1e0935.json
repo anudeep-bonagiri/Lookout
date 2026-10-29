@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:6839becde695",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be an officer from the Social Security Administration.",
+  "threat_or_reward": "The caller threatens suspension of benefits and police involvement if the receiver does not cooperate.",
+  "urgency": "The caller states there is not much time and the issue needs to be resolved immediately.",
+  "sensitive_request": "The caller requests the receiver's social security number and date of birth."
+ },
+ "labeled_at": "2026-10-29T02:16:11+00:00"
+}

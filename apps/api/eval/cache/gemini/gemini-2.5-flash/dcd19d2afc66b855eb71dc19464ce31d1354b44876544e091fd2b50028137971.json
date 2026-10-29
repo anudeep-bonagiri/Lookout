@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:6df187c76db0",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The caller identifies as being from an insurance company and provides a license number.",
+  "threat_or_reward": "The caller offers a special promotion and locked-in rates."
+ },
+ "labeled_at": "2026-10-29T02:17:49+00:00"
+}

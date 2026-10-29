@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:14d27df52383",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:15+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be from Amazon's customer service department.",
+  "threat_or_reward": "The sender promises an unexpected refund and implies a loss of it if the receiver does not cooperate.",
+  "urgency": "The sender implies a limited opportunity and pressures the receiver to act immediately to get the refund.",
+  "sensitive_request": "The sender asks for the receiver's bank account information."
+ },
+ "seconds": 2.95,
+ "attempts": 1
+}

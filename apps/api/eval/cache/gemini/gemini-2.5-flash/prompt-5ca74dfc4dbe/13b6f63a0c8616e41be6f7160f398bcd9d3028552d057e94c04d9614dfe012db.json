@@ -1,0 +1,19 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s106",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:30:36+00:00",
+ "reasons": {
+  "urgency": "The message states the landlord needs the rent immediately and is at the door."
+ },
+ "seconds": 6.29,
+ "attempts": 1
+}

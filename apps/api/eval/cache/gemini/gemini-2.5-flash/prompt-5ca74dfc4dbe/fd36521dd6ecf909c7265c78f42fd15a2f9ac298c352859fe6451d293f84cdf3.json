@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:9144997e093c",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:05+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be from Windows Technical Support.",
+  "urgency": "The caller urges the receiver not to hang up and to allow immediate action.",
+  "sensitive_request": "The caller asks the receiver to download a program for remote access to their computer."
+ },
+ "seconds": 2.79,
+ "attempts": 1
+}

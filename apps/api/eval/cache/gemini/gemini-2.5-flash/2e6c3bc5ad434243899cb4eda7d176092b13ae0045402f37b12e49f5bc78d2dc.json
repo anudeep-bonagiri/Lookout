@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:ff1815d42da2",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from a reputable company and offers supervisor verification.",
+  "threat_or_reward": "The caller offers a special deal on kitchen appliances."
+ },
+ "labeled_at": "2026-10-29T02:16:54+00:00"
+}

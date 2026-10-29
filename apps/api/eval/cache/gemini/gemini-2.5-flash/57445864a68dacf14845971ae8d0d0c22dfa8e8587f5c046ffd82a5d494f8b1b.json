@@ -1,0 +1,15 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:ea245200b1f2",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "threat_or_reward": "The message promises a guaranteed cash prize or a larger prize."
+ },
+ "labeled_at": "2026-10-29T02:14:30+00:00"
+}

@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:28a178ff2638",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:26:54+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be an officer from the Social Security Administration.",
+  "threat_or_reward": "The caller threatens the receiver with identity theft and fraudulent use of their social security number.",
+  "urgency": "The caller states immediate action is needed to protect the receiver's identity.",
+  "sensitive_request": "The caller asks for the receiver's social security number and a payment of $200."
+ },
+ "seconds": 4.02,
+ "attempts": 1
+}

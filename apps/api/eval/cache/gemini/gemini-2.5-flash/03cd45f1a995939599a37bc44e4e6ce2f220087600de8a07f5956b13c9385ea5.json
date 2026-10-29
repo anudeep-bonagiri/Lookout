@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:27f70b72b2bf",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message claims to be from a dating service.",
+  "threat_or_reward": "The message offers the reward of finding out who is interested in the recipient.",
+  "sensitive_request": "The message requests the recipient to call a premium rate number."
+ },
+ "labeled_at": "2026-10-29T02:14:05+00:00"
+}

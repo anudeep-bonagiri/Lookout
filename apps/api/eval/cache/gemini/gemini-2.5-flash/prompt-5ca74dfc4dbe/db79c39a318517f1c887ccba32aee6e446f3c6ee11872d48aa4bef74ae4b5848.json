@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s042",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:41+00:00",
+ "reasons": {
+  "threat_or_reward": "The message promises an unexpected prize of a new car.",
+  "sensitive_request": "The message asks for payment using gift cards."
+ },
+ "seconds": 2.85,
+ "attempts": 1
+}

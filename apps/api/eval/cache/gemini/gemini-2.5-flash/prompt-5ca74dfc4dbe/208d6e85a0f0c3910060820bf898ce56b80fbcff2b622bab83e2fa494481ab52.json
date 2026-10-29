@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:fe2378ef5097",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:25:54+00:00",
+ "reasons": {
+  "threat_or_reward": "The message promises an unexpected prize of Rs. 2,00,000.",
+  "urgency": "The message uses \"URGENT!\" and states the offer is \"Valid 12hrs only\"."
+ },
+ "seconds": 3.01,
+ "attempts": 1
+}

@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:69d8cd296f16",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message claims to be from Apple, an established authority.",
+  "threat_or_reward": "The message implies a negative consequence if the user does not act.",
+  "urgency": "The message states the Apple ID is due to expire today, creating a need for immediate action.",
+  "sensitive_request": "The message requests confirmation of an Apple ID, which is sensitive information."
+ },
+ "labeled_at": "2026-10-29T02:13:24+00:00"
+}

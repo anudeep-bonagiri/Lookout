@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:1b597bab82c9",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers a large sum of money as a reward.",
+  "sensitive_request": "The message proposes a large money transfer for charity work, which typically involves sharing sensitive financial information."
+ },
+ "labeled_at": "2026-10-29T02:13:46+00:00"
+}

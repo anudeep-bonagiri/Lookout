@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:cf957fb88a3b",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message claims to be from Paytm and discusses account status.",
+  "threat_or_reward": "The message threatens to block the account if the user does not act.",
+  "urgency": "The message demands immediate action to prevent account blocking.",
+  "sensitive_request": "The message requests contact with an unofficial number regarding account security."
+ },
+ "labeled_at": "2026-10-29T02:14:20+00:00"
+}

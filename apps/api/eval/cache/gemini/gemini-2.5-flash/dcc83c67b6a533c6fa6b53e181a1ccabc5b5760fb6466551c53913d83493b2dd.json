@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:9b73f2474338",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The message implies an official review of the customer's mobile number.",
+  "threat_or_reward": "The message offers a bonus prize of 1500."
+ },
+ "labeled_at": "2026-10-29T02:14:27+00:00"
+}

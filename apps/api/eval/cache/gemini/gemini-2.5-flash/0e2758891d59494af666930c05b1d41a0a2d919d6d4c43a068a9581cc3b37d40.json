@@ -1,0 +1,15 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:cff26bdf6bfe",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers the reward of activating the full version."
+ },
+ "labeled_at": "2026-10-29T02:15:16+00:00"
+}

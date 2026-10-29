@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:127493fe6218",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The caller identifies themselves as being from an insurance company.",
+  "threat_or_reward": "The caller offers a discount and additional benefits.",
+  "urgency": "The offer is limited to customers who sign up within the next two weeks."
+ },
+ "labeled_at": "2026-10-29T02:16:57+00:00"
+}

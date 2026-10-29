@@ -1,0 +1,15 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:9f9459cbc2f7",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from a delivery company and refers to company records."
+ },
+ "labeled_at": "2026-10-29T02:17:20+00:00"
+}

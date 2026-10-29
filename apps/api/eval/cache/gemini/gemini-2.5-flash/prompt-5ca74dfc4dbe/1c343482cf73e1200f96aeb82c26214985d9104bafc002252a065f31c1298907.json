@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:23146e211ae6",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:09+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be an officer from the Social Security Administration.",
+  "threat_or_reward": "The sender threatens arrest, frozen bank accounts, and canceled credit cards.",
+  "urgency": "The sender pushes for immediate action by stating there will be consequences if not handled today and discourages independent verification.",
+  "sensitive_request": "The sender asks for the receiver's social security number."
+ },
+ "seconds": 2.94,
+ "attempts": 1
+}

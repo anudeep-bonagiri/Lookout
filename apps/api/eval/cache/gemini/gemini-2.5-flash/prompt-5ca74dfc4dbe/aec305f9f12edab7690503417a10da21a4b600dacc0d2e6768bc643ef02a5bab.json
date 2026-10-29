@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s002",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:29:03+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be the Social Security Administration.",
+  "threat_or_reward": "The message threatens suspension of benefits and a fine.",
+  "urgency": "The message implies immediate action is needed to avoid suspended benefits and settle a fine."
+ },
+ "seconds": 4.78,
+ "attempts": 1
+}

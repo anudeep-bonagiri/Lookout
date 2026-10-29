@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:a061ee229422",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:12+00:00",
+ "reasons": {
+  "threat_or_reward": "The caller promises an unexpected refund of $500.",
+  "urgency": "The caller pressures the receiver to act now to receive the refund.",
+  "sensitive_request": "The caller asks for the receiver's bank account number."
+ },
+ "seconds": 3.49,
+ "attempts": 1
+}

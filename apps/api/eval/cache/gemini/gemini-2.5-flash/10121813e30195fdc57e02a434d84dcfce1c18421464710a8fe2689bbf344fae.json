@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:e43950a1ceb4",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from Amazon customer service.",
+  "threat_or_reward": "The caller offers a refund and threatens to withhold it if information is not provided.",
+  "urgency": "The caller states the issue needs to be resolved immediately and it is a one-time call.",
+  "sensitive_request": "The caller requests bank account information."
+ },
+ "labeled_at": "2026-10-29T02:16:26+00:00"
+}

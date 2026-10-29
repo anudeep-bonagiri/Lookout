@@ -1,0 +1,19 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:8155954183f7",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:28:15+00:00",
+ "reasons": {
+  "urgency": "The caller offers a discount for new customers who sign up within the next two weeks."
+ },
+ "seconds": 4.76,
+ "attempts": 1
+}

@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:b206d2f2dfa4",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from American Express.",
+  "threat_or_reward": "The caller offers a free $500 gift card.",
+  "sensitive_request": "The caller requests the last four digits of the social security number."
+ },
+ "labeled_at": "2026-10-29T02:15:38+00:00"
+}

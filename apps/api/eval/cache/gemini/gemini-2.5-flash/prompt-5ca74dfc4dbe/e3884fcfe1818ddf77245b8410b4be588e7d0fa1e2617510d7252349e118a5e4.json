@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:701a9e768fd1",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:44+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be from Microsoft Technical Support.",
+  "sensitive_request": "The caller asks for remote access to the computer."
+ },
+ "seconds": 3.8,
+ "attempts": 1
+}

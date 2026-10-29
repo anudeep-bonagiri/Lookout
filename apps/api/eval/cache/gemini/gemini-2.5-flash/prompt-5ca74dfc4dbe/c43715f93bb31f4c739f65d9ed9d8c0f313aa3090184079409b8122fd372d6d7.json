@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s008",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:07+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be the fraud department of the recipient's bank.",
+  "threat_or_reward": "The message states the recipient's account was compromised.",
+  "urgency": "The message demands immediate action with \"right now\".",
+  "sensitive_request": "The message asks to move savings to another account and requests a verification code."
+ },
+ "seconds": 3.09,
+ "attempts": 1
+}

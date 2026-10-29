@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:b18ac3fc0ed7",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:35+00:00",
+ "reasons": {
+  "threat_or_reward": "The caller promises an unexpected $500 gift card as a reward.",
+  "sensitive_request": "The caller asks for the receiver's credit card number."
+ },
+ "seconds": 3.05,
+ "attempts": 1
+}

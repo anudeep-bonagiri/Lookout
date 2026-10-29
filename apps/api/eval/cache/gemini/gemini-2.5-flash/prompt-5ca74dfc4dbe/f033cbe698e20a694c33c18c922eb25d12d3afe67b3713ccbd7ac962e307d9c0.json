@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:f1e1f36bd144",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:25:36+00:00",
+ "reasons": {
+  "authority_claim": "The message claims to be from an \"Internet support team\" associated with a bank.",
+  "sensitive_request": "The message asks the user to log in and verify account details via a suspicious link, which is a request for sensitive login information."
+ },
+ "seconds": 3.17,
+ "attempts": 1
+}

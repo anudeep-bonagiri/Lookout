@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:cc2482f72362",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers a £2000 prize.",
+  "urgency": "The message uses 'URGENT!' and states a 12-hour validity.",
+  "sensitive_request": "The message asks the recipient to call a premium rate number to claim a prize."
+ },
+ "labeled_at": "2026-10-29T02:14:27+00:00"
+}

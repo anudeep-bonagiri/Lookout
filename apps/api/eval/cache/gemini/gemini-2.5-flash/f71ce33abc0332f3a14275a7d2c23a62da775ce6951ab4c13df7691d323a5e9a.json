@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:5dd234941973",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to represent a retail store with a partnership with the receiver's internet service provider.",
+  "threat_or_reward": "The caller offers a free $1000 gift card as a reward.",
+  "sensitive_request": "The caller requests the receiver's social security number."
+ },
+ "labeled_at": "2026-10-29T02:16:21+00:00"
+}

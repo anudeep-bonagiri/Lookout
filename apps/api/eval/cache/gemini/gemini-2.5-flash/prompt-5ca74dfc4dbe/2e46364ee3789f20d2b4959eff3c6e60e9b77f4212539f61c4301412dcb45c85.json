@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:89def0a12960",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:23+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be from Amazon customer service.",
+  "threat_or_reward": "The sender promises a refund for an unexpected unauthorized transaction.",
+  "urgency": "The sender pushes the person to act quickly to resolve the issue and get the refund.",
+  "sensitive_request": "The sender asks for the last four digits of a credit card."
+ },
+ "seconds": 3.7,
+ "attempts": 1
+}

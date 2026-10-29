@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:35b249565444",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message addresses the recipient as a \"Voucher Holder\" and presents an \"offer\", implying a legitimate source.",
+  "threat_or_reward": "The message explicitly offers a \"reward\" or \"offer\" to the recipient.",
+  "sensitive_request": "The message directs the recipient to an external website, which could be used for phishing or malware."
+ },
+ "labeled_at": "2026-10-29T02:14:43+00:00"
+}

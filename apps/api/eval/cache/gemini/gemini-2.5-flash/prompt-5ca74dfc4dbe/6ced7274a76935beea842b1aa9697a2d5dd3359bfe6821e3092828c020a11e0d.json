@@ -1,0 +1,23 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s023",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": true,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:22+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be a sergeant and mentions a judge.",
+  "threat_or_reward": "The message states the grandson was arrested and needs bail.",
+  "urgency": "The message states the grandson was arrested and needs bail immediately.",
+  "secrecy": "The message explicitly asks the recipient to keep the situation quiet due to a gag order.",
+  "sensitive_request": "The message asks for cash to be picked up by a courier."
+ },
+ "seconds": 3.35,
+ "attempts": 1
+}

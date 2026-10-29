@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s035",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:29:37+00:00",
+ "reasons": {
+  "authority_claim": "The message claims to be from McAfee's billing team, a big tech company.",
+  "threat_or_reward": "The message states an unexpected large charge has been processed."
+ },
+ "seconds": 6.3,
+ "attempts": 1
+}

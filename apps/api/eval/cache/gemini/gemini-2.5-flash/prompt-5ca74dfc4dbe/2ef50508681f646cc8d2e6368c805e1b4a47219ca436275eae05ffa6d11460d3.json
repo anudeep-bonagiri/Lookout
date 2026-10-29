@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:a2165eb721cc",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:40+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be tech support from a big company.",
+  "threat_or_reward": "The message warns of a malicious virus stealing personal information.",
+  "urgency": "The message pushes the person to act quickly to remove the virus.",
+  "sensitive_request": "The message asks for remote access to a computer."
+ },
+ "seconds": 2.49,
+ "attempts": 1
+}

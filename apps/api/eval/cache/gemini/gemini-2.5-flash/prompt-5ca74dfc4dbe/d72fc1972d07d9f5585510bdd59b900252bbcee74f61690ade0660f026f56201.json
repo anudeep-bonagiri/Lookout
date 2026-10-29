@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:2fd786c96d33",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:09+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be from Windows Technical Support.",
+  "threat_or_reward": "The sender threatens the receiver with advanced malware that can steal personal information and cause damage.",
+  "urgency": "The sender pushes the receiver to act fast to remove malware before it causes more damage.",
+  "sensitive_request": "The sender asks for remote access to the computer and payment for services."
+ },
+ "seconds": 3.35,
+ "attempts": 1
+}

@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:cb12fc16004d",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers a new video phone for a low weekly price.",
+  "urgency": "The message asks the recipient to call now or reply for delivery tomorrow."
+ },
+ "labeled_at": "2026-10-29T02:13:21+00:00"
+}

@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:86421e036b15",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:38+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be from Microsoft Technical Support.",
+  "threat_or_reward": "The caller threatens serious damage to the system if the virus is not removed.",
+  "urgency": "The caller implies immediate action is needed to prevent serious damage to the computer.",
+  "sensitive_request": "The caller requests remote access to the computer."
+ },
+ "seconds": 2.6,
+ "attempts": 1
+}

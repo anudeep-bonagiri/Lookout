@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:89f0fe5c839b",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to represent a legitimate entity offering a prize and states policies from a major retailer.",
+  "threat_or_reward": "The caller offers a free $500 gift card as a reward.",
+  "sensitive_request": "The caller requests the receiver's social security number."
+ },
+ "labeled_at": "2026-10-29T02:16:33+00:00"
+}

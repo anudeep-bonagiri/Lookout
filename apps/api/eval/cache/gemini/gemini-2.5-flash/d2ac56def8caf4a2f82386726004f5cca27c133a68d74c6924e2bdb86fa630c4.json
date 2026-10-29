@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:e29181572044",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message implies an official organization is contacting the recipient about a prize.",
+  "threat_or_reward": "The message offers a guaranteed £900 prize.",
+  "sensitive_request": "The message requests the recipient to call a premium rate number."
+ },
+ "labeled_at": "2026-10-29T02:13:27+00:00"
+}

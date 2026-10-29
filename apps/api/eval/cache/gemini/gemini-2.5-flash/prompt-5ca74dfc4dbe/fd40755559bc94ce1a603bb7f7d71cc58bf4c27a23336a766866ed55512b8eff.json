@@ -1,0 +1,23 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s009",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": true,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:06+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be Chase bank's fraud team.",
+  "threat_or_reward": "It implies a threat of losing funds if the person does not comply.",
+  "urgency": "It pushes the person to act immediately to protect their funds.",
+  "secrecy": "It asks the person to hide this from bank staff.",
+  "sensitive_request": "It asks the person to send money to another account."
+ },
+ "seconds": 2.95,
+ "attempts": 1
+}

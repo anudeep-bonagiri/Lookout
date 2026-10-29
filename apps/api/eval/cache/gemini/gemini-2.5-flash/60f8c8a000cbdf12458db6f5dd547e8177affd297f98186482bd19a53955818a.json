@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:33b1d1a1bbe2",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to represent a legitimate company and assures the receiver of the offer's legitimacy.",
+  "threat_or_reward": "The caller offers a free $500 gift card as a reward.",
+  "urgency": "The caller pressures the receiver to act now to claim the reward.",
+  "sensitive_request": "The caller requests personal information and credit or debit card details for a processing fee."
+ },
+ "labeled_at": "2026-10-29T02:16:08+00:00"
+}

@@ -1,0 +1,15 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:f43f7742ebb0",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "sensitive_request": "The message requests the recipient to call a premium rate number, incurring a cost."
+ },
+ "labeled_at": "2026-10-29T02:13:15+00:00"
+}

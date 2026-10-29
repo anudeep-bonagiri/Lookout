@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:530ba2a97752",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:16+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be from the refund department of Microsoft, a big company.",
+  "threat_or_reward": "The caller promises an unexpected refund of $500.",
+  "urgency": "The caller states the refund offer is a one-time opportunity that will expire today.",
+  "sensitive_request": "The caller asks for the receiver's social security number and bank account information."
+ },
+ "seconds": 3.34,
+ "attempts": 1
+}

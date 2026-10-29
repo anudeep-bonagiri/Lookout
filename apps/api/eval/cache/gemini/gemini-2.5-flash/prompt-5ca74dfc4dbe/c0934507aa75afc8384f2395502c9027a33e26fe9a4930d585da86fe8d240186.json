@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:b08b36a1dac0",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:26:55+00:00",
+ "reasons": {
+  "threat_or_reward": "The sender promises a free $1000 gift card that the recipient did not expect.",
+  "urgency": "The sender encourages immediate action to expedite the process and send the gift card today."
+ },
+ "seconds": 3.37,
+ "attempts": 1
+}

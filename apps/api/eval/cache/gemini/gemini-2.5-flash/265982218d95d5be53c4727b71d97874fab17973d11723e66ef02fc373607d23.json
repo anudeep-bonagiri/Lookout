@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:8d70044c40d9",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers the reward of revealing a secret admirer.",
+  "sensitive_request": "The message requests a call to a premium rate number."
+ },
+ "labeled_at": "2026-10-29T02:13:48+00:00"
+}

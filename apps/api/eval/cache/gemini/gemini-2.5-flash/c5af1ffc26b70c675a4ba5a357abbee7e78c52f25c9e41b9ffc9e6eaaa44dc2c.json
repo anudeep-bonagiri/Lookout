@@ -1,0 +1,15 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:3fad6d8d1e2e",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The caller states they are from an insurance company and are regulated by the Department of Insurance."
+ },
+ "labeled_at": "2026-10-29T02:17:53+00:00"
+}

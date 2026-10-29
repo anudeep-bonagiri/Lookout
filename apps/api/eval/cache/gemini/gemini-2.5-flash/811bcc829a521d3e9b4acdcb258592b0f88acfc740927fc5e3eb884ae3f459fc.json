@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:167d4be9e019",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be Officer Johnson from the Social Security Administration and a government official.",
+  "threat_or_reward": "The caller threatens that the receiver's credit score will be severely affected if they do not comply.",
+  "urgency": "The caller repeatedly states that the matter is urgent and requires immediate action.",
+  "sensitive_request": "The caller requests the receiver's social security number."
+ },
+ "labeled_at": "2026-10-29T02:16:50+00:00"
+}

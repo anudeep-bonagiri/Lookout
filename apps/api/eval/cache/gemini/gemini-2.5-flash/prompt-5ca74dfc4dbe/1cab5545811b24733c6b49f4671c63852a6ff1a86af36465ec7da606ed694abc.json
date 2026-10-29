@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s047",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:48+00:00",
+ "reasons": {
+  "threat_or_reward": "The message promises the recipient can keep $300 from a larger check.",
+  "sensitive_request": "The message asks the recipient to send money back to a coordinator."
+ },
+ "seconds": 3.78,
+ "attempts": 1
+}

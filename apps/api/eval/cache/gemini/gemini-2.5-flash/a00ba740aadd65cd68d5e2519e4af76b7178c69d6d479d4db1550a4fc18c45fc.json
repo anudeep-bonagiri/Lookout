@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:05743df4056d",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The caller identifies themselves as being from an insurance company.",
+  "threat_or_reward": "The caller offers a special promotion and discounted rates."
+ },
+ "labeled_at": "2026-10-29T02:17:04+00:00"
+}

@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:5f779ded9640",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:01+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be an officer from the Social Security Administration.",
+  "threat_or_reward": "The caller threatens a suspension on the receiver's account.",
+  "urgency": "The caller insists the receiver must act right now and cannot call back later.",
+  "sensitive_request": "The caller asks for the receiver's social security number."
+ },
+ "seconds": 3.76,
+ "attempts": 1
+}

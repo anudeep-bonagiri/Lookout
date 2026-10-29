@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:e820d6b97e59",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:35+00:00",
+ "reasons": {
+  "threat_or_reward": "The message promises a $500 gift card prize that the recipient did not expect.",
+  "sensitive_request": "The message asks for credit card information or PayPal details to pay a fee."
+ },
+ "seconds": 3.72,
+ "attempts": 1
+}

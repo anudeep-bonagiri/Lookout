@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:b6704cac456f",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "threat_or_reward": "The message contains a threat of self-harm.",
+  "sensitive_request": "The message contains highly sensitive content regarding self-harm."
+ },
+ "labeled_at": "2026-10-29T02:15:24+00:00"
+}

@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:6023a8b6f40e",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be an officer from the Social Security Administration.",
+  "threat_or_reward": "The caller mentions a compromised social security number and a mandatory fee for expedited service.",
+  "urgency": "The caller states the situation is \"very urgent\" and they \"need to act fast\".",
+  "sensitive_request": "The caller requests the social security number and a fee of $200-$300."
+ },
+ "labeled_at": "2026-10-29T02:16:30+00:00"
+}

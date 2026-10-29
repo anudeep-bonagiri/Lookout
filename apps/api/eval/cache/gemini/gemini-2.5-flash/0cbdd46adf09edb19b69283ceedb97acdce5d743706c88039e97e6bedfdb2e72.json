@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:671205df7a69",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message states the sender has booked and held the recipient's wallet and instructs them to complete KYC.",
+  "threat_or_reward": "The message states the recipient's amount has been held, implying a negative consequence if instructions are not followed.",
+  "sensitive_request": "The message requests the recipient to complete KYC and contact an unknown customer care number, which involves sharing sensitive personal information."
+ },
+ "labeled_at": "2026-10-29T02:14:33+00:00"
+}

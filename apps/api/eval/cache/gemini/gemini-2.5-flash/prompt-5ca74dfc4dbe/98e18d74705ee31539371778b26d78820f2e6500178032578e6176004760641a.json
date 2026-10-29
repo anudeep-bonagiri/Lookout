@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:fce2b1ef030f",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": true,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:25:19+00:00",
+ "reasons": {
+  "urgency": "The message includes an expiration date for the points, creating a deadline.",
+  "secrecy": "The message explicitly states \"PRIVATE!\", indicating a request for confidentiality."
+ },
+ "seconds": 4.8,
+ "attempts": 1
+}

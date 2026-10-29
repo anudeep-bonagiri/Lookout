@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s011",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:08+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be a bank or financial institution.",
+  "threat_or_reward": "The message threatens a frozen debit card.",
+  "urgency": "The message implies immediate action is needed to unfreeze a debit card.",
+  "sensitive_request": "The message asks for a payment to an account."
+ },
+ "seconds": 3.13,
+ "attempts": 1
+}

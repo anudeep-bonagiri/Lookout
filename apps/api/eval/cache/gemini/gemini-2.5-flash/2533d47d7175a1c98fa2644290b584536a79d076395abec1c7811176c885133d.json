@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:e4bb441639eb",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers a valuable holiday as a reward.",
+  "urgency": "The message states the offer is for today's draw, implying a limited time to claim."
+ },
+ "labeled_at": "2026-10-29T02:13:39+00:00"
+}

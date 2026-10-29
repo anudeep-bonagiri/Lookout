@@ -1,0 +1,19 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:4dab585ffc30",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:25:41+00:00",
+ "reasons": {
+  "urgency": "The message uses the word 'NOW' to pressure the recipient to act immediately."
+ },
+ "seconds": 2.11,
+ "attempts": 1
+}

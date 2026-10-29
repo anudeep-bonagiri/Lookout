@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s025",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": true,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:29:23+00:00",
+ "reasons": {
+  "urgency": "The message creates urgency by stating money is needed for a lawyer before a hearing tomorrow.",
+  "secrecy": "The message asks the recipient to keep the request secret."
+ },
+ "seconds": 3.53,
+ "attempts": 1
+}

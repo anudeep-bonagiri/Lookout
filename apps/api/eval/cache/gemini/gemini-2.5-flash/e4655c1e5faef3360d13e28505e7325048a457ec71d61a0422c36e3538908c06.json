@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:ea0e1933dd2c",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers a free digital camera as a prize.",
+  "sensitive_request": "The message asks the recipient to reply to collect a prize, which is a common tactic to elicit personal information or payment."
+ },
+ "labeled_at": "2026-10-29T02:13:17+00:00"
+}

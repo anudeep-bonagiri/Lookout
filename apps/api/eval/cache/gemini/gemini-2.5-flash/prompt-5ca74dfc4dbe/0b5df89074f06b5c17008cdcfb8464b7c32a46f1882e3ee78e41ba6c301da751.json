@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:8a9cac9e3424",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:25:12+00:00",
+ "reasons": {
+  "threat_or_reward": "The message promises a large prize or winnings.",
+  "urgency": "The message states it is the final attempt to contact the recipient and urges them to call immediately."
+ },
+ "seconds": 5.6,
+ "attempts": 1
+}

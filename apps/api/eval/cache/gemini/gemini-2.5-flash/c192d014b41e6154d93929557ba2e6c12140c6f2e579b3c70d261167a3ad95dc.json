@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:0b3f9dd6a7c9",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message states it is a \"final notice\" and offers an \"award\".",
+  "threat_or_reward": "The message offers a holiday or a cash award.",
+  "sensitive_request": "The message asks the recipient to call a premium rate number."
+ },
+ "labeled_at": "2026-10-29T02:13:15+00:00"
+}

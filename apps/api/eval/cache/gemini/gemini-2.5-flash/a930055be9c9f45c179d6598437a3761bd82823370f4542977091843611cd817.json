@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:0080642c490e",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers a free cinema pass as a reward.",
+  "urgency": "The message instructs the recipient to call \"now\"."
+ },
+ "labeled_at": "2026-10-29T02:13:31+00:00"
+}

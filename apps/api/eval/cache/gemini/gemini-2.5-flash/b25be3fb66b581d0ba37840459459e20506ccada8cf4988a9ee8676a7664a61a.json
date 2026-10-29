@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:d74771b43119",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from Walmart Customer Service.",
+  "threat_or_reward": "The caller offers a $1,000 gift card as a reward.",
+  "sensitive_request": "The caller asks for the receiver's full name and address."
+ },
+ "labeled_at": "2026-10-29T02:16:42+00:00"
+}

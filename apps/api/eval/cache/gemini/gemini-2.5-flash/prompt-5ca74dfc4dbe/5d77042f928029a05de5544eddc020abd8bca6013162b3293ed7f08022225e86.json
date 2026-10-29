@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:fac567554614",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:27:05+00:00",
+ "reasons": {
+  "threat_or_reward": "The caller promises an unexpected free gift card and a check.",
+  "urgency": "The caller states the offer is limited-time and will expire if not taken advantage of now.",
+  "sensitive_request": "The caller asks for the receiver's credit card number and bank account information."
+ },
+ "seconds": 3.64,
+ "attempts": 1
+}

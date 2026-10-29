@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:bc548ffc8776",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:25:22+00:00",
+ "reasons": {
+  "threat_or_reward": "The message promises a prize or winnings the person did not expect.",
+  "urgency": "The message explicitly uses the word \"Urgent!\" to push the person to act immediately."
+ },
+ "seconds": 4.23,
+ "attempts": 1
+}

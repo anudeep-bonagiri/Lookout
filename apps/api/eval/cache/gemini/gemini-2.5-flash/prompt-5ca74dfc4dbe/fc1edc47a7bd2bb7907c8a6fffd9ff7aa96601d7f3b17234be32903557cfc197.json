@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:dcc7a4c9ed9e",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:25:21+00:00",
+ "reasons": {
+  "threat_or_reward": "The message promises unexpected videophones as a prize.",
+  "urgency": "The message urges the recipient to call immediately."
+ },
+ "seconds": 3.15,
+ "attempts": 1
+}

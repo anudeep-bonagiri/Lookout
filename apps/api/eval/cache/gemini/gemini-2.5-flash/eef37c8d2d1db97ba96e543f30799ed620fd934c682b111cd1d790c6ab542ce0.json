@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:f4ff00af9526",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from Walmart Customer Service.",
+  "threat_or_reward": "The caller offers a $500 gift card.",
+  "sensitive_request": "The caller requests a $20 processing fee."
+ },
+ "labeled_at": "2026-10-29T02:16:04+00:00"
+}

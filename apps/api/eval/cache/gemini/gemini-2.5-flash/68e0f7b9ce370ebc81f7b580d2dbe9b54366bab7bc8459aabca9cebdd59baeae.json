@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:9cf843bef870",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message claims to be from Paytm and states an official account action.",
+  "threat_or_reward": "The message threatens to block the recipient's account.",
+  "urgency": "The message states an account will be blocked within 24 hours.",
+  "sensitive_request": "The message implies a need to resolve an account issue, which typically leads to requests for sensitive information or actions."
+ },
+ "labeled_at": "2026-10-29T02:13:53+00:00"
+}

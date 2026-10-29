@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:66efef4e4518",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "threat_or_reward": "The message promises a £1000 prize.",
+  "urgency": "The message instructs the recipient to call \"NOW\".",
+  "sensitive_request": "The message asks the recipient to call a premium rate number."
+ },
+ "labeled_at": "2026-10-29T02:14:33+00:00"
+}

@@ -1,0 +1,21 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "mendeley_smishing:9e8d16560df5",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:25:00+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be from Paytm, a large company, stating the recipient's KYC has been suspended.",
+  "threat_or_reward": "The message threatens to block the recipient's account.",
+  "urgency": "The message imposes a short deadline of 24 hours for action."
+ },
+ "seconds": 3.94,
+ "attempts": 1
+}

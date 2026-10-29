@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:04522a36e211",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:26:58+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be from Windows Technical Support.",
+  "threat_or_reward": "The caller threatens data loss and identity theft if the virus is not removed.",
+  "urgency": "The caller pushes for immediate action to remove the virus, warning of more damage if delayed.",
+  "sensitive_request": "The caller asks for remote access to the computer using TeamViewer."
+ },
+ "seconds": 4.5,
+ "attempts": 1
+}

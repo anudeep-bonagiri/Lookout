@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:322143477945",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers VIP tickets or a gift as a reward.",
+  "sensitive_request": "The message asks the recipient to call a premium rate number which incurs a cost to claim a prize."
+ },
+ "labeled_at": "2026-10-29T02:13:25+00:00"
+}

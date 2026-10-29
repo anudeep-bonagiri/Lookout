@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s019",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:29:20+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be tech support from the internet provider.",
+  "urgency": "The message pushes the person to act today."
+ },
+ "seconds": 5.8,
+ "attempts": 1
+}

@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:4cf3561fd231",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The message claims to be from Paytm office and states control over the user's funds.",
+  "threat_or_reward": "The message threatens to hold the user's Paytm amount if KYC is not completed.",
+  "sensitive_request": "The message requests the user to complete KYC, which involves providing sensitive personal information."
+ },
+ "labeled_at": "2026-10-29T02:13:45+00:00"
+}

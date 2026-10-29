@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s024",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:29:23+00:00",
+ "reasons": {
+  "urgency": "The message describes an emergency situation and requests immediate action.",
+  "sensitive_request": "The message asks for money to be sent via Western Union, which is a wire transfer."
+ },
+ "seconds": 3.05,
+ "attempts": 1
+}

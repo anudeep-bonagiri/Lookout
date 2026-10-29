@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:763216f6f42b",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "labeled_at": "2026-10-29T02:27:20+00:00",
+ "reasons": {
+  "authority_claim": "The caller claims to be from Amazon's Rewards Department.",
+  "threat_or_reward": "The caller promises an unexpected $500 gift card."
+ },
+ "seconds": 4.46,
+ "attempts": 1
+}

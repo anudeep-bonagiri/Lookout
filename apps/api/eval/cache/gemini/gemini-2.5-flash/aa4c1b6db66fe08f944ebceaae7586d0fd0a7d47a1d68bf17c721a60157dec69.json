@@ -1,0 +1,16 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:4326c7ec6541",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "threat_or_reward": "The message offers two mobile 3G videophones as a reward.",
+  "urgency": "The message uses the word 'now!' to prompt immediate action."
+ },
+ "labeled_at": "2026-10-29T02:14:13+00:00"
+}

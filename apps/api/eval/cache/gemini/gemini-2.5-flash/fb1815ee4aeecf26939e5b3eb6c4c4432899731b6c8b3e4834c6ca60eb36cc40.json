@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:071d5ed0800b",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The caller identifies himself as being from an established insurance company and mentions their A+ rating with the Better Business Bureau.",
+  "threat_or_reward": "The caller offers a 10% discount and a free consultation as part of a special promotion.",
+  "urgency": "The promotion is only available for customers who sign up within the next two weeks."
+ },
+ "labeled_at": "2026-10-29T02:17:29+00:00"
+}

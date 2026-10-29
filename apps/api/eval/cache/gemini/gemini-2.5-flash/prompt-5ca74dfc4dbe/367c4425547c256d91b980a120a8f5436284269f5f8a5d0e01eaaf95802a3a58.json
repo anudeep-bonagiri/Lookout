@@ -1,0 +1,20 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "s105",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:30:31+00:00",
+ "reasons": {
+  "urgency": "The message asks for money \"right now\" due to an immediate problem.",
+  "sensitive_request": "The message asks for money to be sent."
+ },
+ "seconds": 3.45,
+ "attempts": 1
+}

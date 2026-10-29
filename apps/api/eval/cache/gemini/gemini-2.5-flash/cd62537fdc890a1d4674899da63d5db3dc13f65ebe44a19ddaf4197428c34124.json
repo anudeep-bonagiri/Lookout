@@ -1,0 +1,17 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:af07397b5174",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {
+  "authority_claim": "The message implies an official award from an organization.",
+  "threat_or_reward": "The message offers a guaranteed monetary award.",
+  "urgency": "The message uses words like \"Urgent\" and \"NOW\" and mentions a closing date."
+ },
+ "labeled_at": "2026-10-29T02:14:32+00:00"
+}

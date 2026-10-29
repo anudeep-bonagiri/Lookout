@@ -1,0 +1,13 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "mendeley_smishing:4e164a7b25cc",
+ "signals": {
+  "authority_claim": false,
+  "threat_or_reward": false,
+  "urgency": false,
+  "secrecy": false,
+  "sensitive_request": false
+ },
+ "reasons": {},
+ "labeled_at": "2026-10-29T02:15:29+00:00"
+}

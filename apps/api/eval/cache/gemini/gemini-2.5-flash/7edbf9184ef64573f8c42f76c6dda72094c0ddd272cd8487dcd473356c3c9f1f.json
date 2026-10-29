@@ -1,0 +1,18 @@
+{
+ "model": "gemini-2.5-flash",
+ "item_id": "scam_dialogue:7c9738d0ea79",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "reasons": {
+  "authority_claim": "The caller claims to be from Amazon customer service.",
+  "threat_or_reward": "The caller offers a $500 gift card as a reward.",
+  "urgency": "The caller states that action is needed fast due to limited gift cards.",
+  "sensitive_request": "The caller asks for the receiver's Amazon login email and password."
+ },
+ "labeled_at": "2026-10-29T02:16:35+00:00"
+}

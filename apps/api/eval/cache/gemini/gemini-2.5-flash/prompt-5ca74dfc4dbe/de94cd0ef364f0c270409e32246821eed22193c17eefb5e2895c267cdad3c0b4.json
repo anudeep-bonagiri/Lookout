@@ -1,0 +1,22 @@
+{
+ "model": "gemini-2.5-flash",
+ "prompt_version": "5ca74dfc4dbe",
+ "key": "scam_dialogue:63fcdb020b8f",
+ "status": "gemini",
+ "signals": {
+  "authority_claim": true,
+  "threat_or_reward": true,
+  "urgency": true,
+  "secrecy": false,
+  "sensitive_request": true
+ },
+ "labeled_at": "2026-10-29T02:26:52+00:00",
+ "reasons": {
+  "authority_claim": "The sender claims to be an officer from the Social Security Administration.",
+  "threat_or_reward": "The sender threatens to suspend social security benefits.",
+  "urgency": "The sender pushes for immediate action with warnings about consequences if not acted upon now.",
+  "sensitive_request": "The sender asks for a prepaid debit card and sensitive personal information like a social security number."
+ },
+ "seconds": 2.72,
+ "attempts": 1
+}
