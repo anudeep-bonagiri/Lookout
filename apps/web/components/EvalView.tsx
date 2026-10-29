@@ -14,6 +14,12 @@ const LABELERS: Record<string, string> = {
   rules_or_gemini: "Rules or Gemini*",
 };
 
+const SCENARIO_ROWS: [string, string][] = [
+  ["wallet_only", "Payment details only, no message"],
+  ["rules_improved", "Plus offline rules on the message"],
+  ["gemini", "Plus Gemini (current prompt)"],
+];
+
 const SAMPLED = new Set(["gemini_prompt_v1", "gemini", "rules_or_gemini"]);
 
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
@@ -95,13 +101,29 @@ export function EvalView() {
 
             <section>
               <h2>Full payment score on written scenarios</h2>
-              <div className="pro-grid four">
-                <div className="pro-card pro-stat"><strong>{pct(data.scenarios.scam_caught_rate)}</strong><span>of scam payments reached verify or hold</span></div>
-                <div className="pro-card pro-stat"><strong>{pct(data.scenarios.false_hold_rate)}</strong><span>of ordinary payments were held</span></div>
-                <div className="pro-card pro-stat"><strong>{data.scenarios.n_scam}</strong><span>scam scenarios</span></div>
-                <div className="pro-card pro-stat"><strong>{data.scenarios.n_ordinary}</strong><span>ordinary scenarios</span></div>
+              <div className="pro-card pro-scroll" style={{ padding: 0 }}>
+                <table className="pro-table">
+                  <thead>
+                    <tr><th>What reads the payment</th><th className="pro-num">Scams flagged</th><th className="pro-num">Scams held</th><th className="pro-num">Ordinary held</th><th className="pro-num">Ordinary asked to confirm</th></tr>
+                  </thead>
+                  <tbody>
+                    {SCENARIO_ROWS.map(([key, name]) => {
+                      const block = [data.scenarios, ...(data.scenarios_other_labelers ?? [])].find((b) => b.labeler === key);
+                      if (!block) return null;
+                      return (
+                        <tr key={key}>
+                          <td>{name}</td>
+                          <td className="pro-num">{pct(block.scam_caught_rate)} <span className="pro-muted pro-small">of {block.n_scam}</span></td>
+                          <td className="pro-num">{block.scam_outcomes.hold}</td>
+                          <td className="pro-num">{block.ordinary_outcomes.hold} <span className="pro-muted pro-small">of {block.n_ordinary}</span></td>
+                          <td className="pro-num">{block.ordinary_outcomes.verify}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
               </div>
-              <p className="pro-muted pro-small">These scenarios are written by the team to exercise the whole score; they are a sanity check, not real-world accuracy.</p>
+              <p className="pro-muted pro-small">Flagged means verify or hold. These scenarios are written by the team to exercise the whole score; they are a sanity check, not real-world accuracy.</p>
             </section>
 
             {data.notes.length ? (

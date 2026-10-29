@@ -201,6 +201,8 @@ export type EvalResults = {
     ordinary_outcomes: Record<Outcome, number>;
     false_hold_rate: number;
     scam_caught_rate: number;
+    labeler?: string;
   };
+  scenarios_other_labelers?: EvalResults["scenarios"][];
   notes: string[];
 };
