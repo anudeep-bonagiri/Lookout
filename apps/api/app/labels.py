@@ -11,6 +11,11 @@ from app.why import EMERGENCY_CUES
 
 log = logging.getLogger("lookout")
 
+GEMINI_TIMEOUT = 8
+# Gemini refuses deadlines under 10s. The request may finish in the background;
+# the payment stopped waiting at GEMINI_TIMEOUT.
+GEMINI_HTTP_TIMEOUT_MS = 12_000
+
 MESSAGE_SIGNALS = (
     "authority_claim",
     "threat_or_reward",
@@ -175,15 +180,35 @@ def label_heuristic(text: str, language: str) -> LabelResult:
     return LabelResult(signals=flags, reasons=reasons, source="fallback")
 
 
+_PATTERNS: dict[tuple[str, ...], re.Pattern[str]] = {}
+
+
 def _hit(text: str, phrases: tuple[str, ...]) -> bool:
-    return any(phrase in text for phrase in phrases)
+    """Whole-word match, so "irs" fires on "the IRS" but not on "first" or
+    "theirs". Phrases ending in a stem (e.g. "congelad") still match longer
+    words, because only the start of the phrase needs a word boundary."""
+    pattern = _PATTERNS.get(phrases)
+    if pattern is None:
+        alternatives = "|".join(re.escape(phrase) for phrase in sorted(phrases, key=len, reverse=True))
+        pattern = re.compile(rf"(?<!\w)(?:{alternatives})")
+        _PATTERNS[phrases] = pattern
+    return pattern.search(text) is not None
 
 
 async def label_message(text: str, image: tuple[bytes, str] | None, language: str) -> LabelResult:
     settings = get_settings()
     if settings.gemini_api_key and (text.strip() or image):
+        import asyncio
+
         try:
-            return await _label_gemini(text, image, language, settings.gemini_api_key, settings.gemini_model)
+            # A payment cannot wait on a slow model. After the limit, the
+            # offline rules decide and the payment moves on.
+            return await asyncio.wait_for(
+                _label_gemini(text, image, language, settings.gemini_api_key, settings.gemini_model),
+                timeout=GEMINI_TIMEOUT,
+            )
+        except asyncio.TimeoutError:
+            log.warning("Gemini took over %ss. Using offline rules.", GEMINI_TIMEOUT)
         except Exception:
             log.exception("Gemini labeling failed. Using offline rules.")
     if text.strip():
@@ -289,8 +314,19 @@ async def _label_gemini(
     language_name = "Spanish" if language == "es" else "English"
     prompt = (
         "Read the message or the call words a person was given before sending money. "
-        "A plea that someone is at a doctor, hospital, jail, or accident and needs money now is urgency. "
-        "A request to hide it from family is secrecy. "
+        "Mark a flag true only when the message itself does that thing; ordinary business, "
+        "family, delivery, appointment, and insurance messages usually have every flag false.\n"
+        "- authority_claim: the sender claims to be a government agency, police, a court, "
+        "a bank's fraud team, or tech support from a big company, to make the person obey. "
+        "A company simply naming itself (a store, a clinic, a courier) is not authority_claim.\n"
+        "- threat_or_reward: it threatens arrest, fines, a frozen or closed account, or legal "
+        "trouble, or it promises a prize, refund, or winnings the person did not expect.\n"
+        "- urgency: it pushes the person to act right now or within a short deadline, or to stay "
+        "on the line. A plea that someone is at a doctor, hospital, jail, or accident and needs "
+        "money now is urgency. A normal due date or appointment time is not.\n"
+        "- secrecy: it asks the person to hide this from family, friends, or their own bank.\n"
+        "- sensitive_request: it asks for gift cards, crypto, a wire, cash pickup, a one-time "
+        "code, a password, account or card numbers, or remote access to a computer.\n"
         "Label only these patterns. Do not give a score. "
         f"Write any reason in {language_name}, in one short plain sentence. "
         "Describe the pattern. Do not say a named person is a criminal. "
@@ -303,7 +339,7 @@ async def _label_gemini(
         parts.append(types.Part.from_bytes(data=blob, mime_type=mime))
 
     def call() -> LabelResult:
-        client = genai.Client(api_key=api_key)
+        client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=GEMINI_HTTP_TIMEOUT_MS))
         response = client.models.generate_content(
             model=model,
             contents=parts,

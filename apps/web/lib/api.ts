@@ -1,8 +1,40 @@
-import type { ChartState, CheckResult, CrewState, HistoryItem, Lang, Session, VitalsState, WatcherDesk, WhyRank } from "./types";
+import type {
+  ApiKeyRow,
+  AuditEntry,
+  CaseView,
+  Chain,
+  ChartState,
+  CheckResult,
+  CheckView,
+  ConsoleStats,
+  CrewState,
+  EvalResults,
+  FlaggedRow,
+  HistoryItem,
+  Institution,
+  Lang,
+  ScanResult,
+  Session,
+  VitalsState,
+  WatcherDesk,
+  WhyRank,
+} from "./types";
+
+function memberToken(): string {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? ((JSON.parse(saved) as Partial<Session>).session_token ?? "") : "";
+  } catch {
+    return "";
+  }
+}
 
 async function send<T>(path: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers);
   if (init?.body) headers.set("Content-Type", "application/json");
+  // Member routes only act for the member whose signed token they carry.
+  const token = typeof window === "undefined" ? "" : memberToken();
+  if (token && !headers.has("x-lookout-member")) headers.set("x-lookout-member", token);
   const response = await fetch(path, { ...init, headers, cache: "no-store" });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -160,3 +192,46 @@ export function telHref(phone: string) {
 }
 
 export const STORAGE_KEY = "lookout-session";
+
+export function scan(body: { text: string; number: string; language: Lang }) {
+  return send<ScanResult>("/api/scan", { method: "POST", body: JSON.stringify(body) });
+}
+
+export function reportNumber(number: string, reason: string) {
+  return send<{ flagged: boolean; reports: number }>("/api/numbers/report", {
+    method: "POST",
+    body: JSON.stringify({ number, reason }),
+  });
+}
+
+// Fraud team console. The staff session is an HttpOnly cookie; writes also
+// carry a header a cross-site form cannot send.
+function staff<T>(path: string, init?: RequestInit) {
+  const headers = new Headers(init?.headers);
+  headers.set("x-lookout-console", "1");
+  return send<T>(`/api/console${path}`, { ...init, headers, credentials: "same-origin" });
+}
+
+export const console_ = {
+  login: (body: { demo?: boolean; institution_id?: string; passcode?: string }) =>
+    staff<{ institution: Institution }>("/login", { method: "POST", body: JSON.stringify(body) }),
+  logout: () => staff<{ ok: boolean }>("/logout", { method: "POST" }),
+  me: () => staff<Institution>("/me"),
+  queue: (status: "open" | "all") => staff<{ items: CheckView[] }>(`/queue?status=${status}`),
+  case: (id: string) => staff<CaseView>(`/cases/${id}`),
+  act: (id: string, action: string, note: string, payee_phone = "") =>
+    staff<CaseView>(`/cases/${id}/action`, { method: "POST", body: JSON.stringify({ action, note, payee_phone }) }),
+  stats: () => staff<ConsoleStats>("/stats"),
+  numbers: () => staff<{ items: FlaggedRow[] }>("/numbers"),
+  audit: () => staff<{ events: AuditEntry[]; chain: Chain }>("/audit"),
+  keys: () => staff<{ items: ApiKeyRow[] }>("/keys"),
+  createKey: (name: string) => staff<{ id: string; name: string; prefix: string; key: string }>("/keys", { method: "POST", body: JSON.stringify({ name }) }),
+  revokeKey: (id: string) => staff<{ revoked: boolean }>(`/keys/${id}`, { method: "DELETE" }),
+  webhook: () => staff<{ url: string; has_secret: boolean; deliveries: { event: string; status_code: number; error: string; at: string }[] }>("/webhook"),
+  setWebhook: (url: string) => staff<{ url: string; secret: string | null }>("/webhook", { method: "PUT", body: JSON.stringify({ url }) }),
+  testWebhook: () => staff<{ sent: boolean }>("/webhook/test", { method: "POST" }),
+};
+
+export function evaluation() {
+  return send<EvalResults>("/api/eval");
+}

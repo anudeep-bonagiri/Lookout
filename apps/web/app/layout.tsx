@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Manrope } from "next/font/google";
 import "./globals.css";
+import "./pro.css";
 
 const sans = Atkinson_Hyperlegible({
   subsets: ["latin"],

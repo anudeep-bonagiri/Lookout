@@ -64,6 +64,13 @@ export function GrandmaFlow() {
       }
       try {
         const parsed = JSON.parse(saved) as Session;
+        // Sessions saved before member tokens existed, or past their expiry, start over.
+        const expires = Number((parsed.session_token || "").split(".")[2] || 0) * 1000;
+        if (!parsed.session_token || expires < Date.now()) {
+          localStorage.removeItem(STORAGE_KEY);
+          setStep("setup");
+          return;
+        }
         setSession(parsed);
         setLang(parsed.language);
         setStep("send");
@@ -396,7 +403,7 @@ export function GrandmaFlow() {
         <section className="paper stack">
           <h1>{t.linkTitle}</h1>
           <p className="lead">{t.linkBody}</p>
-          <CrewQr path={session.crew_path} />
+          {session.crew_path ? <CrewQr path={session.crew_path} /> : null}
           <button type="button" className="btn primary" onClick={() => setStep("send")}>{t.enterWallet}</button>
           <a className="btn ghost" href="/pressure">{t.pressureTitle}</a>
         </section>

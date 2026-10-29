@@ -266,7 +266,8 @@ async def scan(session: AsyncSession, text: str, number: str, language: str) -> 
     from app.redact import redact
 
     clean = redact(text)
-    verdict = await message_verdict(session, clean, None, language) if clean.strip() else None
+    # No member said why they are paying, so the stated-reason line does not apply.
+    verdict = await message_verdict(session, clean, None, language, suggest_reason=False) if clean.strip() else None
     rep = await reputation.lookup(session, number) if number else None
     found = [number] if number else []
     found += [raw for raw in _numbers_in(clean) if raw not in found]
@@ -505,7 +506,9 @@ async def check_message(
     return await message_verdict(session, text, image, user.language)
 
 
-async def message_verdict(session: AsyncSession, text: str, image: tuple[bytes, str] | None, language: str) -> dict:
+async def message_verdict(
+    session: AsyncSession, text: str, image: tuple[bytes, str] | None, language: str, suggest_reason: bool = True
+) -> dict:
     labels = await label_message(text, image, language)
     signals = dict(labels.signals)
     reader_heat = sum(POINTS[key] for key in MESSAGE_SIGNALS if signals.get(key))
@@ -514,7 +517,7 @@ async def message_verdict(session: AsyncSession, text: str, image: tuple[bytes, 
     overrides = {**labels.reasons, **watcher_overrides}
     weights = None
     suggested = None
-    why_id = suggest(text or "")
+    why_id = suggest(text or "") if suggest_reason else None
     if why_id:
         ranked = await _ranked(session, language)
         chosen = next(item for item in ranked if item["id"] == why_id)

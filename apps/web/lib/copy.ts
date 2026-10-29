@@ -18,18 +18,6 @@ const stages = {
 export const copy = {
   en: {
     brand: "Lookout",
-    landKicker: "Built for the PayPal AI Hackathon",
-    landLead: "A risky payment waits until someone you trust agrees.",
-    landBody:
-      "Lookout holds a PayPal authorization while it checks the payment. It compares what you, or your AI agent, were shown with what PayPal was asked to approve, scores the message for scam pressure, and asks a trusted contact before any money is captured.",
-    landPoints: [
-      { title: "Hold, then decide", body: "The order is authorized, never captured, until the check is done. Deny, cancel, or timeout voids it." },
-      { title: "Facts from PayPal", body: "The trusted contact sees the payee and amount PayPal reports, not the words an agent or a caller supplied." },
-      { title: "A person with real authority", body: "Approval travels on a channel the agent cannot reach, and only that approval releases the capture." },
-    ],
-    landNote: "Sandbox only. No real money moves.",
-    openWallet: "Open the wallet",
-    openLookout: "Open Maya's phone",
     chrome: "Lookout · watching",
     banner: "PayPal sandbox. No real money moves.",
     shield: "Lookout check",
@@ -177,18 +165,6 @@ export const copy = {
   },
   es: {
     brand: "Lookout",
-    landKicker: "Hecho para el PayPal AI Hackathon",
-    landLead: "Un pago riesgoso espera hasta que alguien de su confianza esté de acuerdo.",
-    landBody:
-      "Lookout retiene una autorización de PayPal mientras revisa el pago. Compara lo que usted, o su agente de IA, vio con lo que se le pidió aprobar a PayPal, mide la presión de estafa en el mensaje y le pregunta a una persona de confianza antes de capturar el dinero.",
-    landPoints: [
-      { title: "Retener, luego decidir", body: "La orden queda autorizada, nunca capturada, hasta terminar la revisión. Rechazar, cancelar o el tiempo la anulan." },
-      { title: "Hechos de PayPal", body: "La persona de confianza ve el destinatario y la cantidad que reporta PayPal, no las palabras de un agente o de quien llama." },
-      { title: "Una persona con autoridad real", body: "La aprobación viaja por un canal que el agente no alcanza, y solo esa aprobación libera la captura." },
-    ],
-    landNote: "Solo sandbox. No se mueve dinero de verdad.",
-    openWallet: "Abrir la billetera",
-    openLookout: "Abrir el teléfono de Maya",
     chrome: "Lookout · vigilando",
     banner: "Sandbox de PayPal. No se mueve dinero de verdad.",
     shield: "Revisión de Lookout",

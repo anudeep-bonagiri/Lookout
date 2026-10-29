@@ -9,9 +9,13 @@ export type Session = {
   language: Lang;
   contact_name: string;
   contact_phone: string;
-  crew_path: string;
-  token: string;
+  // Only sandbox members get the trusted contact's link; a real member's app never does.
+  crew_path: string | null;
+  token: string | null;
   home_id: string;
+  sandbox: boolean;
+  institution: string | null;
+  session_token: string;
 };
 
 export type WhyLevel = "high" | "mid" | "low";
@@ -115,4 +119,88 @@ export type VitalsState = {
   pulse: number | null;
   breathing: number | null;
   samples: number;
+};
+
+export type ScanResult = {
+  outcome: "scam" | "caution" | "clear";
+  score: number;
+  reasons: string[];
+  signals: Record<string, boolean>;
+  label_source: string;
+  numbers: { number: string; flagged: boolean; reports: number; line: string | null }[];
+  stored: boolean;
+};
+
+export type CheckView = {
+  id: string;
+  member_ref: string;
+  member_name?: string;
+  amount: number;
+  payee: string;
+  method: string;
+  decision: Outcome;
+  status: string;
+  release: boolean;
+  final: boolean;
+  score: number;
+  stage: number;
+  reasons: string[];
+  signals: Record<string, boolean>;
+  label_source: string;
+  approval: { status: string; expires_at: string | null; decided_at: string | null } | null;
+  created_at: string;
+};
+
+export type AuditEntry = { seq: number; at: string; actor: string; action: string; subject: string; data: Record<string, unknown>; hash: string };
+
+export type CaseView = CheckView & {
+  message: string;
+  looked: { id: string; name: string; sentence: string; signal?: string; heat?: number }[];
+  trusted_contact: { name: string; phone: string } | null;
+  trail: AuditEntry[];
+};
+
+export type ConsoleStats = {
+  window_days: number;
+  checks: number;
+  outcomes: Record<Outcome, number>;
+  stopped: number;
+  stopped_amount: number;
+  members: number;
+  median_decision_minutes: number | null;
+};
+
+export type FlaggedRow = { number: string; reports: number; source: string; flagged: boolean; reason: string; last_seen: string };
+export type ApiKeyRow = { id: string; name: string; prefix: string; created_at: string; last_used_at: string | null; revoked: boolean };
+export type Chain = { ok: boolean; events: number; broken_at: number | null; head: string };
+export type Institution = { id: string; name: string; sandbox: boolean };
+
+export type EvalRow = {
+  dataset: string;
+  labeler: "rules_original" | "rules_improved" | "gemini" | "rules_or_gemini";
+  threshold: number;
+  n: number;
+  precision: number;
+  recall: number;
+  f1: number;
+  fpr: number;
+  recall_ci: [number, number];
+  fpr_ci: [number, number];
+  confusion: { tp: number; fp: number; tn: number; fn: number };
+};
+
+export type EvalResults = {
+  generated_at: string;
+  datasets: { id: string; name: string; source_url: string; license: string; n_test: number; n_scam: number; n_legit: number }[];
+  message_level: EvalRow[];
+  signal_rates: { dataset: string; signal: string; scam_rate: number; legit_rate: number }[];
+  scenarios: {
+    n_scam: number;
+    n_ordinary: number;
+    scam_outcomes: Record<Outcome, number>;
+    ordinary_outcomes: Record<Outcome, number>;
+    false_hold_rate: number;
+    scam_caught_rate: number;
+  };
+  notes: string[];
 };

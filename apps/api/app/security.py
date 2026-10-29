@@ -13,7 +13,7 @@ from collections import defaultdict, deque
 from app.config import get_settings
 
 KEY_PREFIX = {"live": "lk_live_", "test": "lk_test_"}
-MEMBER_TTL = 12 * 60 * 60
+MEMBER_TTL = 30 * 24 * 60 * 60
 STAFF_TTL = 8 * 60 * 60
 
 # A secret for this process when none is configured, so tokens still work in

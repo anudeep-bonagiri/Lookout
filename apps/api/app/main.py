@@ -273,6 +273,15 @@ def create_app(database_url: str | None = None) -> FastAPI:
     async def demo_rosa(session: AsyncSession = Depends(db)):
         return await service.rosa_session(session)
 
+    @app.get("/eval")
+    async def evaluation():
+        """The measured results from eval/run_eval.py. Public on purpose."""
+        if not platform.EVAL_RESULTS.exists():
+            raise HTTPException(status_code=404, detail="No evaluation results yet.")
+        import json
+
+        return json.loads(platform.EVAL_RESULTS.read_text(encoding="utf-8"))
+
     @app.get("/samples/irs")
     async def irs_sample(language: str = "en"):
         lang = "es" if language == "es" else "en"
