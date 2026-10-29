@@ -117,7 +117,7 @@ async def ingest_transcript(session, payload: dict) -> dict:
     ))
     if outcome == "scam" and caller:
         await reputation.report(
-            session, caller, source="community",
+            session, caller, source="lookout_call", reporter="lookout-call",
             reason_en="Reported by a Lookout call screening.",
             reason_es="Reportado por una revisión de llamada de Lookout.",
             commit=False,
@@ -239,7 +239,7 @@ async def turn_twiml(session: AsyncSession, call_sid: str, speech: str, step: in
     # next person who gets a call from it is already warned.
     if score >= SCAM_AT and state.get("from"):
         await reputation.report(
-            session, state["from"], source="community",
+            session, state["from"], source="lookout_call", reporter="lookout-call",
             reason_en="Reported by a Lookout call check.",
             reason_es="Reportado por una verificación de Lookout.",
         )

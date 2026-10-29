@@ -12,7 +12,16 @@ import re
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
-from app.db import FlaggedNumber, utcnow
+from app.db import FlaggedNumber, NumberReport, utcnow
+
+# A crowd-reported number needs this many different reporters before it
+# counts. One report from a named institution is enough on its own.
+CROWD_THRESHOLD = 2
+TRUSTED_SOURCES = {"credit_union", "lookout_call"}
+
+
+def counts(row: FlaggedNumber) -> bool:
+    return row.source in TRUSTED_SOURCES or row.reports >= CROWD_THRESHOLD
 
 
 def normalize(raw: str | None) -> str:
@@ -39,7 +48,7 @@ async def lookup(session: AsyncSession, raw: str | None) -> dict:
         return {"number": number, "flagged": False, "reports": 0, "source": None, "reason_en": None, "reason_es": None}
     return {
         "number": number,
-        "flagged": True,
+        "flagged": counts(row),
         "reports": row.reports,
         "source": row.source,
         "reason_en": row.reason_en or None,
@@ -54,12 +63,22 @@ async def report(
     reason_en: str = "",
     reason_es: str = "",
     commit: bool = True,
+    reporter: str = "",
 ) -> dict:
+    """Record a report. With a reporter id, the same reporter only ever counts
+    once per number, so repeating a report cannot push a number over the line."""
     number = normalize(raw)
     if not number:
         return {"number": "", "flagged": False, "reports": 0, "source": None}
     now = utcnow()
     row = await session.get(FlaggedNumber, number)
+    if reporter:
+        seen = await session.get(NumberReport, (number, reporter))
+        if seen is not None:
+            if row is None:
+                return {"number": number, "flagged": False, "reports": 0, "source": None, "duplicate": True}
+            return {"number": number, "flagged": counts(row), "reports": row.reports, "source": row.source, "duplicate": True}
+        session.add(NumberReport(number=number, reporter=reporter, source=source, at=now))
     if row is None:
         row = FlaggedNumber(
             number=number,
@@ -74,7 +93,7 @@ async def report(
     else:
         row.reports += 1
         row.last_seen = now
-        if source == "credit_union":  # a named institution outranks a crowd report
+        if source in TRUSTED_SOURCES:  # a named institution outranks a crowd report
             row.source = source
         if reason_en:
             row.reason_en = reason_en
@@ -82,7 +101,7 @@ async def report(
             row.reason_es = reason_es
     if commit:
         await session.commit()
-    return {"number": number, "flagged": True, "reports": row.reports, "source": row.source}
+    return {"number": number, "flagged": counts(row), "reports": row.reports, "source": row.source}
 
 
 def reason_line(rep: dict, language: str) -> str:
@@ -90,9 +109,13 @@ def reason_line(rep: dict, language: str) -> str:
     reports = rep.get("reports", 0)
     source = rep.get("source")
     if language == "es":
+        if source == "lookout_call":
+            return f"La revisión de llamadas de Lookout ya marcó este número. Reportado {reports} veces."
         if source == "credit_union":
             return f"Una cooperativa de crédito marcó este número. Reportado {reports} veces."
         return f"Otras personas ya reportaron este número como estafa: {reports} reportes."
+    if source == "lookout_call":
+        return f"Lookout's call screening already flagged this number. Reported {reports} times."
     if source == "credit_union":
         return f"A credit union has flagged this number. Reported {reports} times."
     return f"Other people have already reported this number as a scam: {reports} reports."

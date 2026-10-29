@@ -37,6 +37,11 @@ AUTHORITY = (
     "bank fraud",
     "amazon security",
     "medicare",
+    # Added 2026-10-28 from the eval train split (see eval/REPORT.md).
+    "technical support",
+    "federal trade commission",
+    "ftc",
+    "security team",
 )
 THREAT = (
     "arrest",
@@ -50,6 +55,26 @@ THREAT = (
     "premio",
     "cárcel",
     "carcel",
+    # Added 2026-10-28 from the eval train split (see eval/REPORT.md).
+    "you've won",
+    "u have won",
+    "won a",
+    "winner",
+    "have been selected",
+    "specially selected",
+    "selected to receive",
+    "claim your",
+    "to claim",
+    "awarded",
+    "cash prize",
+    "reward",
+    "eligible for a refund",
+    "suspended",
+    "de-activated",
+    "deactivated",
+    "legal action",
+    "lawsuit",
+    "your computer is infected",
 )
 URGENCY = (
     "act now",
@@ -64,6 +89,17 @@ URGENCY = (
     "inmediatamente",
     "no cuelgue",
     "no cuelgues",
+    # Added 2026-10-28 from the eval train split (see eval/REPORT.md).
+    "urgent",
+    "asap",
+    "as soon as possible",
+    "call now",
+    "act fast",
+    "hurry",
+    "last chance",
+    "final attempt",
+    "within 24 hours",
+    "one-time offer",
 )
 SECRECY = (
     "do not tell",
@@ -79,6 +115,8 @@ SECRECY = (
     "no le cuente",
     "que no se entere",
     "no se lo cuente",
+    # Added 2026-10-28 from the eval train split (see eval/REPORT.md).
+    "confidential",
 )
 SENSITIVE = (
     "gift card",
@@ -101,6 +139,19 @@ SENSITIVE = (
     "código de verificación",
     "codigo de verificacion",
     "giro bancario",
+    # Added 2026-10-28 from the eval train split (see eval/REPORT.md).
+    "itunes",
+    "prepaid",
+    "teamviewer",
+    "access your computer",
+    "access to your computer",
+    "control of your computer",
+    "routing number",
+    "bank account number",
+    "password",
+    "expiration date",
+    "verify your identity",
+    "confirm your identity",
 )
 
 

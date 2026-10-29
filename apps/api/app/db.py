@@ -30,6 +30,10 @@ class User(Base):
     trusted_contact_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
     home_id: Mapped[str] = mapped_column(String(64), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    # The bank or credit union this member belongs to, and that institution's
+    # own id for them. Every institution route is scoped by institution_id.
+    institution_id: Mapped[str] = mapped_column(String(36), default="", index=True)
+    member_ref: Mapped[str] = mapped_column(String(80), default="", index=True)
 
 
 class Contact(Base):
@@ -182,6 +186,93 @@ class FlaggedNumber(Base):
     last_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class Institution(Base):
+    """A bank, credit union, or wallet that sends Lookout its payments."""
+
+    __tablename__ = "institutions"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    name: Mapped[str] = mapped_column(String(120))
+    sandbox: Mapped[int] = mapped_column(Integer, default=0)
+    # Staff console passcode, stored as a salted scrypt hash.
+    passcode_hash: Mapped[str] = mapped_column(String(200), default="")
+    webhook_url: Mapped[str] = mapped_column(String(500), default="")
+    webhook_secret: Mapped[str] = mapped_column(String(80), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ApiKey(Base):
+    """An institution's API key. Only the SHA-256 of the key is stored; the
+    key itself is shown once, when it is created."""
+
+    __tablename__ = "api_keys"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    institution_id: Mapped[str] = mapped_column(String(36), index=True)
+    name: Mapped[str] = mapped_column(String(80), default="")
+    prefix: Mapped[str] = mapped_column(String(24))
+    key_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class AuditEvent(Base):
+    """Append-only, hash-chained record of every decision. Each row's hash
+    covers the previous row's hash, so editing or deleting any past row breaks
+    every hash after it."""
+
+    __tablename__ = "audit_events"
+
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    institution_id: Mapped[str] = mapped_column(String(36), default="", index=True)
+    actor: Mapped[str] = mapped_column(String(80), default="")
+    action: Mapped[str] = mapped_column(String(40))
+    subject: Mapped[str] = mapped_column(String(80), default="")
+    data: Mapped[str] = mapped_column(Text, default="{}")
+    prev_hash: Mapped[str] = mapped_column(String(64), default="")
+    hash: Mapped[str] = mapped_column(String(64))
+
+
+class IdempotentRequest(Base):
+    """The first answer to a request carrying an Idempotency-Key, replayed for
+    retries so a network retry can never create a second check."""
+
+    __tablename__ = "idempotent_requests"
+
+    key: Mapped[str] = mapped_column(String(120), primary_key=True)
+    institution_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    body_hash: Mapped[str] = mapped_column(String(64))
+    response: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class WebhookDelivery(Base):
+    __tablename__ = "webhook_deliveries"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    institution_id: Mapped[str] = mapped_column(String(36), index=True)
+    event: Mapped[str] = mapped_column(String(40))
+    url: Mapped[str] = mapped_column(String(500))
+    status_code: Mapped[int] = mapped_column(Integer, default=0)
+    error: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class NumberReport(Base):
+    """Who reported a number. A crowd report only counts once per reporter, and
+    a number needs reports from two different reporters (or one institution)
+    before it is treated as flagged, so one person cannot poison the list."""
+
+    __tablename__ = "number_reports"
+
+    number: Mapped[str] = mapped_column(String(32), primary_key=True)
+    reporter: Mapped[str] = mapped_column(String(64), primary_key=True)
+    source: Mapped[str] = mapped_column(String(32), default="community")
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 def configure(url: str) -> None:
     global engine, SessionLocal
     if url.startswith("sqlite") and ":memory:" not in url:
@@ -197,8 +288,33 @@ async def init_db() -> None:
     assert engine is not None
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+        await conn.run_sync(_add_missing_columns)
         if engine.dialect.name == "postgresql":
             await _enable_tiger(conn)
+
+
+def _add_missing_columns(conn) -> None:
+    """create_all makes new tables but never alters old ones. Add any column a
+    model gained since the database was first made, with its default."""
+    from sqlalchemy import inspect
+
+    inspector = inspect(conn)
+    existing_tables = set(inspector.get_table_names())
+    for table in Base.metadata.sorted_tables:
+        if table.name not in existing_tables:
+            continue
+        present = {column["name"] for column in inspector.get_columns(table.name)}
+        for column in table.columns:
+            if column.name in present or column.primary_key:
+                continue
+            kind = column.type.compile(dialect=conn.dialect)
+            default = column.default.arg if column.default is not None and not callable(column.default.arg) else None
+            clause = ""
+            if isinstance(default, str):
+                clause = " DEFAULT '" + default.replace("'", "''") + "'"
+            elif isinstance(default, (int, float)):
+                clause = f" DEFAULT {default}"
+            conn.execute(text(f'ALTER TABLE {table.name} ADD COLUMN {column.name} {kind}{clause}'))
 
 
 async def _enable_tiger(conn) -> None:

@@ -1,7 +1,7 @@
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
-from sqlalchemy import func, select, text
+from sqlalchemy import func, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
@@ -9,6 +9,7 @@ from app.db import (
     ApprovalRequest,
     Contact,
     FlaggedNumber,
+    Institution,
     PaymentAttempt,
     PayPalOrder,
     ReasonBelief,
@@ -27,6 +28,7 @@ import app.reputation as reputation
 from app.labels import MESSAGE_SIGNALS, decode_image, label_message, normalize_recipient
 from app.pressure import pressure_status
 from app.reasons import ACTION, METHOD_LABELS, POINTS, UNKNOWN, warning_for
+from app.security import member_token
 from app.scoring import force_hold, score_signals, user_may_continue, wallet_signals
 from app.watchers import DESKS, apply_watchers, ledger_line, load_desks, reader_line, reason_line
 from app.why import apply as apply_why
@@ -36,6 +38,9 @@ from app.why import rank as rank_reasons, reason_sentence, review_note, suggest
 ROSA_ID = "11111111-1111-4111-8111-111111111111"
 MAYA_ID = "22222222-2222-4222-8222-222222222222"
 MAYA_TOKEN = "maya-demo"
+DEMO_INSTITUTION_ID = "33333333-3333-4333-8333-333333333333"
+DEMO_INSTITUTION_NAME = "Riverbend Credit Union (sandbox)"
+ROSA_MEMBER_REF = "RCU-10442"
 
 HISTORY_STATUSES = ("allowed", "approved", "seed")
 
@@ -47,9 +52,21 @@ SEED_FLAGGED = [
 ]
 
 
+async def ensure_demo_institution(session: AsyncSession) -> None:
+    if await session.get(Institution, DEMO_INSTITUTION_ID) is None:
+        session.add(Institution(id=DEMO_INSTITUTION_ID, name=DEMO_INSTITUTION_NAME, sandbox=1, created_at=utcnow()))
+        await session.commit()
+    rosa = await session.get(User, ROSA_ID)
+    if rosa is not None and not rosa.institution_id:
+        rosa.institution_id = DEMO_INSTITUTION_ID
+        rosa.member_ref = ROSA_MEMBER_REF
+        await session.commit()
+
+
 async def seed(session: AsyncSession) -> None:
     await ensure_watchers(session)
     await ensure_flagged(session)
+    await ensure_demo_institution(session)
     existing = await session.get(Contact, MAYA_ID)
     if existing:
         return
@@ -69,6 +86,8 @@ async def seed(session: AsyncSession) -> None:
         trusted_contact_id=MAYA_ID,
         home_id="rosa",
         created_at=now,
+        institution_id=DEMO_INSTITUTION_ID,
+        member_ref=ROSA_MEMBER_REF,
     )
     session.add_all([contact, user])
     history = [
@@ -240,6 +259,62 @@ async def _watch(session: AsyncSession, text: str, signals: dict, language: str)
     return signals, hits, overrides
 
 
+async def scan(session: AsyncSession, text: str, number: str, language: str) -> dict:
+    """Anyone can paste a message or a number they were sent. Nothing is
+    stored: no member, no attempt, and the text is redacted before the model
+    reads it."""
+    from app.redact import redact
+
+    clean = redact(text)
+    verdict = await message_verdict(session, clean, None, language) if clean.strip() else None
+    rep = await reputation.lookup(session, number) if number else None
+    found = [number] if number else []
+    found += [raw for raw in _numbers_in(clean) if raw not in found]
+    numbers = []
+    for raw in found[:5]:
+        hit = rep if raw == number and rep is not None else await reputation.lookup(session, raw)
+        if hit["number"]:
+            numbers.append({
+                "number": hit["number"],
+                "flagged": hit["flagged"],
+                "reports": hit["reports"],
+                "line": reputation.reason_line(hit, language) if hit["flagged"] else None,
+            })
+    score = verdict["score"] if verdict else 0
+    if any(item["flagged"] for item in numbers):
+        score = min(100, score + POINTS["flagged_number"])
+    outcome = "scam" if score >= 40 else "caution" if score >= 15 else "clear"
+    return {
+        "outcome": outcome,
+        "score": score,
+        "reasons": verdict["reasons"] if verdict else [],
+        "signals": verdict["signals"] if verdict else {},
+        "label_source": verdict["label_source"] if verdict else "none",
+        "numbers": numbers,
+        "stored": False,
+    }
+
+
+def _numbers_in(text: str) -> list[str]:
+    import re
+
+    return [match.strip() for match in re.findall(r"\+?1?[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}", text or "")]
+
+
+async def purge_old_text(session: AsyncSession, days: int) -> int:
+    """Blank the message text on finished payments older than the retention
+    window. Scores, reasons, and the audit trail stay; the words do not."""
+    cutoff = utcnow() - timedelta(days=days)
+    finished = ("allowed", "approved", "denied", "cancelled", "expired", "continued", "released", "voided")
+    result = await session.execute(
+        update(PaymentAttempt)
+        .where(PaymentAttempt.created_at < cutoff, PaymentAttempt.status.in_(finished), PaymentAttempt.prompt_text != "")
+        .values(prompt_text="")
+    )
+    await session.commit()
+    return result.rowcount or 0
+
+
 async def setup_pair(
     session: AsyncSession,
     user_name: str,
@@ -264,19 +339,27 @@ async def setup_pair(
         trusted_contact_id=contact.id,
         home_id=uuid.uuid4().hex[:12],
         created_at=now,
+        institution_id=DEMO_INSTITUTION_ID,
+        member_ref="self-" + uuid.uuid4().hex[:8],
     )
     session.add_all([contact, user])
     await session.commit()
-    return _session_payload(user, contact)
+    return await _session_payload(session, user, contact)
 
 
 async def rosa_session(session: AsyncSession) -> dict:
     user = await _user(session, ROSA_ID)
     contact = await _contact_for_user(session, user)
-    return _session_payload(user, contact)
+    return await _session_payload(session, user, contact)
 
 
-def _session_payload(user: User, contact: Contact) -> dict:
+async def _session_payload(session: AsyncSession, user: User, contact: Contact) -> dict:
+    """What the member's own app receives. The trusted contact's link is a
+    credential: whoever holds it can release a held payment. A real member's
+    app never gets it (the institution delivers it to the contact's phone).
+    Only sandbox members see it, so one person can play both roles in a demo."""
+    institution = await session.get(Institution, user.institution_id) if user.institution_id else None
+    sandbox = institution is None or bool(institution.sandbox)
     return {
         "user_id": user.id,
         "name": user.name,
@@ -284,9 +367,12 @@ def _session_payload(user: User, contact: Contact) -> dict:
         "language": user.language,
         "contact_name": contact.name,
         "contact_phone": contact.phone,
-        "crew_path": f"/trusted/{contact.token}",
-        "token": contact.token,
+        "crew_path": f"/trusted/{contact.token}" if sandbox else None,
+        "token": contact.token if sandbox else None,
         "home_id": user.home_id,
+        "sandbox": sandbox,
+        "institution": institution.name if institution else None,
+        "session_token": member_token(user.id),
     }
 
 
@@ -295,7 +381,7 @@ async def set_language(session: AsyncSession, user_id: str, language: str) -> di
     user.language = language
     await session.commit()
     contact = await _contact_for_user(session, user)
-    return _session_payload(user, contact)
+    return await _session_payload(session, user, contact)
 
 
 async def list_reasons(session: AsyncSession, language: str) -> dict:
@@ -335,6 +421,13 @@ async def check_payment(
     signals, watcher_hits, watcher_overrides = await _watch(session, text or "", signals, user.language)
     looked = [ledger_line(signals, user.language), reader_line(labels.source, user.language, reader_heat), *watcher_hits]
     rep = await reputation.lookup(session, recipient)
+    if not rep["flagged"]:
+        # Fake invoices put the trap in the note: "call 800-... to cancel".
+        for raw in _numbers_in(text or "")[:5]:
+            hit = await reputation.lookup(session, raw)
+            if hit["flagged"]:
+                rep = hit
+                break
     number_override: dict[str, str] = {}
     if rep["flagged"]:
         signals["flagged_number"] = True
@@ -409,26 +502,30 @@ async def check_message(
 
     text = redact(prompt_text)
     image = decode_image(image_base64) if image_base64 else None
-    labels = await label_message(text, image, user.language)
+    return await message_verdict(session, text, image, user.language)
+
+
+async def message_verdict(session: AsyncSession, text: str, image: tuple[bytes, str] | None, language: str) -> dict:
+    labels = await label_message(text, image, language)
     signals = dict(labels.signals)
     reader_heat = sum(POINTS[key] for key in MESSAGE_SIGNALS if signals.get(key))
-    signals, watcher_hits, watcher_overrides = await _watch(session, text or "", signals, user.language)
-    looked = [reader_line(labels.source, user.language, reader_heat), *watcher_hits]
+    signals, watcher_hits, watcher_overrides = await _watch(session, text or "", signals, language)
+    looked = [reader_line(labels.source, language, reader_heat), *watcher_hits]
     overrides = {**labels.reasons, **watcher_overrides}
     weights = None
     suggested = None
     why_id = suggest(text or "")
     if why_id:
-        ranked = await _ranked(session, user.language)
+        ranked = await _ranked(session, language)
         chosen = next(item for item in ranked if item["id"] == why_id)
         signals, weight = apply_why(signals, why_id, chosen["q"])
         if weight:
-            sentence = reason_sentence(user.language, why_id, chosen["rank"], chosen["of"])
+            sentence = reason_sentence(language, why_id, chosen["rank"], chosen["of"])
             overrides["stated_reason"] = sentence
             weights = {"stated_reason": weight}
-            looked.append(reason_line(user.language, sentence, weight))
+            looked.append(reason_line(language, sentence, weight))
         suggested = chosen
-    result = score_signals(signals, user.language, overrides, weights)
+    result = score_signals(signals, language, overrides, weights)
     return {
         "score": result.score,
         "outcome": result.outcome,
@@ -438,7 +535,7 @@ async def check_message(
         "label_source": labels.source,
         "saved_payment": False,
         "suggested_why": suggested,
-        "review_note": review_note(user.language),
+        "review_note": review_note(language),
         "looked": looked,
     }
 

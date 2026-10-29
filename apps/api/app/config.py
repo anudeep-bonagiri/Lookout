@@ -43,6 +43,17 @@ class Settings(BaseSettings):
     # Comma-separated browser origins allowed to call the API directly. Empty = none.
     allowed_origins: str = ""
 
+    # Signs member and staff session tokens. When set, every member route must
+    # carry a token for the user_id it names. Empty = open (local demo only).
+    lookout_session_secret: str = ""
+    # "on" enforces the per-client request limits; "off" for tests.
+    lookout_rate_limit: str = "on"
+    # Message text on finished payments is blanked after this many days.
+    retention_days: int = 30
+    # Lets anyone open the sandbox institution's console with one click.
+    # Real institutions always need their own passcode.
+    demo_console: bool = True
+
 
 @lru_cache
 def get_settings() -> Settings:

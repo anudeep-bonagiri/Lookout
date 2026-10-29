@@ -1,5 +1,7 @@
+import asyncio
 import hashlib
 import hmac
+import logging
 import time
 from contextlib import asynccontextmanager
 
@@ -15,6 +17,9 @@ from app.labels import load_sample
 from app.speech import synthesize
 import app.checkout as checkout
 import app.paypal as paypal
+import app.platform as platform
+import app.security as security
+import app.reputation as reputation
 import app.service as service
 import app.voice as voice
 
@@ -30,7 +35,17 @@ OPEN_PATHS = {
     "/voice/transcript",
     "/paypal/webhooks",
 }
+# Institutions call /v1 directly with their own API keys.
+OPEN_PREFIXES = ("/v1/",)
 KEY_HEADER = "x-lookout-key"
+MEMBER_HEADER = "x-lookout-member"
+SECURITY_HEADERS = {
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "referrer-policy": "no-referrer",
+    "cache-control": "no-store",
+}
+log = logging.getLogger("lookout")
 ELEVENLABS_MAX_AGE = 30 * 60
 
 
@@ -108,6 +123,12 @@ class ReportNumberIn(BaseModel):
     reason: str = Field(default="", max_length=200)
 
 
+class ScanIn(BaseModel):
+    text: str = Field(default="", max_length=4000)
+    number: str = Field(default="", max_length=40)
+    language: str = "en"
+
+
 class CallMeIn(BaseModel):
     to: str = Field(min_length=7, max_length=40)
 
@@ -142,7 +163,20 @@ def create_app(database_url: str | None = None) -> FastAPI:
         factory = session_factory()
         async with factory() as session:
             await service.seed(session)
+        purger = asyncio.create_task(_purge_forever())
         yield
+        purger.cancel()
+
+    async def _purge_forever():
+        while True:
+            try:
+                async with session_factory()() as session:
+                    count = await service.purge_old_text(session, get_settings().retention_days)
+                    if count:
+                        log.info("Retention: blanked message text on %s finished payments.", count)
+            except Exception:
+                log.exception("Retention purge failed.")
+            await asyncio.sleep(6 * 60 * 60)
 
     app = FastAPI(title="Lookout", lifespan=lifespan)
     origins = [o.strip() for o in settings.allowed_origins.split(",") if o.strip()]
@@ -157,11 +191,59 @@ def create_app(database_url: str | None = None) -> FastAPI:
     @app.middleware("http")
     async def require_key(request: Request, call_next):
         key = get_settings().lookout_api_key
-        if key and request.url.path not in OPEN_PATHS and request.method != "OPTIONS":
+        path = request.url.path
+        is_open = path in OPEN_PATHS or path.startswith(OPEN_PREFIXES)
+        if key and not is_open and request.method != "OPTIONS":
             sent = request.headers.get(KEY_HEADER, "")
             if not hmac.compare_digest(sent.encode(), key.encode()):
                 return JSONResponse(status_code=401, content={"detail": "This API needs the Lookout key."})
         return await call_next(request)
+
+    @app.middleware("http")
+    async def limit_and_harden(request: Request, call_next):
+        if get_settings().lookout_rate_limit != "off":
+            rule = security.limit_for(request.url.path, request.method)
+            if rule is not None:
+                bucket, limit, window = rule
+                allowed, retry = security.limiter.allow(bucket, client_id(request), limit, window)
+                if not allowed:
+                    return JSONResponse(
+                        status_code=429,
+                        content={"detail": "Too many requests. Try again shortly."},
+                        headers={"retry-after": str(retry)},
+                    )
+        response = await call_next(request)
+        for name, value in SECURITY_HEADERS.items():
+            response.headers.setdefault(name, value)
+        return response
+
+    def client_id(request: Request) -> str:
+        """The API key for institution calls, else the caller's address. Caddy
+        replaces any X-Forwarded-For a client sends, so its first entry is the
+        real address by the time it gets here."""
+        auth = request.headers.get("authorization", "")
+        if auth.lower().startswith("bearer lk_"):
+            return "key:" + security.hash_key(auth[7:].strip())[:16]
+        forwarded = request.headers.get("x-forwarded-for", "")
+        if forwarded:
+            return forwarded.split(",")[0].strip()
+        return request.client.host if request.client else "unknown"
+
+    def own(request: Request, user_id: str) -> None:
+        """A member route only acts for the member whose session token it
+        carries. Without this, anyone who learned a user_id could read or
+        release that person's payments."""
+        if not security.sessions_enforced():
+            return
+        subject = security.verify(request.headers.get(MEMBER_HEADER), "m")
+        if subject is None or not hmac.compare_digest(subject, user_id):
+            raise HTTPException(status_code=403, detail="This session cannot act for that member.")
+
+    async def emit(session: AsyncSession, attempt_id: str, event: str, actor: str) -> None:
+        try:
+            await platform.emit(session, attempt_id, event, actor)
+        except Exception:
+            log.exception("Could not record %s for %s", event, attempt_id)
 
     async def db() -> AsyncSession:
         factory = session_factory()
@@ -210,7 +292,8 @@ def create_app(database_url: str | None = None) -> FastAPI:
         )
 
     @app.patch("/users/{user_id}/language")
-    async def language(user_id: str, body: LanguageIn, session: AsyncSession = Depends(db)):
+    async def language(user_id: str, body: LanguageIn, request: Request, session: AsyncSession = Depends(db)):
+        own(request, user_id)
         if body.language not in {"en", "es"}:
             raise HTTPException(status_code=400, detail="Choose English or Spanish.")
         try:
@@ -237,10 +320,11 @@ def create_app(database_url: str | None = None) -> FastAPI:
             raise fail(exc) from exc
 
     @app.post("/check")
-    async def check(body: CheckIn, session: AsyncSession = Depends(db)):
+    async def check(body: CheckIn, request: Request, session: AsyncSession = Depends(db)):
+        own(request, body.user_id)
         _method(body.method)
         try:
-            return await service.check_payment(
+            result = await service.check_payment(
                 session,
                 body.user_id,
                 body.amount,
@@ -254,16 +338,20 @@ def create_app(database_url: str | None = None) -> FastAPI:
             )
         except (LookupError, ValueError, PermissionError) as exc:
             raise fail(exc) from exc
+        await emit(session, result["attempt_id"], "check.created", "member")
+        return result
 
     @app.post("/message-check")
-    async def message_check(body: MessageIn, session: AsyncSession = Depends(db)):
+    async def message_check(body: MessageIn, request: Request, session: AsyncSession = Depends(db)):
+        own(request, body.user_id)
         try:
             return await service.check_message(session, body.user_id, body.prompt_text, body.image_base64)
         except (LookupError, ValueError) as exc:
             raise fail(exc) from exc
 
     @app.post("/attempts/{attempt_id}/friction")
-    async def friction(attempt_id: str, body: FrictionIn, session: AsyncSession = Depends(db)):
+    async def friction(attempt_id: str, body: FrictionIn, request: Request, session: AsyncSession = Depends(db)):
+        own(request, body.user_id)
         try:
             return await service.apply_friction(
                 session, attempt_id, body.user_id, body.on_call, body.told_to_keep_secret
@@ -272,35 +360,44 @@ def create_app(database_url: str | None = None) -> FastAPI:
             raise fail(exc) from exc
 
     @app.post("/attempts/{attempt_id}/ask")
-    async def ask(attempt_id: str, body: AttemptIn, session: AsyncSession = Depends(db)):
+    async def ask(attempt_id: str, body: AttemptIn, request: Request, session: AsyncSession = Depends(db)):
+        own(request, body.user_id)
         try:
             return await service.ask_contact(session, attempt_id, body.user_id)
         except (LookupError, PermissionError) as exc:
             raise fail(exc) from exc
 
     @app.post("/attempts/{attempt_id}/continue")
-    async def continue_payment(attempt_id: str, body: AttemptIn, session: AsyncSession = Depends(db)):
+    async def continue_payment(attempt_id: str, body: AttemptIn, request: Request, session: AsyncSession = Depends(db)):
+        own(request, body.user_id)
         try:
-            return await service.continue_payment(session, attempt_id, body.user_id)
+            result = await service.continue_payment(session, attempt_id, body.user_id)
         except (LookupError, PermissionError) as exc:
             raise fail(exc) from exc
+        await emit(session, attempt_id, "check.decided", "member")
+        return result
 
     @app.post("/attempts/{attempt_id}/cancel")
-    async def cancel(attempt_id: str, body: AttemptIn, session: AsyncSession = Depends(db)):
+    async def cancel(attempt_id: str, body: AttemptIn, request: Request, session: AsyncSession = Depends(db)):
+        own(request, body.user_id)
         try:
-            return await service.cancel_payment(session, attempt_id, body.user_id)
+            result = await service.cancel_payment(session, attempt_id, body.user_id)
         except (LookupError, PermissionError) as exc:
             raise fail(exc) from exc
+        await emit(session, attempt_id, "check.decided", "member")
+        return result
 
     @app.get("/attempts/{attempt_id}")
-    async def attempt(attempt_id: str, user_id: str, session: AsyncSession = Depends(db)):
+    async def attempt(attempt_id: str, user_id: str, request: Request, session: AsyncSession = Depends(db)):
+        own(request, user_id)
         try:
             return await service.get_attempt(session, attempt_id, user_id)
         except (LookupError, PermissionError) as exc:
             raise fail(exc) from exc
 
     @app.post("/approvals")
-    async def create_approval(body: ApprovalIn, session: AsyncSession = Depends(db)):
+    async def create_approval(body: ApprovalIn, request: Request, session: AsyncSession = Depends(db)):
+        own(request, body.user_id)
         try:
             return await service.ask_contact(session, body.attempt_id, body.user_id)
         except (LookupError, PermissionError) as exc:
@@ -318,9 +415,11 @@ def create_app(database_url: str | None = None) -> FastAPI:
         if body.decision not in {"approved", "denied"}:
             raise HTTPException(status_code=400, detail="Choose approve or deny.")
         try:
-            return await service.decide(session, approval_id, body.token, body.decision)
+            result = await service.decide(session, approval_id, body.token, body.decision)
         except (LookupError, PermissionError) as exc:
             raise fail(exc) from exc
+        await emit(session, result["attempt_id"], "check.decided", "trusted_contact")
+        return result
 
     @app.get("/history")
     async def history(token: str, session: AsyncSession = Depends(db)):
@@ -348,14 +447,16 @@ def create_app(database_url: str | None = None) -> FastAPI:
         return Response(content=audio, media_type="audio/mpeg")
 
     @app.post("/vitals")
-    async def vitals(body: VitalsIn, session: AsyncSession = Depends(db)):
+    async def vitals(body: VitalsIn, request: Request, session: AsyncSession = Depends(db)):
+        own(request, body.user_id)
         try:
             return await service.record_vitals(session, body.user_id, body.pulse, body.breathing)
         except LookupError as exc:
             raise fail(exc) from exc
 
     @app.get("/vitals/status")
-    async def vitals_status(user_id: str, session: AsyncSession = Depends(db)):
+    async def vitals_status(user_id: str, request: Request, session: AsyncSession = Depends(db)):
+        own(request, user_id)
         try:
             return await service.vitals_status(session, user_id)
         except LookupError as exc:
@@ -401,17 +502,24 @@ def create_app(database_url: str | None = None) -> FastAPI:
             payload = {}
         return await voice.ingest_transcript(session, payload)
 
-    @app.get("/voice/transcripts")
-    async def voice_transcripts(session: AsyncSession = Depends(db)):
-        return await service.list_transcripts(session)
-
     @app.get("/numbers/{number}")
     async def number_lookup(number: str, session: AsyncSession = Depends(db)):
         return await service.lookup_number(session, number)
 
     @app.post("/numbers/report")
-    async def number_report(body: ReportNumberIn, session: AsyncSession = Depends(db)):
-        return await service.report_number(session, body.number, body.source, body.reason)
+    async def number_report(body: ReportNumberIn, request: Request, session: AsyncSession = Depends(db)):
+        # The public can only file a crowd report, counted once per caller.
+        # Institution reports go through /v1 with an API key.
+        reporter = "ip:" + security.hash_key(client_id(request))[:24]
+        return await reputation.report(
+            session, body.number, source="community", reporter=reporter,
+            reason_en=body.reason, reason_es=body.reason,
+        )
+
+    @app.post("/scan")
+    async def scan(body: ScanIn, session: AsyncSession = Depends(db)):
+        language = "es" if body.language == "es" else "en"
+        return await service.scan(session, body.text, body.number, language)
 
     @app.post("/voice/call")
     async def voice_call(body: CallMeIn, request: Request):
@@ -420,7 +528,8 @@ def create_app(database_url: str | None = None) -> FastAPI:
         return await calls.place_call(body.to, str(request.base_url))
 
     @app.post("/paypal/orders")
-    async def paypal_create(body: PayPalOrderIn, session: AsyncSession = Depends(db)):
+    async def paypal_create(body: PayPalOrderIn, request: Request, session: AsyncSession = Depends(db)):
+        own(request, body.user_id)
         try:
             return await checkout.create_order(
                 session,
@@ -441,14 +550,16 @@ def create_app(database_url: str | None = None) -> FastAPI:
             raise fail(exc) from exc
 
     @app.post("/paypal/orders/{order_id}/authorize")
-    async def paypal_authorize(order_id: str, body: PayPalAuthorizeIn, session: AsyncSession = Depends(db)):
+    async def paypal_authorize(order_id: str, body: PayPalAuthorizeIn, request: Request, session: AsyncSession = Depends(db)):
+        own(request, body.user_id)
         try:
             return await checkout.authorize(session, order_id, body.user_id, body.on_call)
         except PAYPAL_FAILURES as exc:
             raise fail(exc) from exc
 
     @app.get("/paypal/orders/{order_id}")
-    async def paypal_order(order_id: str, user_id: str, session: AsyncSession = Depends(db)):
+    async def paypal_order(order_id: str, user_id: str, request: Request, session: AsyncSession = Depends(db)):
+        own(request, user_id)
         try:
             return await checkout.view(session, order_id, user_id)
         except PAYPAL_FAILURES as exc:
@@ -470,6 +581,8 @@ def create_app(database_url: str | None = None) -> FastAPI:
             raise HTTPException(status_code=400, detail="That event is not JSON.")
         return await checkout.apply_webhook(session, event)
 
+    app.include_router(platform.v1)
+    app.include_router(platform.console)
     return app
 
 
