@@ -1,51 +1,72 @@
 # Lookout
 
-A risky payment waits until someone you trust agrees.
+Stops the payment a scammer talked someone into.
 
-Lookout sits between PayPal's approve step and the capture. It holds the authorization, compares what the person or their AI agent was shown with what PayPal was asked to approve, scores the message for scam pressure, and asks a trusted contact before any money is captured. Built for the PayPal AI Hackathon 2026 on the PayPal sandbox. No real money moves.
+Fraud tools are built to catch stolen cards and account takeovers. In a scam, the real owner sends the money from their own phone because someone is pressuring them: an impostor from "the IRS", a fake fraud desk, a grandchild "in jail", a fake invoice with a number to call. Lookout runs one check before an irreversible payment leaves, explains the risk in plain words, and gives a person the member trusts (or the institution's fraud team) the final say.
 
-## Main application
+Live demo: https://api.stoptheheist.us (sandbox, no real money moves)
 
-- `apps/web` is the landing page, the wallet, and the trusted contact's phone.
-- `apps/api` receives a payment check and returns allow, verify, or hold, and drives the PayPal order through authorize, capture, or void.
+## Who uses it
 
-Open `/` for the front door. Open `/wallet` for Rosa, the account holder. Open `/trusted/maya-demo` for Maya, her trusted contact. On a wide screen the wallet sits in one phone. On a real phone it fills the screen.
-
-## Data
-
-- `apps/api/schema.sql` is the Tiger tables and the hourly chart.
-- `apps/api/app/db.py` is the records: payments, approvals, reasons, watchers, pulse samples.
-- `apps/api/app/samples` is the IRS text used in the demo.
+| Who | What they do | Where |
+|---|---|---|
+| Member | Sends a payment from their bank's app; a risky one waits and says why | `/wallet` |
+| Trusted contact | Gets the bank's facts (amount, payee), not the scammer's story, and approves or stops | `/trusted/maya-demo` |
+| Fraud team | Works a queue of held payments, blocks or releases, marks confirmed scams, checks the audit chain, manages API keys and webhooks | `/console` |
+| Anyone | Pastes a text, email, or number before acting on it; nothing is stored | `/check` |
+| AI agent checkout | The agent's payment is compared with what PayPal authorized; any mismatch is held | `/developers#agents` |
+| Developers | One API call before a transfer, signed webhooks back | `/developers` |
 
 ## How a payment is decided
 
-- `apps/api/app/labels.py` — Gemini, or the offline rules, reads the words.
-- `apps/api/app/scoring.py` — the fixed score. One signal cannot hold a payment.
-- `apps/api/app/why.py` — why the money is moving, ranked by threat and updated from a finished payment or a denial.
-- `apps/api/app/desks` — watchers. A new file here can notice words and add one signal.
-- `apps/api/app/service.py` — from the check to the decision, and the PayPal capture or void that follows it.
-- `apps/api/app/redact.py` — codes are removed before anyone else sees them.
+1. The institution sends the amount, payee, method, and the message or call the member was acting on.
+2. Gemini labels five pressure signals (authority, threat or prize, urgency, secrecy, sensitive request). If Gemini is slow (8s) or down, offline rules label instead. Watcher "desks" in `apps/api/app/desks` add patterns such as fake-invoice callbacks.
+3. A fixed function scores 13 weighted signals (`apps/api/app/reasons.py`). The model only labels; code decides. 0-39 allow, 40-69 verify, 70+ hold. A mismatch between what was shown and what was authorized is always a hold.
+4. A hold goes to the trusted contact and the fraud console. Deny, cancel, or timeout voids. A confirmed scam flags the payee's number for every institution.
 
-## PayPal
+## Security
 
-Lookout sits between PayPal's approve step and the capture. Money is held, never moved, until the check is done.
+- **Institution API keys** are stored only as SHA-256 hashes, shown once, revocable. Every query is scoped to the key's institution; another institution's check id returns 404.
+- **Member sessions.** Every member route requires an HMAC-signed token for that exact member, so knowing a user id is not enough.
+- **Trusted-contact links** release held money, so a real member's app never receives them. Only sandbox members see them, so one person can demo both roles.
+- **Staff sessions** are HttpOnly, Secure, SameSite=Strict cookies. Writes also need an `x-lookout-console` header (CSRF). Real institutions sign in with a scrypt-hashed passcode.
+- **Tamper-evident audit log.** Each event's SHA-256 covers the previous event, and `/v1/audit/verify` reports the first edited row.
+- **Signed webhooks** (`Lookout-Signature: t=…,v1=HMAC-SHA256`) go only to https URLs that resolve to public addresses (SSRF guard).
+- **Idempotency keys** on `/v1/checks`. A retry returns the first answer; the same key with a different body returns 409.
+- **Rate limits** per client and per key, with `429` and `Retry-After`.
+- **Shared number list.** A crowd report counts once per reporter and needs two different reporters. The public cannot claim to be a credit union.
+- **Privacy.** Codes and passwords are redacted before any model or person reads a message. Message text is blanked on finished payments after 30 days. The public message check stores nothing.
+- **Headers.** CSP, HSTS, frame-ancestors none, no-referrer, and a permissions policy.
+- **Fail closed.** A held payment that times out is voided, never captured.
 
-- `apps/api/app/paypal.py` — the PayPal REST client: AUTHORIZE orders, authorize, capture, void, and webhook signature checks. Credentials stay in this process.
-- `apps/api/app/checkout.py` — the flow. `POST /paypal/orders` writes down what was shown before paying (amount, payee, page hash, the message) and returns PayPal's approve link. After approval, `POST /paypal/orders/{id}/authorize` holds the money, compares PayPal's facts with what was shown, and runs the scam check. A mismatch is a hold, no matter the score.
-- Allow captures right away. Verify waits for the person. Hold waits for the trusted contact, who sees PayPal's amount and payee, not the agent's words. Deny, cancel, or timeout voids.
-- `POST /paypal/webhooks` only accepts events signed with a certificate served by PayPal.
-- `apps/api/scripts/paypal_smoke.py` is the sandbox check for a new app: create, approve, authorize, print the vault id, void.
+Tests for each of these are in `apps/api/tests/test_platform.py`.
 
-Set `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, and `PAYPAL_WEBHOOK_ID` in `.env`. With none of them, the PayPal routes answer 503 and the rest of the wallet works as before.
+## Evaluation
 
-## Keys
+`apps/api/eval/` measures the labelers on held-out test splits of public datasets (Mendeley SMS Phishing, CC BY 4.0; BothBosu scam-dialogue, Apache-2.0) and runs the full score on a written scenario set. Method, numbers, and limits are in [`apps/api/eval/REPORT.md`](apps/api/eval/REPORT.md); the live site renders them at `/evaluation`.
 
-- `LOOKOUT_API_KEY` — when set, every API route except health and the signed webhooks needs it in `x-lookout-key`. The Next proxy adds it on the server, so the browser never holds it.
-- `ELEVENLABS_WEBHOOK_SECRET` — when set, post-call transcripts must carry a valid `ElevenLabs-Signature`.
-- `ALLOWED_ORIGINS` — browser origins allowed to call the API directly. Normally empty; the proxy is same-origin.
+## Code
 
-## Around the app
+- `apps/api` is FastAPI. `app/service.py` is the decision flow, `app/platform.py` the institution API and console, `app/security.py` keys, tokens, signatures, and limits, `app/audit.py` the hash chain, `app/checkout.py` and `app/paypal.py` the PayPal hold.
+- `apps/web` is Next.js: the member wallet, trusted contact, console, message check, API reference, and results.
+- `apps/web/app/api/[...path]` is a same-origin proxy that adds the server-to-server key.
 
-- `firmware/esp32` — the alarm light.
-- `apps/vitals` — camera pulse, only from a real reading.
-- `deploy/` — the host.
+## Run it locally
+
+```bash
+cd apps/api && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/uvicorn app.main:app --port 8077
+cd ../web && npm install && API_URL=http://127.0.0.1:8077 npm run dev
+```
+
+No keys are needed: without `GEMINI_API_KEY` the offline rules label everything. `cp .env.example .env` lists every setting. Tests run offline with `cd apps/api && .venv/bin/pytest -q`.
+
+## Deploy
+
+`docker compose up -d --build` runs the API, the web app, and Caddy with automatic HTTPS. See [DEPLOY.md](DEPLOY.md).
+
+## History
+
+Started at RowdyHacks XII (October 3-4, 2026) as a scam-payment pause with a trusted contact. Extended for the PayPal AI Hackathon (PayPal sandbox hold and the shown-vs-authorized check) and for DataNova 2026 (institution API, fraud console, security hardening, public message check, and the evaluation).
+
+MIT license.

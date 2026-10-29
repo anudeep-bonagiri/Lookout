@@ -27,9 +27,15 @@ Point a name at the host.
     #   TWILIO_ACCOUNT_SID=...        (fresh key)
     #   TWILIO_AUTH_TOKEN=...         (fresh key)
     #   TWILIO_FROM_NUMBER=+14327772545
+    #   LOOKOUT_API_KEY=$(openssl rand -hex 32)          (proxy-to-API key)
+    #   LOOKOUT_SESSION_SECRET=$(openssl rand -hex 32)   (member and staff sessions)
     #   GEMINI_API_KEY=...           (optional, sharper replies)
     #   ELEVENLABS_API_KEY=...       (optional, nicer voice)
     sh deploy/up.sh
+
+After changing the Caddyfile, restart Caddy (`docker compose restart caddy`):
+it is bind-mounted as a single file, so it does not see an edited copy until
+the container restarts.
 
 Caddy requests a Let's Encrypt certificate automatically once the A record
 resolves to this host. Give DNS a few minutes to propagate first.
@@ -46,8 +52,9 @@ or with one authenticated API POST updating VoiceUrl / VoiceMethod.
 
 ## Notes
 
-- The Caddyfile routes `/voice/*` to the FastAPI service and everything else to
-  the Next app. Twilio hits `/voice/incoming` and `/voice/turn` directly; those
+- The Caddyfile routes `/voice/*` and `/v1/*` to the FastAPI service and
+  everything else to the Next app. Institutions call `/v1` directly with their
+  own API keys. Twilio hits `/voice/incoming` and `/voice/turn` directly; those
   must reach api:8000, which this routing handles.
 - Inbound call-in works on a Twilio trial account (with a trial preamble before
   the TwiML). The outbound "call me" button only reaches verified numbers until

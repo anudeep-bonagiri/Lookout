@@ -4,6 +4,10 @@
 	handle /voice/* {
 		reverse_proxy api:8000
 	}
+	# Institutions call the /v1 API directly with their own keys.
+	handle /v1/* {
+		reverse_proxy api:8000
+	}
 	# Everything else (landing, wallet, crew, and the /api/* proxy) is the web app.
 	handle {
 		reverse_proxy web:3000
