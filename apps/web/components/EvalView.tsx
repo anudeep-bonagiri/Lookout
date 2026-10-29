@@ -4,14 +4,17 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ProTop } from "@/components/ProTop";
 import { evaluation } from "@/lib/api";
-import type { EvalResults, EvalRow } from "@/lib/types";
+import type { EvalResults } from "@/lib/types";
 
-const LABELERS: Record<EvalRow["labeler"], string> = {
+const LABELERS: Record<string, string> = {
   rules_original: "Offline rules (before)",
   rules_improved: "Offline rules (tuned on train split)",
-  gemini: "Gemini",
-  rules_or_gemini: "Rules or Gemini",
+  gemini_prompt_v1: "Gemini, first prompt*",
+  gemini: "Gemini, current prompt*",
+  rules_or_gemini: "Rules or Gemini*",
 };
+
+const SAMPLED = new Set(["gemini_prompt_v1", "gemini", "rules_or_gemini"]);
 
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
 const ci = (pair: [number, number]) => `${(pair[0] * 100).toFixed(1)}–${(pair[1] * 100).toFixed(1)}%`;
@@ -70,7 +73,7 @@ export function EvalView() {
                       <tr key={row.dataset + row.labeler}>
                         <td className="pro-small">{data.datasets.find((d) => d.id === row.dataset)?.name ?? row.dataset}</td>
                         <td>{LABELERS[row.labeler] ?? row.labeler}</td>
-                        <td className="pro-num">{row.n.toLocaleString()}</td>
+                        <td className="pro-num">{row.n.toLocaleString()}{SAMPLED.has(row.labeler) ? <span className="pro-muted pro-small"> sample</span> : null}</td>
                         <td className="pro-num">{pct(row.precision)}</td>
                         <td className="pro-num">{pct(row.recall)} <span className="pro-muted pro-small">({ci(row.recall_ci)})</span></td>
                         <td className="pro-num">{pct(row.fpr)} <span className="pro-muted pro-small">({ci(row.fpr_ci)})</span></td>
@@ -80,6 +83,14 @@ export function EvalView() {
                   </tbody>
                 </table>
               </div>
+              {data.message_level.some((row) => SAMPLED.has(row.labeler)) ? (
+                <p className="pro-muted pro-small">
+                  * Gemini rows use a random sample of the test split balanced between scam and legitimate, so their precision
+                  is higher than it would be at the real mix of messages. REPORT.md gives a prevalence-adjusted precision for each.
+                  The current prompt was written after studying errors on the first sample and is measured on a separate sample
+                  it never saw.
+                </p>
+              ) : null}
             </section>
 
             <section>

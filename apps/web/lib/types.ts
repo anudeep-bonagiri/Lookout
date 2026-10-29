@@ -177,7 +177,7 @@ export type Institution = { id: string; name: string; sandbox: boolean };
 
 export type EvalRow = {
   dataset: string;
-  labeler: "rules_original" | "rules_improved" | "gemini" | "rules_or_gemini";
+  labeler: "rules_original" | "rules_improved" | "gemini_prompt_v1" | "gemini" | "rules_or_gemini";
   threshold: number;
   n: number;
   precision: number;
