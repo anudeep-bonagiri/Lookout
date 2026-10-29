@@ -43,8 +43,8 @@ async def place_call(to: str, request_base_url: str = "") -> dict:
                 data={"To": to_e, "From": from_e, "Url": f"{base}/voice/incoming"},
                 auth=(settings.twilio_account_sid, settings.twilio_auth_token),
             )
-    except Exception as exc:
-        return {"ok": False, "reason": "error", "detail": str(exc)[:200]}
+    except Exception:
+        return {"ok": False, "reason": "error", "detail": "The call could not be placed."}
 
     if response.status_code >= 400:
         detail = "Twilio refused the call."

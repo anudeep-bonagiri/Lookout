@@ -20,6 +20,7 @@ from urllib.parse import urlparse
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 import app.audit as audit
@@ -161,21 +162,36 @@ async def check_view(session: AsyncSession, attempt: PaymentAttempt, user: User)
 # ---------- Outbound webhooks ----------
 
 
-def _public_https(url: str) -> bool:
-    """Webhooks only go to https URLs on public addresses. This keeps the
-    console from being used to reach the server's own network (SSRF)."""
+# Ranges is_global gets wrong on some Python versions: IPv4-compatible IPv6
+# and NAT64 can both wrap a private IPv4 address.
+_BLOCKED_V6 = (ipaddress.ip_network("::/96"), ipaddress.ip_network("64:ff9b::/96"), ipaddress.ip_network("64:ff9b:1::/48"))
+
+
+def _public_address(url: str) -> str | None:
+    """The address to connect to for an https webhook URL, or None when the
+    URL is not https or any address it resolves to is not public. The caller
+    connects to exactly this address, so a DNS answer that changes between
+    the check and the request (rebinding) cannot reach the server's network."""
     parsed = urlparse(url)
     if parsed.scheme != "https" or not parsed.hostname:
-        return False
+        return None
     try:
         infos = socket.getaddrinfo(parsed.hostname, parsed.port or 443, proto=socket.IPPROTO_TCP)
     except socket.gaierror:
-        return False
+        return None
+    chosen = None
     for info in infos:
         address = ipaddress.ip_address(info[4][0])
+        if address.version == 6 and (address.ipv4_mapped or any(address in net for net in _BLOCKED_V6)):
+            return None
         if not address.is_global:
-            return False
-    return True
+            return None
+        chosen = chosen or str(address)
+    return chosen
+
+
+def _public_https(url: str) -> bool:
+    return _public_address(url) is not None
 
 
 async def deliver(institution_id: str, event: str, payload: dict) -> None:
@@ -186,23 +202,44 @@ async def deliver(institution_id: str, event: str, payload: dict) -> None:
         body = json.dumps({"id": str(uuid.uuid4()), "type": event, "created_at": utcnow().isoformat(), "data": payload}).encode()
         row = WebhookDelivery(id=str(uuid.uuid4()), institution_id=institution_id, event=event, url=institution.webhook_url)
         try:
-            if not await asyncio.to_thread(_public_https, institution.webhook_url):
-                raise ValueError("Webhook URL must be https on a public address.")
+            address = await asyncio.to_thread(_public_address, institution.webhook_url)
+            if address is None:
+                raise ValueError("not a public https address")
+            parsed = urlparse(institution.webhook_url)
+            host = parsed.hostname or ""
+            netloc = f"[{address}]" if ":" in address else address
+            if parsed.port:
+                netloc += f":{parsed.port}"
+            target = parsed._replace(netloc=netloc).geturl()
             import httpx
 
             async with httpx.AsyncClient(timeout=5, follow_redirects=False) as client:
                 response = await client.post(
-                    institution.webhook_url,
+                    target,
                     content=body,
                     headers={
+                        "host": host if not parsed.port else f"{host}:{parsed.port}",
                         "content-type": "application/json",
                         "lookout-signature": webhook_signature(institution.webhook_secret, body),
                         "user-agent": "Lookout-Webhooks/1",
                     },
+                    # TLS still verifies the certificate against the real host name.
+                    extensions={"sni_hostname": host},
                 )
             row.status_code = response.status_code
+        except ValueError:
+            row.error = "Refused: the URL is not https on a public address."
         except Exception as exc:  # a failing receiver never breaks a decision
-            row.error = str(exc)[:500]
+            # Only a category goes back to the console, never the raw error,
+            # so delivery cannot be used to probe other machines.
+            import httpx
+
+            if isinstance(exc, httpx.TimeoutException):
+                row.error = "Timed out."
+            elif isinstance(exc, httpx.ConnectError):
+                row.error = "Could not connect."
+            else:
+                row.error = "Delivery failed."
         session.add(row)
         await session.commit()
 
@@ -326,21 +363,34 @@ async def create_check(
     if body.method not in METHODS:
         raise HTTPException(422, f"method must be one of {sorted(METHODS)}")
     body_hash = hashlib.sha256(body.model_dump_json().encode()).hexdigest()
-    if idempotency_key:
-        seen = await session.get(IdempotentRequest, (idempotency_key, institution.id))
-        if seen is not None:
-            if seen.body_hash != body_hash:
-                raise HTTPException(409, "That Idempotency-Key was already used with a different request.")
-            return loads(seen.response, {})
     user = await _member(session, institution, body.member_ref)
+    if idempotency_key:
+        # Claim the key before scoring. A concurrent retry hits the primary
+        # key, so only one request ever creates the check.
+        # Its own session, so a conflict's rollback leaves this request's
+        # objects alone.
+        async with session_factory()() as claim:
+            claim.add(IdempotentRequest(key=idempotency_key, institution_id=institution.id, body_hash=body_hash, response=""))
+            try:
+                await claim.commit()
+            except IntegrityError:
+                await claim.rollback()
+                seen = await claim.get(IdempotentRequest, (idempotency_key, institution.id))
+                if seen is None or seen.body_hash != body_hash:
+                    raise HTTPException(409, "That Idempotency-Key was already used with a different request.")
+                if not seen.response:
+                    raise HTTPException(409, "A request with that Idempotency-Key is still running. Retry shortly.")
+                return loads(seen.response, {})
     result = await service.check_payment(
         session, user.id, body.amount, body.payee, body.method, body.message, None, body.on_call, False
     )
     attempt, _user = await _owned(session, institution, result["attempt_id"])
     view = await check_view(session, attempt, user)
     if idempotency_key:
-        session.add(IdempotentRequest(key=idempotency_key, institution_id=institution.id, body_hash=body_hash, response=dumps(view)))
-        await session.commit()
+        claimed = await session.get(IdempotentRequest, (idempotency_key, institution.id))
+        if claimed is not None:
+            claimed.response = dumps(view)
+            await session.commit()
     await emit(session, attempt.id, "check.created", "api")
     return view
 
@@ -390,10 +440,12 @@ async def _record_outcome(
 ) -> dict:
     flagged = None
     if outcome == "confirmed_scam":
-        number = phone or attempt.recipient
+        # A sandbox anyone can open counts as one crowd voice, and only for the
+        # payee on this check, so it cannot flag an arbitrary number.
+        number = attempt.recipient if institution.sandbox else (phone or attempt.recipient)
         if reputation.looks_like_number(number):
             flagged = await reputation.report(
-                session, number, source="credit_union", reporter=f"inst:{institution.id}",
+                session, number, source=_report_source(institution), reporter=f"inst:{institution.id}",
                 reason_en=f"Confirmed scam reported by {institution.name}.",
                 reason_es=f"Estafa confirmada por {institution.name}.",
             )
@@ -407,6 +459,10 @@ async def _record_outcome(
     return {"id": attempt.id, "outcome": outcome, "number": flagged}
 
 
+def _report_source(institution: Institution) -> str:
+    return "community" if institution.sandbox else "credit_union"
+
+
 @v1.post("/messages/scan")
 async def scan_message(body: ScanIn, institution: Institution = Depends(institution_from_key), session: AsyncSession = Depends(db)):
     return await service.scan(session, body.text, body.number, body.language)
@@ -415,7 +471,7 @@ async def scan_message(body: ScanIn, institution: Institution = Depends(institut
 @v1.post("/numbers/report")
 async def report_number(body: NumberIn, institution: Institution = Depends(institution_from_key), session: AsyncSession = Depends(db)):
     result = await reputation.report(
-        session, body.number, source="credit_union", reporter=f"inst:{institution.id}",
+        session, body.number, source=_report_source(institution), reporter=f"inst:{institution.id}",
         reason_en=body.reason or f"Reported by {institution.name}.", reason_es=body.reason or f"Reportado por {institution.name}.",
     )
     await audit.append(session, "number.reported", institution_id=institution.id, actor="api", subject=result.get("number", ""))
@@ -548,25 +604,32 @@ async def act(
 ):
     attempt, user = await _owned(session, institution, check_id)
     if body.action in {"release", "block"}:
-        if attempt.status not in {"held", "verifying"}:
-            raise HTTPException(409, "This payment is already decided.")
-        approval = await service._pending_approval(session, attempt.id)
-        decision = "approved" if body.action == "release" else "denied"
-        if approval is not None:
-            approval.status = decision
-            approval.decided_at = utcnow()
-        attempt.status = decision
-        await service._observe(session, attempt.id, dispute=decision == "denied")
-        await session.commit()
-        await service.settle(session, attempt, release=decision == "approved")
-        await audit.append(
-            session, f"staff.{body.action}", institution_id=institution.id, actor="staff", subject=attempt.id,
-            data={"note": body.note[:300]},
-        )
+        async with service.decision_lock(attempt.id):
+            session.expunge_all()
+            attempt, user = await _owned(session, institution, check_id)
+            await _staff_decide(session, institution, attempt, body)
         await emit(session, attempt.id, "check.decided", "staff")
     else:
         await _record_outcome(session, institution, attempt, body.action, body.payee_phone, body.note, "staff")
     return await case(check_id, institution, session)
+
+
+async def _staff_decide(session: AsyncSession, institution: Institution, attempt: PaymentAttempt, body: ActionIn) -> None:
+    if attempt.status not in {"held", "verifying"}:
+        raise HTTPException(409, "This payment is already decided.")
+    approval = await service._pending_approval(session, attempt.id)
+    decision = "approved" if body.action == "release" else "denied"
+    if approval is not None:
+        approval.status = decision
+        approval.decided_at = utcnow()
+    attempt.status = decision
+    await service._observe(session, attempt.id, dispute=decision == "denied")
+    await session.commit()
+    await service.settle(session, attempt, release=decision == "approved")
+    await audit.append(
+        session, f"staff.{body.action}", institution_id=institution.id, actor="staff", subject=attempt.id,
+        data={"note": body.note[:300]},
+    )
 
 
 @console.get("/stats")
@@ -723,11 +786,6 @@ async def test_webhook(institution: Institution = Depends(staff_institution)):
         raise HTTPException(409, "Set a webhook URL first.")
     await deliver(institution.id, "ping", {"institution": institution.name})
     return {"sent": True}
-
-
-@console.get("/transcripts")
-async def transcripts(institution: Institution = Depends(staff_institution), session: AsyncSession = Depends(db)):
-    return await service.list_transcripts(session)
 
 
 @console.get("/eval")

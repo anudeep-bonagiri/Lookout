@@ -110,7 +110,7 @@ export function GrandmaFlow() {
   useEffect(() => {
     if (step !== "message") return;
     let live = true;
-    getWatchers(reasonLanguage)
+    getWatchers(reasonLanguage, userId ?? "")
       .then((payload) => {
         if (live) setDesks(payload.watchers);
       })
@@ -316,6 +316,7 @@ export function GrandmaFlow() {
     setError("");
     try {
       await addWatcher({
+        user_id: session.user_id,
         name: deskName.trim(),
         phrases,
         signal: deskSignal,
@@ -324,7 +325,7 @@ export function GrandmaFlow() {
       });
       setDeskName("");
       setDeskWords("");
-      setDesks((await getWatchers(session.language)).watchers);
+      setDesks((await getWatchers(session.language, session.user_id)).watchers);
     } catch (err) {
       setError(err instanceof Error && err.message ? err.message : t.error);
     } finally {

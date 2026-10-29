@@ -113,6 +113,9 @@ class Watcher(Base):
     sentence_en: Mapped[str] = mapped_column(Text, default="")
     sentence_es: Mapped[str] = mapped_column(Text, default="")
     builtin: Mapped[int] = mapped_column(Integer, default=0)
+    # The member who added it. A member's watcher only reads that member's
+    # messages, so nobody can put words in front of anyone else.
+    owner: Mapped[str] = mapped_column(String(36), default="", index=True)
 
 
 class VitalsSample(Base):

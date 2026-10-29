@@ -284,6 +284,7 @@ async def test_doctor_call_is_reviewed_without_joining_the_line(client: AsyncCli
     added = await client.post(
         "/watchers",
         json={
+            "user_id": ROSA_ID,
             "name": "Booth desk",
             "phrases": ["purple ostrich"],
             "signal": "secrecy",

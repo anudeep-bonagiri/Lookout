@@ -86,7 +86,7 @@ def verify(token: str | None, kind: str) -> str | None:
     if len(parts) != 4 or parts[0] != kind:
         return None
     payload = ".".join(parts[:3])
-    if not hmac.compare_digest(_sign(payload), parts[3]):
+    if not hmac.compare_digest(_sign(payload).encode(), parts[3].encode()):
         return None
     try:
         if int(parts[2]) < time.time():
@@ -139,11 +139,22 @@ class RateLimiter:
     process; one API process serves the demo. Behind several processes this
     moves to Redis with the same interface."""
 
+    SWEEP_EVERY = 1000
+
     def __init__(self) -> None:
         self.hits: dict[tuple[str, str], deque[float]] = defaultdict(deque)
+        self.calls = 0
+
+    def _sweep(self, now: float) -> None:
+        # Longest window is 300s; anything idle for longer has nothing to count.
+        for key in [k for k, q in self.hits.items() if not q or now - q[-1] > 300]:
+            del self.hits[key]
 
     def allow(self, bucket: str, client: str, limit: int, window: float) -> tuple[bool, int]:
         now = time.monotonic()
+        self.calls += 1
+        if self.calls % self.SWEEP_EVERY == 0:
+            self._sweep(now)
         queue = self.hits[(bucket, client)]
         while queue and now - queue[0] > window:
             queue.popleft()

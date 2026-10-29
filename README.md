@@ -28,18 +28,21 @@ Live demo: https://api.stoptheheist.us (sandbox, no real money moves)
 
 - **Institution API keys** are stored only as SHA-256 hashes, shown once, revocable. Every query is scoped to the key's institution; another institution's check id returns 404.
 - **Member sessions.** Every member route requires an HMAC-signed token for that exact member, so knowing a user id is not enough.
-- **Trusted-contact links** release held money, so a real member's app never receives them. Only sandbox members see them, so one person can demo both roles.
+- **Trusted-contact links** release held money, and a scammer coaching the member can ask them to read one out, so no member's app ever receives one. The only exception is Rosa, the seeded demo persona, so one person can try both roles.
+- **Tenant isolation for self-signups.** People who sign themselves up live in an institution with no console sign-in, so the shared sandbox console can never see or release their payments.
+- **Member watchers** (custom phrase lists) only read that member's own messages; nobody can put words in front of anyone else.
+- **One decision per payment at a time.** A contact's deny, a member's cancel, and a staff release are serialized, so the same money is never both captured and voided.
 - **Staff sessions** are HttpOnly, Secure, SameSite=Strict cookies. Writes also need an `x-lookout-console` header (CSRF). Real institutions sign in with a scrypt-hashed passcode.
 - **Tamper-evident audit log.** Each event's SHA-256 covers the previous event, and `/v1/audit/verify` reports the first edited row.
-- **Signed webhooks** (`Lookout-Signature: t=…,v1=HMAC-SHA256`) go only to https URLs that resolve to public addresses (SSRF guard).
+- **Signed webhooks** (`Lookout-Signature: t=…,v1=HMAC-SHA256`) go only to https URLs that resolve to public addresses, and the connection is pinned to the address that was checked (SSRF and DNS-rebinding guard).
 - **Idempotency keys** on `/v1/checks`. A retry returns the first answer; the same key with a different body returns 409.
-- **Rate limits** per client and per key, with `429` and `Retry-After`.
-- **Shared number list.** A crowd report counts once per reporter and needs two different reporters. The public cannot claim to be a credit union.
+- **Rate limits** per client address (never by anything the caller chooses), with `429` and `Retry-After`.
+- **Shared number list.** A crowd report counts once per reporter and needs two different reporters. The public, and the open sandbox, cannot report as a credit union.
 - **Privacy.** Codes and passwords are redacted before any model or person reads a message. Message text is blanked on finished payments after 30 days. The public message check stores nothing.
 - **Headers.** CSP, HSTS, frame-ancestors none, no-referrer, and a permissions policy.
 - **Fail closed.** A held payment that times out is voided, never captured.
 
-Tests for each of these are in `apps/api/tests/test_platform.py`.
+Tests for each of these are in `apps/api/tests/test_platform.py`. An independent adversarial review found two critical issues (the shared sandbox console could reach self-signup members, and those members received their own contact link) plus rate-limit, watcher, and number-list abuse; all are fixed and each has a regression test.
 
 ## Evaluation
 

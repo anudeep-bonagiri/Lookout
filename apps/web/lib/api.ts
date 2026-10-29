@@ -101,11 +101,11 @@ export function checkMessage(body: { user_id: string; prompt_text: string; image
   });
 }
 
-export function getWatchers(language: Lang) {
-  return send<{ watchers: WatcherDesk[] }>(`/api/watchers?language=${language}`);
+export function getWatchers(language: Lang, userId = "") {
+  return send<{ watchers: WatcherDesk[] }>(`/api/watchers?language=${language}&user_id=${encodeURIComponent(userId)}`);
 }
 
-export function addWatcher(body: { name: string; phrases: string[]; signal: string; sentence: string; language: Lang }) {
+export function addWatcher(body: { user_id: string; name: string; phrases: string[]; signal: string; sentence: string; language: Lang }) {
   return send<WatcherDesk>("/api/watchers", { method: "POST", body: JSON.stringify(body) });
 }
 

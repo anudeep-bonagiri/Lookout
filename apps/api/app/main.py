@@ -74,6 +74,7 @@ class CheckIn(BaseModel):
 
 
 class WatcherIn(BaseModel):
+    user_id: str = Field(min_length=1, max_length=36)
     name: str = Field(min_length=2, max_length=60)
     phrases: list[str] = Field(min_length=1, max_length=12)
     signal: str
@@ -218,12 +219,10 @@ def create_app(database_url: str | None = None) -> FastAPI:
         return response
 
     def client_id(request: Request) -> str:
-        """The API key for institution calls, else the caller's address. Caddy
-        replaces any X-Forwarded-For a client sends, so its first entry is the
-        real address by the time it gets here."""
-        auth = request.headers.get("authorization", "")
-        if auth.lower().startswith("bearer lk_"):
-            return "key:" + security.hash_key(auth[7:].strip())[:16]
+        """The caller's address. Never anything the caller chooses, such as a
+        bearer value, or rotating it would dodge every limit. Caddy replaces
+        any X-Forwarded-For a client sends, so its first entry is the real
+        address by the time it gets here."""
         forwarded = request.headers.get("x-forwarded-for", "")
         if forwarded:
             return forwarded.split(",")[0].strip()
@@ -236,7 +235,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
         if not security.sessions_enforced():
             return
         subject = security.verify(request.headers.get(MEMBER_HEADER), "m")
-        if subject is None or not hmac.compare_digest(subject, user_id):
+        if subject is None or not hmac.compare_digest(subject.encode(), user_id.encode()):
             raise HTTPException(status_code=403, detail="This session cannot act for that member.")
 
     async def emit(session: AsyncSession, attempt_id: str, event: str, actor: str) -> None:
@@ -316,15 +315,18 @@ def create_app(database_url: str | None = None) -> FastAPI:
         return await service.list_reasons(session, lang)
 
     @app.get("/watchers")
-    async def watchers(language: str = "en", session: AsyncSession = Depends(db)):
+    async def watchers(request: Request, language: str = "en", user_id: str = "", session: AsyncSession = Depends(db)):
+        if user_id:
+            own(request, user_id)
         lang = "es" if language == "es" else "en"
-        return await service.list_watchers(session, lang)
+        return await service.list_watchers(session, lang, user_id)
 
     @app.post("/watchers")
-    async def add_watcher(body: WatcherIn, session: AsyncSession = Depends(db)):
+    async def add_watcher(body: WatcherIn, request: Request, session: AsyncSession = Depends(db)):
+        own(request, body.user_id)
         lang = "es" if body.language == "es" else "en"
         try:
-            return await service.add_watcher(session, body.name, body.phrases, body.signal, body.sentence, lang)
+            return await service.add_watcher(session, body.user_id, body.name, body.phrases, body.signal, body.sentence, lang)
         except ValueError as exc:
             raise fail(exc) from exc
 

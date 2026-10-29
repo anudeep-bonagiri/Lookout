@@ -1,4 +1,6 @@
+import asyncio
 import uuid
+import weakref
 from datetime import datetime, timedelta
 
 from sqlalchemy import func, select, text, update
@@ -40,6 +42,11 @@ MAYA_ID = "22222222-2222-4222-8222-222222222222"
 MAYA_TOKEN = "maya-demo"
 DEMO_INSTITUTION_ID = "33333333-3333-4333-8333-333333333333"
 DEMO_INSTITUTION_NAME = "Riverbend Credit Union (sandbox)"
+# People who sign themselves up are not anyone's credit union members. They
+# live in an institution with no console sign-in, so no shared demo login can
+# see or release their payments.
+DIRECT_INSTITUTION_ID = "44444444-4444-4444-8444-444444444444"
+DIRECT_INSTITUTION_NAME = "Lookout Direct"
 ROSA_MEMBER_REF = "RCU-10442"
 
 HISTORY_STATUSES = ("allowed", "approved", "seed")
@@ -56,6 +63,16 @@ async def ensure_demo_institution(session: AsyncSession) -> None:
     if await session.get(Institution, DEMO_INSTITUTION_ID) is None:
         session.add(Institution(id=DEMO_INSTITUTION_ID, name=DEMO_INSTITUTION_NAME, sandbox=1, created_at=utcnow()))
         await session.commit()
+    if await session.get(Institution, DIRECT_INSTITUTION_ID) is None:
+        session.add(Institution(id=DIRECT_INSTITUTION_ID, name=DIRECT_INSTITUTION_NAME, sandbox=0, created_at=utcnow()))
+        await session.commit()
+    # Self-signups made before this split move out of the shared sandbox.
+    await session.execute(
+        update(User)
+        .where(User.institution_id == DEMO_INSTITUTION_ID, User.id != ROSA_ID, User.member_ref.like("self-%"))
+        .values(institution_id=DIRECT_INSTITUTION_ID)
+    )
+    await session.commit()
     rosa = await session.get(User, ROSA_ID)
     if rosa is not None and not rosa.institution_id:
         rosa.institution_id = DEMO_INSTITUTION_ID
@@ -191,12 +208,22 @@ async def ensure_watchers(session: AsyncSession) -> None:
     await session.commit()
 
 
-async def list_watchers(session: AsyncSession, language: str) -> dict:
-    rows = (await session.scalars(select(Watcher).order_by(Watcher.builtin.desc(), Watcher.name_en))).all()
+def _visible_watchers(owner: str):
+    query = select(Watcher)
+    if owner:
+        return query.where((Watcher.builtin == 1) | (Watcher.owner == owner))
+    return query.where(Watcher.builtin == 1)
+
+
+async def list_watchers(session: AsyncSession, language: str, owner: str = "") -> dict:
+    rows = (await session.scalars(_visible_watchers(owner).order_by(Watcher.builtin.desc(), Watcher.name_en))).all()
     return {"watchers": [_watcher_public(row, language) for row in rows]}
 
 
-async def add_watcher(session: AsyncSession, name: str, phrases: list[str], signal: str, sentence: str, language: str) -> dict:
+async def add_watcher(
+    session: AsyncSession, owner: str, name: str, phrases: list[str], signal: str, sentence: str, language: str
+) -> dict:
+    await _user(session, owner)
     if signal not in MESSAGE_SIGNALS:
         raise ValueError("Choose a pattern the alarm already knows.")
     clean = []
@@ -219,6 +246,7 @@ async def add_watcher(session: AsyncSession, name: str, phrases: list[str], sign
         sentence_en=note,
         sentence_es=note,
         builtin=0,
+        owner=owner,
     )
     session.add(row)
     await session.commit()
@@ -238,8 +266,10 @@ def _watcher_public(row: Watcher, language: str) -> dict:
     }
 
 
-async def _watch(session: AsyncSession, text: str, signals: dict, language: str) -> tuple[dict, list[dict], dict[str, str]]:
-    rows = (await session.scalars(select(Watcher))).all()
+async def _watch(
+    session: AsyncSession, text: str, signals: dict, language: str, owner: str = ""
+) -> tuple[dict, list[dict], dict[str, str]]:
+    rows = (await session.scalars(_visible_watchers(owner))).all()
     watchers = []
     for row in rows:
         phrases = loads(row.phrases, [])
@@ -340,7 +370,7 @@ async def setup_pair(
         trusted_contact_id=contact.id,
         home_id=uuid.uuid4().hex[:12],
         created_at=now,
-        institution_id=DEMO_INSTITUTION_ID,
+        institution_id=DIRECT_INSTITUTION_ID,
         member_ref="self-" + uuid.uuid4().hex[:8],
     )
     session.add_all([contact, user])
@@ -356,11 +386,11 @@ async def rosa_session(session: AsyncSession) -> dict:
 
 async def _session_payload(session: AsyncSession, user: User, contact: Contact) -> dict:
     """What the member's own app receives. The trusted contact's link is a
-    credential: whoever holds it can release a held payment. A real member's
-    app never gets it (the institution delivers it to the contact's phone).
-    Only sandbox members see it, so one person can play both roles in a demo."""
+    credential: whoever holds it can release a held payment, and a scammer
+    coaching the member can ask them to read it out. So no member's app gets
+    it, except Rosa, the seeded demo persona, whose contact is fictional."""
     institution = await session.get(Institution, user.institution_id) if user.institution_id else None
-    sandbox = institution is None or bool(institution.sandbox)
+    sandbox = user.id == ROSA_ID
     return {
         "user_id": user.id,
         "name": user.name,
@@ -419,7 +449,7 @@ async def check_payment(
         if key in POINTS and value:
             signals[key] = True
     reader_heat = sum(POINTS[key] for key in MESSAGE_SIGNALS if signals.get(key))
-    signals, watcher_hits, watcher_overrides = await _watch(session, text or "", signals, user.language)
+    signals, watcher_hits, watcher_overrides = await _watch(session, text or "", signals, user.language, user.id)
     looked = [ledger_line(signals, user.language), reader_line(labels.source, user.language, reader_heat), *watcher_hits]
     rep = await reputation.lookup(session, recipient)
     if not rep["flagged"]:
@@ -503,16 +533,21 @@ async def check_message(
 
     text = redact(prompt_text)
     image = decode_image(image_base64) if image_base64 else None
-    return await message_verdict(session, text, image, user.language)
+    return await message_verdict(session, text, image, user.language, owner=user.id)
 
 
 async def message_verdict(
-    session: AsyncSession, text: str, image: tuple[bytes, str] | None, language: str, suggest_reason: bool = True
+    session: AsyncSession,
+    text: str,
+    image: tuple[bytes, str] | None,
+    language: str,
+    suggest_reason: bool = True,
+    owner: str = "",
 ) -> dict:
     labels = await label_message(text, image, language)
     signals = dict(labels.signals)
     reader_heat = sum(POINTS[key] for key in MESSAGE_SIGNALS if signals.get(key))
-    signals, watcher_hits, watcher_overrides = await _watch(session, text or "", signals, language)
+    signals, watcher_hits, watcher_overrides = await _watch(session, text or "", signals, language, owner)
     looked = [reader_line(labels.source, language, reader_heat), *watcher_hits]
     overrides = {**labels.reasons, **watcher_overrides}
     weights = None
@@ -565,6 +600,8 @@ async def apply_friction(
     overrides = {"stated_reason": why_sentence} if why_sentence else {}
     weights = {"stated_reason": why_weight} if signals.get("stated_reason") and why_weight else None
     result = score_signals(signals, user.language, overrides, weights)
+    if signals.get("context_drift"):
+        result = force_hold(result)
     attempt.score = result.score
     attempt.outcome = result.outcome
     attempt.stage = result.stage
@@ -610,6 +647,12 @@ async def ask_contact(session: AsyncSession, attempt_id: str, user_id: str) -> d
 
 
 async def continue_payment(session: AsyncSession, attempt_id: str, user_id: str) -> dict:
+    async with decision_lock(attempt_id):
+        session.expunge_all()
+        return await _continue_payment(session, attempt_id, user_id)
+
+
+async def _continue_payment(session: AsyncSession, attempt_id: str, user_id: str) -> dict:
     attempt, user = await _owned_attempt(session, attempt_id, user_id)
     approval = await _pending_approval(session, attempt.id)
     if approval is not None:
@@ -628,6 +671,12 @@ async def continue_payment(session: AsyncSession, attempt_id: str, user_id: str)
 
 
 async def cancel_payment(session: AsyncSession, attempt_id: str, user_id: str) -> dict:
+    async with decision_lock(attempt_id):
+        session.expunge_all()
+        return await _cancel_payment(session, attempt_id, user_id)
+
+
+async def _cancel_payment(session: AsyncSession, attempt_id: str, user_id: str) -> dict:
     attempt, user = await _owned_attempt(session, attempt_id, user_id)
     if attempt.status in {"approved", "denied", "cancelled"}:
         raise PermissionError("This payment is already decided.")
@@ -675,7 +724,33 @@ async def crew_view(session: AsyncSession, token: str) -> dict:
     }
 
 
+_decision_locks: "weakref.WeakValueDictionary[str, asyncio.Lock]" = weakref.WeakValueDictionary()
+
+
+def decision_lock(attempt_id: str) -> asyncio.Lock:
+    """One decision at a time per payment, so a contact's deny and a staff
+    release (or a member's cancel) can never both pass the status check and
+    capture and void the same money. The API runs as one process; across
+    several processes this becomes a row lock."""
+    lock = _decision_locks.get(attempt_id)
+    if lock is None:
+        lock = asyncio.Lock()
+        _decision_locks[attempt_id] = lock
+    return lock
+
+
 async def decide(session: AsyncSession, approval_id: str, token: str, decision: str) -> dict:
+    approval = await session.get(ApprovalRequest, approval_id)
+    if approval is None:
+        raise LookupError("That request was not found.")
+    async with decision_lock(approval.attempt_id):
+        # Drop what this session already read, so the checks below see the
+        # state as of now, not as of before the lock.
+        session.expunge_all()
+        return await _decide(session, approval_id, token, decision)
+
+
+async def _decide(session: AsyncSession, approval_id: str, token: str, decision: str) -> dict:
     approval = await session.get(ApprovalRequest, approval_id)
     if approval is None:
         raise LookupError("That request was not found.")

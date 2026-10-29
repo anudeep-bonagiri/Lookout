@@ -133,17 +133,116 @@ async def test_one_institution_cannot_see_anothers_checks(client: AsyncClient):
     assert (await client.get(f"/console/cases/{check['id']}")).status_code == 404
 
 
+async def _live_key(client: AsyncClient, inst_id: str = "real-cu") -> dict:
+    async with session_factory()() as session:
+        if await session.get(Institution, inst_id) is None:
+            session.add(Institution(id=inst_id, name="Real CU", sandbox=0))
+            await session.commit()
+    response = await client.post("/console/keys", json={"name": "core"}, headers={**CONSOLE, "x-lookout-staff": security.staff_token(inst_id)})
+    return {"authorization": f"Bearer {response.json()['key']}"}
+
+
 @pytest.mark.asyncio
-async def test_confirmed_scam_flags_the_number_for_everyone(client: AsyncClient):
-    auth = await _key(client)
+async def test_a_real_institutions_confirmed_scam_flags_the_number_for_everyone(client: AsyncClient):
+    auth = await _live_key(client)
     await _enroll(client, auth)
     check = (await client.post("/v1/checks", json={"member_ref": "M-1", "amount": 300, "payee": "(415) 555-0199", "method": "zelle"}, headers=auth)).json()
-    before = await client.get("/numbers/4155550199")
-    assert before.json()["flagged"] is False
+    assert (await client.get("/numbers/4155550199")).json()["flagged"] is False
     outcome = await client.post(f"/v1/checks/{check['id']}/outcome", json={"outcome": "confirmed_scam"}, headers=auth)
     assert outcome.status_code == 200
-    after = await client.get("/numbers/4155550199")
-    assert after.json()["flagged"] is True
+    assert (await client.get("/numbers/4155550199")).json()["flagged"] is True
+
+
+@pytest.mark.asyncio
+async def test_the_open_sandbox_cannot_flag_numbers_on_its_own(client: AsyncClient):
+    auth = await _key(client)
+    await _enroll(client, auth)
+    check = (await client.post("/v1/checks", json={"member_ref": "M-1", "amount": 300, "payee": "Cafe", "method": "zelle"}, headers=auth)).json()
+    await client.post(f"/v1/checks/{check['id']}/outcome", json={"outcome": "confirmed_scam", "payee_phone": "800-275-2273"}, headers=auth)
+    assert (await client.get("/numbers/8002752273")).json()["flagged"] is False
+    await client.post("/v1/numbers/report", json={"number": "800-275-2273"}, headers=auth)
+    assert (await client.get("/numbers/8002752273")).json()["flagged"] is False
+
+
+@pytest.mark.asyncio
+async def test_self_signups_are_not_in_the_sandbox_and_never_get_the_contact_link(client: AsyncClient, monkeypatch):
+    monkeypatch.setenv("LOOKOUT_SESSION_SECRET", "s" * 32)
+    get_settings.cache_clear()
+    me = (await client.post("/setup", json={"user_name": "Ana", "user_phone": "210-555-0111", "contact_name": "Luis", "contact_phone": "210-555-0112"})).json()
+    assert me["token"] is None and me["crew_path"] is None
+    held = await client.post(
+        "/check",
+        json={"user_id": me["user_id"], "amount": 2000, "recipient": "IRS Collections", "method": "instant", "prompt_text": IRS},
+        headers={"x-lookout-member": me["session_token"]},
+    )
+    assert held.json()["outcome"] == "hold"
+    await _staff(client)
+    queue = (await client.get("/console/queue?status=all")).json()["items"]
+    assert all(item["id"] != held.json()["attempt_id"] for item in queue)
+    assert (await client.get(f"/console/cases/{held.json()['attempt_id']}")).status_code == 404
+    rosa = (await client.get("/demo/rosa")).json()
+    assert rosa["token"] == "maya-demo"
+    get_settings.cache_clear()
+
+
+@pytest.mark.asyncio
+async def test_a_members_watcher_only_reads_that_members_messages(client: AsyncClient):
+    added = await client.post("/watchers", json={"user_id": ROSA_ID, "name": "Mine", "phrases": ["blue heron"], "signal": "secrecy", "sentence": "Rosa's own words."})
+    assert added.status_code == 200, added.text
+    scan = (await client.post("/scan", json={"text": "the blue heron says hello"})).json()
+    assert "Rosa's own words." not in scan["reasons"]
+    assert (await client.post("/watchers", json={"name": "x", "phrases": ["abc"], "signal": "secrecy"})).status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_concurrent_audit_events_keep_the_chain_intact(client: AsyncClient):
+    import asyncio
+
+    import app.audit as audit
+
+    async def one(i: int):
+        async with session_factory()() as session:
+            await audit.append(session, "test.event", actor=str(i))
+
+    await asyncio.gather(*(one(i) for i in range(12)))
+    async with session_factory()() as session:
+        assert (await audit.verify(session))["ok"] is True
+
+
+@pytest.mark.asyncio
+async def test_concurrent_retries_with_one_idempotency_key_make_one_check(client: AsyncClient):
+    import asyncio
+
+    auth = await _key(client)
+    await _enroll(client, auth)
+    body = {"member_ref": "M-1", "amount": 75, "payee": "Plumber", "method": "ach"}
+    responses = await asyncio.gather(*(client.post("/v1/checks", json=body, headers={**auth, "idempotency-key": "race-1"}) for _ in range(4)))
+    assert all(r.status_code in (200, 409) for r in responses)
+    async with session_factory()() as session:
+        rows = (await session.execute(select(PaymentAttempt).where(PaymentAttempt.recipient == "Plumber"))).scalars().all()
+    assert len(rows) == 1
+
+
+@pytest.mark.asyncio
+async def test_a_contact_deny_and_a_staff_release_cannot_both_win(client: AsyncClient):
+    import asyncio
+
+    rosa = (await client.get("/demo/rosa")).json()
+    held = (await client.post("/check", json={"user_id": ROSA_ID, "amount": 2000, "recipient": "IRS Collections", "method": "instant", "prompt_text": IRS}, headers={"x-lookout-member": rosa["session_token"]})).json()
+    await _staff(client)
+    deny, release = await asyncio.gather(
+        client.post(f"/approvals/{held['approval_id']}/decide", json={"token": "maya-demo", "decision": "denied"}),
+        client.post(f"/console/cases/{held['attempt_id']}/action", json={"action": "release"}, headers=CONSOLE),
+    )
+    assert sorted([deny.status_code, release.status_code])[0] == 200
+    assert 200 in (deny.status_code, release.status_code) and (deny.status_code != 200 or release.status_code != 200)
+
+
+def test_webhooks_refuse_addresses_that_wrap_private_ones():
+    import app.platform as platform
+
+    for host in ("::127.0.0.1", "64:ff9b::a9fe:a9fe", "::ffff:10.0.0.1"):
+        assert platform._public_address(f"https://[{host}]/hook") is None
 
 
 @pytest.mark.asyncio
@@ -265,6 +364,20 @@ async def test_scan_flags_a_known_number_and_stores_nothing(client: AsyncClient)
 
 
 # ---------- Request limits ----------
+
+
+@pytest.mark.asyncio
+async def test_a_made_up_bearer_does_not_dodge_the_limit(client: AsyncClient, monkeypatch):
+    monkeypatch.setenv("LOOKOUT_RATE_LIMIT", "on")
+    get_settings.cache_clear()
+    security.limiter.reset()
+    codes = [
+        (await client.post("/console/login", json={"institution_id": "x", "passcode": "y"}, headers={"x-forwarded-for": "7.7.7.7", "authorization": f"Bearer lk_{i}"})).status_code
+        for i in range(10)
+    ]
+    assert 429 in codes
+    security.limiter.reset()
+    get_settings.cache_clear()
 
 
 @pytest.mark.asyncio
